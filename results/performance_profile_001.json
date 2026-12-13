@@ -1,0 +1,226 @@
+{
+    "profile_version": "0.1.0",
+    "created_at": "2026-12-13T10:13:03.206960+00:00",
+    "source_benchmark": "CPU GPU performance 002",
+    "source_timestamp": "2026-12-13T10:08:50.520224+00:00",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "configuration": {
+        "qubits": [
+            5,
+            10,
+            12,
+            15,
+            18,
+            20
+        ],
+        "tasks": [
+            "ghz",
+            "superposition"
+        ],
+        "shots": 4096,
+        "repetitions": 10,
+        "warmup": 2,
+        "precision": "double"
+    },
+    "hardware": {
+        "timestamp": "2026-12-13T10:08:50.522751+00:00",
+        "system": "Linux",
+        "architecture": "x86_64",
+        "python": "3.12.3",
+        "cpu": {
+            "physical_cores": 6,
+            "logical_cores": 12,
+            "usage_percent": 0.1
+        },
+        "ram": {
+            "total_bytes": 8240975872,
+            "available_bytes": 7503536128,
+            "total_gib": 7.68,
+            "available_gib": 6.99,
+            "usage_percent": 8.9
+        },
+        "gpu": {
+            "available": true,
+            "devices": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_total_mib": 8192.0,
+                    "memory_used_mib": 777.0,
+                    "memory_free_mib": 7248.0,
+                    "usage_percent": 9.0,
+                    "temperature_c": 49.0,
+                    "power_w": 18.42
+                }
+            ]
+        },
+        "storage": {
+            "total_gib": 1006.85,
+            "free_gib": 910.55,
+            "usage_percent": 4.7
+        }
+    },
+    "policy": {
+        "minimum_speedup": 1.1,
+        "maximum_cv_percent": 20.0
+    },
+    "entries": [
+        {
+            "task": "ghz",
+            "qubits": 5,
+            "cpu_median_s": 0.0017498740053270012,
+            "gpu_median_s": 0.003610591491451487,
+            "cpu_cv_percent": 53.156892123955785,
+            "gpu_cv_percent": 40.55237098566695,
+            "gpu_speedup": 0.48465023237052435,
+            "stable": false,
+            "candidate_device": "CPU",
+            "recommended_device": null,
+            "reason": "Excessive timing variability"
+        },
+        {
+            "task": "ghz",
+            "qubits": 10,
+            "cpu_median_s": 0.004907939030090347,
+            "gpu_median_s": 0.0036732669977936894,
+            "cpu_cv_percent": 15.798027336141953,
+            "gpu_cv_percent": 46.31601505820693,
+            "gpu_speedup": 1.3361236830968866,
+            "stable": false,
+            "candidate_device": "GPU",
+            "recommended_device": null,
+            "reason": "Excessive timing variability"
+        },
+        {
+            "task": "ghz",
+            "qubits": 12,
+            "cpu_median_s": 0.005644901015330106,
+            "gpu_median_s": 0.007100704504409805,
+            "cpu_cv_percent": 69.09187767932612,
+            "gpu_cv_percent": 68.17459997844476,
+            "gpu_speedup": 0.7949775986065059,
+            "stable": false,
+            "candidate_device": "CPU",
+            "recommended_device": null,
+            "reason": "Excessive timing variability"
+        },
+        {
+            "task": "ghz",
+            "qubits": 15,
+            "cpu_median_s": 0.003660746500827372,
+            "gpu_median_s": 0.005218020000029355,
+            "cpu_cv_percent": 25.062675055938428,
+            "gpu_cv_percent": 40.26619276682777,
+            "gpu_speedup": 0.7015585415170462,
+            "stable": false,
+            "candidate_device": "CPU",
+            "recommended_device": null,
+            "reason": "Excessive timing variability"
+        },
+        {
+            "task": "ghz",
+            "qubits": 18,
+            "cpu_median_s": 0.00852145251701586,
+            "gpu_median_s": 0.008039343025302514,
+            "cpu_cv_percent": 30.04947315564196,
+            "gpu_cv_percent": 46.79063571953358,
+            "gpu_speedup": 1.0599687673726552,
+            "stable": false,
+            "candidate_device": null,
+            "recommended_device": null,
+            "reason": "Insufficient performance advantage"
+        },
+        {
+            "task": "ghz",
+            "qubits": 20,
+            "cpu_median_s": 0.027400715509429574,
+            "gpu_median_s": 0.011551064992090687,
+            "cpu_cv_percent": 7.3388103355706935,
+            "gpu_cv_percent": 12.66300267295484,
+            "gpu_speedup": 2.3721375932168636,
+            "stable": true,
+            "candidate_device": "GPU",
+            "recommended_device": "GPU",
+            "reason": "Performance and stability criteria met"
+        },
+        {
+            "task": "superposition",
+            "qubits": 5,
+            "cpu_median_s": 0.0028001979808323085,
+            "gpu_median_s": 0.00667643451015465,
+            "cpu_cv_percent": 83.04081149855126,
+            "gpu_cv_percent": 68.1883447567406,
+            "gpu_speedup": 0.41941517984985766,
+            "stable": false,
+            "candidate_device": "CPU",
+            "recommended_device": null,
+            "reason": "Excessive timing variability"
+        },
+        {
+            "task": "superposition",
+            "qubits": 10,
+            "cpu_median_s": 0.006910986499860883,
+            "gpu_median_s": 0.006981212005484849,
+            "cpu_cv_percent": 15.78245853810766,
+            "gpu_cv_percent": 17.836244347521312,
+            "gpu_speedup": 0.9899407859883366,
+            "stable": true,
+            "candidate_device": null,
+            "recommended_device": null,
+            "reason": "Insufficient performance advantage"
+        },
+        {
+            "task": "superposition",
+            "qubits": 12,
+            "cpu_median_s": 0.011385188030544668,
+            "gpu_median_s": 0.0119282050000038,
+            "cpu_cv_percent": 9.197870683576125,
+            "gpu_cv_percent": 13.121872308104514,
+            "gpu_speedup": 0.9544762209017233,
+            "stable": true,
+            "candidate_device": null,
+            "recommended_device": null,
+            "reason": "Insufficient performance advantage"
+        },
+        {
+            "task": "superposition",
+            "qubits": 15,
+            "cpu_median_s": 0.015340465994086117,
+            "gpu_median_s": 0.01663417401141487,
+            "cpu_cv_percent": 128.42455138151902,
+            "gpu_cv_percent": 24.142920567416645,
+            "gpu_speedup": 0.9222258937269159,
+            "stable": false,
+            "candidate_device": null,
+            "recommended_device": null,
+            "reason": "Insufficient performance advantage"
+        },
+        {
+            "task": "superposition",
+            "qubits": 18,
+            "cpu_median_s": 0.017976020521018654,
+            "gpu_median_s": 0.016255966009339318,
+            "cpu_cv_percent": 10.783303054052725,
+            "gpu_cv_percent": 9.123018983422302,
+            "gpu_speedup": 1.1058106611868612,
+            "stable": true,
+            "candidate_device": "GPU",
+            "recommended_device": "GPU",
+            "reason": "Performance and stability criteria met"
+        },
+        {
+            "task": "superposition",
+            "qubits": 20,
+            "cpu_median_s": 0.03160784000647254,
+            "gpu_median_s": 0.020802411512704566,
+            "cpu_cv_percent": 78.90326438272724,
+            "gpu_cv_percent": 11.07273833959075,
+            "gpu_speedup": 1.5194315325974983,
+            "stable": false,
+            "candidate_device": "GPU",
+            "recommended_device": null,
+            "reason": "Excessive timing variability"
+        }
+    ],
+    "total_entries": 12,
+    "recommended_entries": 2
+}

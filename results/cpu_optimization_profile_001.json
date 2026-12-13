@@ -1,0 +1,146 @@
+{
+    "profile_version": "0.1.0",
+    "status": "provisional",
+    "source_benchmark": "CPU thread scaling 004",
+    "source_timestamp": "2026-12-13T10:23:36.645404+00:00",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "configuration": {
+        "threads": [
+            1,
+            2,
+            4,
+            6,
+            12
+        ],
+        "qubits": [
+            12,
+            15,
+            18,
+            20
+        ],
+        "tasks": [
+            "ghz",
+            "superposition"
+        ],
+        "shots": 4096,
+        "repetitions": 20,
+        "warmup": 3,
+        "precision": "double",
+        "parallel_threshold": 14,
+        "order_seed": 42
+    },
+    "policy": {
+        "maximum_cv_percent": 20.0,
+        "selection": "lowest_median_among_stable_candidates"
+    },
+    "entries": [
+        {
+            "task": "ghz",
+            "qubits": 12,
+            "recommended_threads": 4,
+            "median_s": 0.004746472463011742,
+            "cv_percent": 19.105500329950324,
+            "relative_mad_percent": 6.199940998562539,
+            "p95_s": 0.0058516037417575715,
+            "speedup_vs_one_thread": 1.3637150614658806
+        },
+        {
+            "task": "ghz",
+            "qubits": 15,
+            "recommended_threads": 4,
+            "median_s": 0.0038906619884073734,
+            "cv_percent": 17.029693562207033,
+            "relative_mad_percent": 4.887639131537464,
+            "p95_s": 0.0054999120533466336,
+            "speedup_vs_one_thread": 2.5270428295396377
+        },
+        {
+            "task": "ghz",
+            "qubits": 18,
+            "recommended_threads": 6,
+            "median_s": 0.012007252022158355,
+            "cv_percent": 14.484809815325756,
+            "relative_mad_percent": 2.8061958410643584,
+            "p95_s": 0.01289071467181202,
+            "speedup_vs_one_thread": 2.9694665730095795
+        },
+        {
+            "task": "ghz",
+            "qubits": 20,
+            "recommended_threads": 6,
+            "median_s": 0.04089806351112202,
+            "cv_percent": 6.411678462757121,
+            "relative_mad_percent": 1.3660316834802284,
+            "p95_s": 0.04262277943198569,
+            "speedup_vs_one_thread": 3.363790561788891
+        },
+        {
+            "task": "superposition",
+            "qubits": 12,
+            "recommended_threads": 4,
+            "median_s": 0.00950234298943542,
+            "cv_percent": 9.012393506462567,
+            "relative_mad_percent": 6.266849049396529,
+            "p95_s": 0.011402651813114062,
+            "speedup_vs_one_thread": 1.1774030916861398
+        },
+        {
+            "task": "superposition",
+            "qubits": 15,
+            "recommended_threads": 4,
+            "median_s": 0.010588174016447738,
+            "cv_percent": 10.192916590635386,
+            "relative_mad_percent": 6.520775091754791,
+            "p95_s": 0.01285356015432626,
+            "speedup_vs_one_thread": 1.4910992655776785
+        },
+        {
+            "task": "superposition",
+            "qubits": 18,
+            "recommended_threads": 4,
+            "median_s": 0.01512494048802182,
+            "cv_percent": 11.935559014041889,
+            "relative_mad_percent": 5.1092565172988325,
+            "p95_s": 0.01908233210851904,
+            "speedup_vs_one_thread": 2.1928941162614337
+        },
+        {
+            "task": "superposition",
+            "qubits": 20,
+            "recommended_threads": 6,
+            "median_s": 0.03092706052120775,
+            "cv_percent": 7.788769752883965,
+            "relative_mad_percent": 3.784447977086263,
+            "p95_s": 0.03380215949146077,
+            "speedup_vs_one_thread": 3.295824619281293
+        }
+    ]
+}
