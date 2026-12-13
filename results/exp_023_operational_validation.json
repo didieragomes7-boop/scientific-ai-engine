@@ -1,0 +1,1513 @@
+{
+    "experiment": "EXP 023-C",
+    "timestamp": "2026-12-13T23:13:37.007154+00:00",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "dependencies": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0"
+    },
+    "symbolic_executions": [
+        {
+            "case": "polynomial_derivative",
+            "record": {
+                "status": "success",
+                "task": "symbolic_differentiate",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            1,
+                            5,
+                            2,
+                            3
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_differentiate",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_rational",
+                    "variable": "x",
+                    "expression": "9*x**2 + 4*x + 5",
+                    "coefficients": [
+                        [
+                            5,
+                            1
+                        ],
+                        [
+                            4,
+                            1
+                        ],
+                        [
+                            9,
+                            1
+                        ]
+                    ],
+                    "integration_constant": null
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_fraction_reference",
+                    "exact_comparison": true,
+                    "checked_coefficients": 3,
+                    "reference_coefficients": [
+                        [
+                            5,
+                            1
+                        ],
+                        [
+                            4,
+                            1
+                        ],
+                        [
+                            9,
+                            1
+                        ]
+                    ]
+                },
+                "execution_time_s": 0.018968,
+                "memory_id": 1
+            },
+            "reference": [
+                [
+                    5,
+                    1
+                ],
+                [
+                    4,
+                    1
+                ],
+                [
+                    9,
+                    1
+                ]
+            ]
+        },
+        {
+            "case": "quadratic_integral",
+            "record": {
+                "status": "success",
+                "task": "symbolic_integrate",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            0,
+                            0,
+                            1
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_integrate",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_rational",
+                    "variable": "x",
+                    "expression": "x**3/3",
+                    "coefficients": [
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            1,
+                            3
+                        ]
+                    ],
+                    "integration_constant": 0
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_fraction_reference",
+                    "exact_comparison": true,
+                    "checked_coefficients": 4,
+                    "reference_coefficients": [
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            1,
+                            3
+                        ]
+                    ]
+                },
+                "execution_time_s": 0.000872,
+                "memory_id": 2
+            },
+            "reference": [
+                [
+                    0,
+                    1
+                ],
+                [
+                    0,
+                    1
+                ],
+                [
+                    0,
+                    1
+                ],
+                [
+                    1,
+                    3
+                ]
+            ]
+        },
+        {
+            "case": "mixed_polynomial_integral",
+            "record": {
+                "status": "success",
+                "task": "symbolic_integrate",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            1,
+                            -2,
+                            0,
+                            3
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_integrate",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_rational",
+                    "variable": "x",
+                    "expression": "3*x**4/4 - x**2 + x",
+                    "coefficients": [
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            1,
+                            1
+                        ],
+                        [
+                            -1,
+                            1
+                        ],
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            3,
+                            4
+                        ]
+                    ],
+                    "integration_constant": 0
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_fraction_reference",
+                    "exact_comparison": true,
+                    "checked_coefficients": 5,
+                    "reference_coefficients": [
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            1,
+                            1
+                        ],
+                        [
+                            -1,
+                            1
+                        ],
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            3,
+                            4
+                        ]
+                    ]
+                },
+                "execution_time_s": 0.001906,
+                "memory_id": 4
+            },
+            "reference": [
+                [
+                    0,
+                    1
+                ],
+                [
+                    1,
+                    1
+                ],
+                [
+                    -1,
+                    1
+                ],
+                [
+                    0,
+                    1
+                ],
+                [
+                    3,
+                    4
+                ]
+            ]
+        },
+        {
+            "case": "polynomial_simplification",
+            "record": {
+                "status": "success",
+                "task": "symbolic_simplify",
+                "parameters": {
+                    "inputs": {
+                        "terms": [
+                            [
+                                3,
+                                2
+                            ],
+                            [
+                                2,
+                                1
+                            ],
+                            [
+                                -1,
+                                2
+                            ],
+                            [
+                                4,
+                                1
+                            ]
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_simplify",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_rational",
+                    "variable": "x",
+                    "expression": "2*x**2 + 6*x",
+                    "coefficients": [
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            6,
+                            1
+                        ],
+                        [
+                            2,
+                            1
+                        ]
+                    ]
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_term_collection",
+                    "exact_comparison": true,
+                    "reference_coefficients": [
+                        [
+                            0,
+                            1
+                        ],
+                        [
+                            6,
+                            1
+                        ],
+                        [
+                            2,
+                            1
+                        ]
+                    ]
+                },
+                "execution_time_s": 0.001055,
+                "memory_id": 6
+            },
+            "reference": [
+                [
+                    0,
+                    1
+                ],
+                [
+                    6,
+                    1
+                ],
+                [
+                    2,
+                    1
+                ]
+            ]
+        },
+        {
+            "case": "rational_linear_root",
+            "record": {
+                "status": "success",
+                "task": "symbolic_solve",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            -1,
+                            3
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_solve",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_algebraic",
+                    "variable": "x",
+                    "domain": "real",
+                    "equation": "3*x - 1 = 0",
+                    "discriminant": null,
+                    "solution_set": "finite",
+                    "root_expressions": [
+                        "1/3"
+                    ],
+                    "roots": [
+                        {
+                            "rational_part": [
+                                1,
+                                3
+                            ],
+                            "radical_multiplier": [
+                                0,
+                                1
+                            ],
+                            "radicand": 0
+                        }
+                    ],
+                    "multiplicities_preserved": true
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_exact_quadratic_formula",
+                    "exact_comparison": true,
+                    "reference_solution_set": "finite",
+                    "reference_roots": [
+                        {
+                            "rational_part": [
+                                1,
+                                3
+                            ],
+                            "radical_multiplier": [
+                                0,
+                                1
+                            ],
+                            "radicand": 0
+                        }
+                    ]
+                },
+                "execution_time_s": 0.001155,
+                "memory_id": 7
+            },
+            "reference": {
+                "solution_set": "finite",
+                "root_count": 1,
+                "exact_residuals": [
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "case": "symmetric_irrational_roots",
+            "record": {
+                "status": "success",
+                "task": "symbolic_solve",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            -2,
+                            0,
+                            1
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_solve",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_algebraic",
+                    "variable": "x",
+                    "domain": "real",
+                    "equation": "x**2 - 2 = 0",
+                    "discriminant": 8,
+                    "solution_set": "finite",
+                    "root_expressions": [
+                        "-sqrt(2)",
+                        "sqrt(2)"
+                    ],
+                    "roots": [
+                        {
+                            "rational_part": [
+                                0,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                -1,
+                                2
+                            ],
+                            "radicand": 8
+                        },
+                        {
+                            "rational_part": [
+                                0,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                1,
+                                2
+                            ],
+                            "radicand": 8
+                        }
+                    ],
+                    "multiplicities_preserved": true
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_exact_quadratic_formula",
+                    "exact_comparison": true,
+                    "reference_solution_set": "finite",
+                    "reference_roots": [
+                        {
+                            "rational_part": [
+                                0,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                -1,
+                                2
+                            ],
+                            "radicand": 8
+                        },
+                        {
+                            "rational_part": [
+                                0,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                1,
+                                2
+                            ],
+                            "radicand": 8
+                        }
+                    ]
+                },
+                "execution_time_s": 0.001984,
+                "memory_id": 8
+            },
+            "reference": {
+                "solution_set": "finite",
+                "root_count": 2,
+                "exact_residuals": [
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "case": "irrational_roots_with_offset",
+            "record": {
+                "status": "success",
+                "task": "symbolic_solve",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            1,
+                            3,
+                            -2
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_solve",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_algebraic",
+                    "variable": "x",
+                    "domain": "real",
+                    "equation": "-2*x**2 + 3*x + 1 = 0",
+                    "discriminant": 17,
+                    "solution_set": "finite",
+                    "root_expressions": [
+                        "3/4 - sqrt(17)/4",
+                        "3/4 + sqrt(17)/4"
+                    ],
+                    "roots": [
+                        {
+                            "rational_part": [
+                                3,
+                                4
+                            ],
+                            "radical_multiplier": [
+                                -1,
+                                4
+                            ],
+                            "radicand": 17
+                        },
+                        {
+                            "rational_part": [
+                                3,
+                                4
+                            ],
+                            "radical_multiplier": [
+                                1,
+                                4
+                            ],
+                            "radicand": 17
+                        }
+                    ],
+                    "multiplicities_preserved": true
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_exact_quadratic_formula",
+                    "exact_comparison": true,
+                    "reference_solution_set": "finite",
+                    "reference_roots": [
+                        {
+                            "rational_part": [
+                                3,
+                                4
+                            ],
+                            "radical_multiplier": [
+                                -1,
+                                4
+                            ],
+                            "radicand": 17
+                        },
+                        {
+                            "rational_part": [
+                                3,
+                                4
+                            ],
+                            "radical_multiplier": [
+                                1,
+                                4
+                            ],
+                            "radicand": 17
+                        }
+                    ]
+                },
+                "execution_time_s": 0.00271,
+                "memory_id": 9
+            },
+            "reference": {
+                "solution_set": "finite",
+                "root_count": 2,
+                "exact_residuals": [
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "case": "double_root",
+            "record": {
+                "status": "success",
+                "task": "symbolic_solve",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            1,
+                            -2,
+                            1
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_solve",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_algebraic",
+                    "variable": "x",
+                    "domain": "real",
+                    "equation": "x**2 - 2*x + 1 = 0",
+                    "discriminant": 0,
+                    "solution_set": "finite",
+                    "root_expressions": [
+                        "1",
+                        "1"
+                    ],
+                    "roots": [
+                        {
+                            "rational_part": [
+                                1,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                0,
+                                1
+                            ],
+                            "radicand": 0
+                        },
+                        {
+                            "rational_part": [
+                                1,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                0,
+                                1
+                            ],
+                            "radicand": 0
+                        }
+                    ],
+                    "multiplicities_preserved": true
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_exact_quadratic_formula",
+                    "exact_comparison": true,
+                    "reference_solution_set": "finite",
+                    "reference_roots": [
+                        {
+                            "rational_part": [
+                                1,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                0,
+                                1
+                            ],
+                            "radicand": 0
+                        },
+                        {
+                            "rational_part": [
+                                1,
+                                1
+                            ],
+                            "radical_multiplier": [
+                                0,
+                                1
+                            ],
+                            "radicand": 0
+                        }
+                    ]
+                },
+                "execution_time_s": 0.001112,
+                "memory_id": 10
+            },
+            "reference": {
+                "solution_set": "finite",
+                "root_count": 2,
+                "exact_residuals": [
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    },
+                    {
+                        "rational_residual": [
+                            0,
+                            1
+                        ],
+                        "radical_residual": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "case": "no_real_roots",
+            "record": {
+                "status": "success",
+                "task": "symbolic_solve",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            1,
+                            0,
+                            1
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_solve",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_algebraic",
+                    "variable": "x",
+                    "domain": "real",
+                    "equation": "x**2 + 1 = 0",
+                    "discriminant": -4,
+                    "solution_set": "empty",
+                    "root_expressions": [],
+                    "roots": [],
+                    "multiplicities_preserved": true
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_exact_quadratic_formula",
+                    "exact_comparison": true,
+                    "reference_solution_set": "empty",
+                    "reference_roots": []
+                },
+                "execution_time_s": 0.000915,
+                "memory_id": 11
+            },
+            "reference": {
+                "solution_set": "empty",
+                "root_count": 0,
+                "exact_residuals": []
+            }
+        },
+        {
+            "case": "all_real_solutions",
+            "record": {
+                "status": "success",
+                "task": "symbolic_solve",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            0
+                        ]
+                    }
+                },
+                "result": {
+                    "operation": "symbolic_solve",
+                    "backend": "sympy",
+                    "backend_version": "1.14.0",
+                    "device": "CPU",
+                    "precision": "exact_algebraic",
+                    "variable": "x",
+                    "domain": "real",
+                    "equation": "0 = 0",
+                    "discriminant": null,
+                    "solution_set": "all_real",
+                    "root_expressions": [],
+                    "roots": [],
+                    "multiplicities_preserved": true
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "independent_exact_quadratic_formula",
+                    "exact_comparison": true,
+                    "reference_solution_set": "all_real",
+                    "reference_roots": []
+                },
+                "execution_time_s": 0.000203,
+                "memory_id": 12
+            },
+            "reference": {
+                "solution_set": "all_real",
+                "root_count": 0,
+                "exact_residuals": []
+            }
+        }
+    ],
+    "cross_validations": [
+        {
+            "case": "quadratic_integral",
+            "exact_integral": [
+                9,
+                1
+            ],
+            "numerical_execution": {
+                "status": "success",
+                "task": "polynomial_integrate",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            0,
+                            0,
+                            1
+                        ],
+                        "lower": 0,
+                        "upper": 3
+                    }
+                },
+                "result": {
+                    "operation": "polynomial_integrate",
+                    "backend": "scipy.integrate.quad",
+                    "device": "CPU",
+                    "precision": "float64",
+                    "lower": 0,
+                    "upper": 3,
+                    "integral": 9.000000000000002,
+                    "estimated_absolute_error": 9.992007221626411e-14
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "analytical_polynomial_reference",
+                    "reference_integral": 9.0,
+                    "absolute_error": 1.7763568394002505e-15,
+                    "absolute_tolerance": 2.7e-09
+                },
+                "execution_time_s": 0.000125,
+                "memory_id": 3
+            },
+            "absolute_error": 1.7763568394002505e-15,
+            "passed": true
+        },
+        {
+            "case": "mixed_polynomial_integral",
+            "exact_integral": [
+                -21,
+                4
+            ],
+            "numerical_execution": {
+                "status": "success",
+                "task": "polynomial_integrate",
+                "parameters": {
+                    "inputs": {
+                        "coefficients": [
+                            1,
+                            -2,
+                            0,
+                            3
+                        ],
+                        "lower": -2,
+                        "upper": 1
+                    }
+                },
+                "result": {
+                    "operation": "polynomial_integrate",
+                    "backend": "scipy.integrate.quad",
+                    "device": "CPU",
+                    "precision": "float64",
+                    "lower": -2,
+                    "upper": 1,
+                    "integral": -5.250000000000001,
+                    "estimated_absolute_error": 1.0282893220971446e-13
+                },
+                "validation": {
+                    "passed": true,
+                    "method": "analytical_polynomial_reference",
+                    "reference_integral": -5.25,
+                    "absolute_error": 8.881784197001252e-16,
+                    "absolute_tolerance": 8.7e-09
+                },
+                "execution_time_s": 9.1e-05,
+                "memory_id": 5
+            },
+            "absolute_error": 8.881784197001252e-16,
+            "passed": true
+        }
+    ],
+    "expected_rejections": [
+        {
+            "status": "error",
+            "task": "symbolic_solve",
+            "parameters": {
+                "inputs": {
+                    "coefficients": [
+                        1,
+                        0,
+                        0,
+                        1
+                    ]
+                }
+            },
+            "message": "Only linear and quadratic equations supported",
+            "execution_time_s": 8.2e-05,
+            "memory_id": 13
+        },
+        {
+            "status": "error",
+            "task": "symbolic_integrate",
+            "parameters": {
+                "inputs": {
+                    "coefficients": [
+                        "x"
+                    ]
+                }
+            },
+            "message": "Bounded integer coefficients required",
+            "execution_time_s": 3.7e-05,
+            "memory_id": 14
+        },
+        {
+            "status": "error",
+            "task": "symbolic_simplify",
+            "parameters": {
+                "inputs": {
+                    "terms": [
+                        [
+                            1,
+                            -1
+                        ]
+                    ]
+                }
+            },
+            "message": "Invalid coefficient or polynomial power",
+            "execution_time_s": 4e-05,
+            "memory_id": 15
+        }
+    ],
+    "catalog": {
+        "schema_version": 2,
+        "module_count": 4,
+        "task_count": 13,
+        "modules": [
+            {
+                "name": "infrastructure",
+                "description": "Computational resource assessment",
+                "tasks": [
+                    {
+                        "name": "resource_scan",
+                        "description": "Inspect available hardware resources",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": []
+                    }
+                ]
+            },
+            {
+                "name": "mathematics",
+                "description": "Scientific numerical and symbolic computation",
+                "tasks": [
+                    {
+                        "name": "matrix_multiply",
+                        "description": "Multiply two real matrices",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "name": "linear_solve",
+                        "description": "Solve a real linear system",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "name": "polynomial_integrate",
+                        "description": "Numerically integrate a real polynomial",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients",
+                            "lower",
+                            "upper"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_differentiate",
+                        "description": "Differentiate a polynomial exactly",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_integrate",
+                        "description": "Compute an exact polynomial primitive",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_simplify",
+                        "description": "Collect polynomial terms exactly",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "terms"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_solve",
+                        "description": "Solve linear and quadratic real equations",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "memory",
+                "description": "Scientific experiment history",
+                "tasks": [
+                    {
+                        "name": "history",
+                        "description": "Retrieve stored scientific experiments",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": []
+                    }
+                ]
+            },
+            {
+                "name": "quantum",
+                "description": "Quantum circuit simulation with Qiskit Aer",
+                "tasks": [
+                    {
+                        "name": "bell_state",
+                        "description": "Bell state simulation",
+                        "supports_planning": true,
+                        "default_qubits": 2,
+                        "input_names": []
+                    },
+                    {
+                        "name": "superposition",
+                        "description": "Uniform quantum superposition",
+                        "supports_planning": true,
+                        "default_qubits": 1,
+                        "input_names": []
+                    },
+                    {
+                        "name": "ghz",
+                        "description": "GHZ state simulation",
+                        "supports_planning": true,
+                        "default_qubits": 3,
+                        "input_names": []
+                    },
+                    {
+                        "name": "rotation",
+                        "description": "Single-qubit Ry rotation",
+                        "supports_planning": true,
+                        "default_qubits": 1,
+                        "input_names": []
+                    }
+                ]
+            }
+        ]
+    },
+    "mathematics_without_quantum_engine": true,
+    "quantum_regression": {
+        "plan": {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "AUTO",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 67108864,
+                    "possible_bitstrings": 67108864,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 1073741824,
+                    "statevector_mib": 1024.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 3758096384
+                },
+                "measurement": {
+                    "logical_measured_bits": 106496,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 26,
+                "required_budget_bytes": 3758096384,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 26,
+                    "precision": "double",
+                    "amplitudes": 67108864,
+                    "required_bytes": 1073741824,
+                    "required_mib": 1024.0,
+                    "required_gib": 1.0
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7436148736,
+                    "budget_bytes": 5948918988,
+                    "budget_gib": 5.5404,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7560232960,
+                        "budget_bytes": 6048186368,
+                        "budget_gib": 5.6328,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5948918988,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2190822604,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 63.172761161830095,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6048186368,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2290089984,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 62.13592233009709,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "decision": {
+                "status": "accepted",
+                "policy": "qubit_threshold_v1",
+                "qubits": 26,
+                "gpu_threshold": 15,
+                "preferred_device": "GPU",
+                "selected_device": "GPU",
+                "candidates": {
+                    "CPU": true,
+                    "GPU": true
+                },
+                "reason": "Preferred device is feasible",
+                "memory_used": false,
+                "memory_advice": {
+                    "task": "ghz",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "precision": "double",
+                    "source": "performance_memory",
+                    "status": "abstained",
+                    "recommended_device": null,
+                    "knowledge_matches": 0,
+                    "eligible_profiles": 0,
+                    "reason": "No eligible experimental knowledge"
+                }
+            },
+            "selected_device": "GPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "GPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.068403
+        },
+        "execution": {
+            "status": "success",
+            "task": "ghz",
+            "parameters": {
+                "device": "AUTO",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 26,
+                "required_budget_bytes": 3758096384,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 26,
+                    "precision": "double",
+                    "amplitudes": 67108864,
+                    "required_bytes": 1073741824,
+                    "required_mib": 1024.0,
+                    "required_gib": 1.0
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7435595776,
+                    "budget_bytes": 5948476620,
+                    "budget_gib": 5.54,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7560232960,
+                        "budget_bytes": 6048186368,
+                        "budget_gib": 5.6328,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "decision": {
+                "status": "accepted",
+                "policy": "qubit_threshold_v1",
+                "qubits": 26,
+                "gpu_threshold": 15,
+                "preferred_device": "GPU",
+                "selected_device": "GPU",
+                "candidates": {
+                    "CPU": true,
+                    "GPU": true
+                },
+                "reason": "Preferred device is feasible",
+                "memory_used": false,
+                "memory_advice": {
+                    "task": "ghz",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "precision": "double",
+                    "source": "performance_memory",
+                    "status": "abstained",
+                    "recommended_device": null,
+                    "knowledge_matches": 0,
+                    "eligible_profiles": 0,
+                    "reason": "No eligible experimental knowledge"
+                }
+            },
+            "selected_device": "GPU",
+            "result": {
+                "experiment": "GHZ state",
+                "qubits": 26,
+                "shots": 4096,
+                "device": "GPU",
+                "requested_device": "GPU",
+                "cpu_threads_limit": null,
+                "method": "statevector",
+                "precision": "double",
+                "depth": 27,
+                "operations": {
+                    "measure": 26,
+                    "cx": 25,
+                    "h": 1
+                },
+                "counts": {
+                    "00000000000000000000000000": 2022,
+                    "11111111111111111111111111": 2074
+                },
+                "probabilities": {
+                    "00000000000000000000000000": 0.49365234375,
+                    "11111111111111111111111111": 0.50634765625
+                },
+                "correlation_rate": 1.0
+            },
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "execution_time_s": 1.096723,
+            "memory_id": 16
+        }
+    },
+    "history_read_only": true,
+    "temporary_history_records": 16,
+    "system_fingerprint_after": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "fingerprint_verified": true,
+    "previous_evidence_unchanged": true,
+    "validated_symbolic_cases": 10,
+    "validated_cross_comparisons": 2,
+    "rejected_cases": 3,
+    "operational_validation_passed": true
+}

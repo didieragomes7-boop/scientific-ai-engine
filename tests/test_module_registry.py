@@ -28,7 +28,7 @@ class TestModuleRegistry(unittest.TestCase):
         report = self.registry.catalog()
 
         self.assertEqual(report["module_count"], 4)
-        self.assertEqual(report["task_count"], 9)
+        self.assertEqual(report["task_count"], 13)
 
         self.assertEqual(
             {module["name"] for module in report["modules"]},
@@ -199,7 +199,7 @@ class TestModuleRegistry(unittest.TestCase):
         catalog = json.loads(output.getvalue())
 
         self.assertEqual(catalog["module_count"], 4)
-        self.assertEqual(catalog["task_count"], 9)
+        self.assertEqual(catalog["task_count"], 13)
 
         engine.assert_not_called()
 

@@ -6,6 +6,14 @@ import warnings
 from scipy import linalg, integrate
 
 from core.module_runtime import PreparedTask
+from modules.symbolic_algebra import (
+    ALGEBRAIC_TASKS,
+    prepare_algebraic_task
+)
+from modules.symbolic import (
+    SYMBOLIC_TASKS,
+    prepare_symbolic_task
+)
 
 
 MAX_DIMENSION = 32
@@ -459,5 +467,19 @@ def prepare_mathematical_task(task, *, inputs):
     if task == "polynomial_integrate":
 
         return prepare_polynomial_integrate(inputs)
+
+    if task in SYMBOLIC_TASKS:
+
+        return prepare_symbolic_task(
+            task,
+            inputs=inputs
+        )
+
+    if task in ALGEBRAIC_TASKS:
+
+        return prepare_algebraic_task(
+            task,
+            inputs=inputs
+        )
 
     raise ValueError("Unsupported mathematical task")

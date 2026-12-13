@@ -63,7 +63,7 @@ MEMORY_MODULE = ModuleSpec(
 
 MATHEMATICAL_MODULE = ModuleSpec(
     name="mathematics",
-    description="Scientific numerical computation",
+    description="Scientific numerical and symbolic computation",
     tasks=(
         TaskSpec(
             name="matrix_multiply",
@@ -83,6 +83,26 @@ MATHEMATICAL_MODULE = ModuleSpec(
                 "lower",
                 "upper"
             )
+        ),
+        TaskSpec(
+            name="symbolic_differentiate",
+            description="Differentiate a polynomial exactly",
+            input_names=("coefficients",)
+        ),
+        TaskSpec(
+            name="symbolic_integrate",
+            description="Compute an exact polynomial primitive",
+            input_names=("coefficients",)
+        ),
+        TaskSpec(
+            name="symbolic_simplify",
+            description="Collect polynomial terms exactly",
+            input_names=("terms",)
+        ),
+        TaskSpec(
+            name="symbolic_solve",
+            description="Solve linear and quadratic real equations",
+            input_names=("coefficients",)
         ),
     )
 )
