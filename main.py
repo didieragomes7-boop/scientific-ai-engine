@@ -2,15 +2,22 @@ import argparse
 import json
 
 from core.engine import ScientificEngine
+from modules.catalog import build_registry
 
 
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Scientific AI Engine V0.2.0"
+        description="Scientific AI Engine V0.3.0-dev"
     )
 
-    parser.add_argument("task")
+    parser.add_argument("task", nargs="?")
+
+    parser.add_argument(
+        "--list-modules",
+        action="store_true",
+        help="List registered modules and task capabilities"
+    )
 
     parser.add_argument(
         "--device",
@@ -58,6 +65,25 @@ def main():
     )
 
     args = parser.parse_args()
+
+    if args.list_modules:
+
+        if args.task is not None or args.plan:
+
+            parser.error(
+                "--list-modules cannot execute or plan a task"
+            )
+
+        print(json.dumps(
+            build_registry().catalog(),
+            indent=4
+        ))
+
+        return 0
+
+    if args.task is None:
+
+        parser.error("A scientific task is required")
 
     engine = ScientificEngine()
 

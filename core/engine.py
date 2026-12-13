@@ -1,9 +1,17 @@
 import math
 
 from time import perf_counter
+from functools import partial
 from core.decision_engine import DecisionEngine
 from core.workload_estimator import WorkloadEstimator
 from core.scaling_policy import ScalingPolicy
+from core.module_runtime import ModuleRuntime
+from modules.service_executors import (
+    prepare_resource_task,
+    prepare_memory_task
+)
+from modules.quantum.task_executor import prepare_quantum_task
+from modules.catalog import QUANTUM_MODULE, build_registry
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
 from memory.memory_advisor import MemoryAdvisor
@@ -17,15 +25,22 @@ from validation.scientific_validator import ScientificValidator
 
 class ScientificEngine:
 
-    QUANTUM_TASKS = {
-        "bell_state",
-        "superposition",
-        "ghz",
-        "rotation"
-    }
+    QUANTUM_TASKS = frozenset(
+        task.name for task in QUANTUM_MODULE.tasks
+    )
 
     def __init__(self):
 
+        self.module_registry = build_registry()
+
+        self.module_runtime = ModuleRuntime(
+            self.module_registry
+        )
+
+        self.module_runtime.register(
+            "quantum",
+            prepare_quantum_task
+        )
         self.resource_manager = ResourceManager()
         self.decision_engine = DecisionEngine()
         self.memory = ScientificMemory()
@@ -33,9 +48,21 @@ class ScientificEngine:
         self.quantum_engines = {}
         self.knowledge_retriever = None
 
-        self.tasks = {
-            "resource_scan": self.resource_manager.scan
-        }
+        self.module_runtime.register(
+            "infrastructure",
+            partial(
+                prepare_resource_task,
+                resource_manager=self.resource_manager
+            )
+        )
+
+        self.module_runtime.register(
+            "memory",
+            partial(
+                prepare_memory_task,
+                memory=self.memory
+            )
+        )
 
     def get_quantum_engine(
         self, device="CPU", precision="double", cpu_threads=None
@@ -86,7 +113,9 @@ class ScientificEngine:
             return {
                 "status": "success",
                 "task": task,
-                "result": self.memory.history()
+                "result": self.module_runtime.prepare(
+                    "history"
+                ).run()
             }
 
         start = perf_counter()
@@ -120,15 +149,13 @@ class ScientificEngine:
 
                 device = device.upper()
 
-                defaults = {
-                    "bell_state": 2,
-                    "superposition": 1,
-                    "ghz": 3,
-                    "rotation": 1
-                }
+                module, capability = (
+                    self.module_registry.resolve(task)
+                )
 
                 if qubits is None:
-                    qubits = defaults[task]
+
+                    qubits = capability.default_qubits
 
                 record["parameters"] = {
                     "device": device,
@@ -399,44 +426,49 @@ class ScientificEngine:
                     **execution_options
                 )
 
-                if task == "bell_state":
+                prepared = self.module_runtime.prepare(
+                    task,
+                    quantum=quantum,
+                    validator=self.validator,
+                    qubits=qubits,
+                    shots=shots,
+                    theta=theta
+                )
 
-                    result = quantum.bell_state(shots=shots)
-                    validate = self.validator.validate_bell
+                if prepared.validate is None:
 
-                elif task == "superposition":
-
-                    result = quantum.superposition(
-                        qubits=qubits,
-                        shots=shots
+                    raise RuntimeError(
+                        "Quantum validation callable required"
                     )
-                    validate = self.validator.validate_superposition
 
-                elif task == "ghz":
-
-                    result = quantum.ghz_state(
-                        qubits=qubits,
-                        shots=shots
-                    )
-                    validate = self.validator.validate_ghz
-
-                else:
-
-                    result = quantum.rotation(
-                        theta=math.radians(theta),
-                        shots=shots
-                    )
-                    validate = self.validator.validate_rotation
+                result = prepared.run()
 
                 record["result"] = result
-                record["validation"] = validate(result)
+
+                record["validation"] = (
+                    prepared.validate(result)
+                )
 
                 if not record["validation"]["passed"]:
                     record["status"] = "validation_failed"
 
-            elif task in self.tasks:
+            elif self.module_registry.resolve(task) is not None:
 
-                record["result"] = self.tasks[task]()
+                prepared = self.module_runtime.prepare(task)
+
+                result = prepared.run()
+
+                record["result"] = result
+
+                if prepared.validate is not None:
+
+                    validation = prepared.validate(result)
+
+                    record["validation"] = validation
+
+                    if validation["passed"] is not True:
+
+                        record["status"] = "validation_failed"
 
             else:
 
