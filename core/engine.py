@@ -36,17 +36,30 @@ class ScientificEngine:
         }
 
     def get_quantum_engine(
-        self, device="CPU", precision="double"
+        self, device="CPU", precision="double", cpu_threads=None
     ):
 
         device = device.upper()
+        options = {
+            "device": device,
+            "precision": precision
+        }
+
         key = (device, precision)
+
+        if cpu_threads is not None:
+
+            QuantumEngine.validate_cpu_threads(
+                device, cpu_threads
+            )
+
+            key = (device, precision, cpu_threads)
+            options["cpu_threads"] = cpu_threads
 
         if key not in self.quantum_engines:
 
             self.quantum_engines[key] = QuantumEngine(
-                device=device,
-                precision=precision
+                **options
             )
 
         return self.quantum_engines[key]
@@ -58,10 +71,11 @@ class ScientificEngine:
         qubits=None,
         shots=1024,
         theta=90.0,
-        precision="double"
+        precision="double",
+        cpu_threads=None
     ):
 
-        if task == "history":
+        if task == "history" and cpu_threads is None:
             return {
                 "status": "success",
                 "task": task,
@@ -76,6 +90,14 @@ class ScientificEngine:
         }
 
         try:
+
+            if (
+                cpu_threads is not None
+                and task not in self.QUANTUM_TASKS
+            ):
+                raise ValueError(
+                    "CPU threads require a quantum task"
+                )
 
             if task in self.QUANTUM_TASKS:
 
@@ -97,6 +119,16 @@ class ScientificEngine:
                     "shots": shots,
                     "precision": precision
                 }
+
+                if cpu_threads is not None:
+
+                    record["parameters"]["cpu_threads"] = (
+                        cpu_threads
+                    )
+
+                    QuantumEngine.validate_cpu_threads(
+                        device, cpu_threads
+                    )
 
                 if task == "rotation":
                     record["parameters"]["theta_deg"] = theta
@@ -255,9 +287,18 @@ class ScientificEngine:
                         "Insufficient or unverified memory"
                     )
 
+                execution_options = {
+                    "device": device,
+                    "precision": precision
+                }
+
+                if cpu_threads is not None:
+                    execution_options["cpu_threads"] = (
+                        cpu_threads
+                    )
+
                 quantum = self.get_quantum_engine(
-                    device=device,
-                    precision=precision
+                    **execution_options
                 )
 
                 if task == "bell_state":

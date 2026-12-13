@@ -44,6 +44,13 @@ def main():
         default="double"
     )
 
+    parser.add_argument(
+        "--cpu-threads",
+        type=int,
+        default=None,
+        help="Maximum CPU threads for explicit CPU execution"
+    )
+
     args = parser.parse_args()
 
     engine = ScientificEngine()
@@ -54,7 +61,8 @@ def main():
         qubits=args.qubits,
         shots=args.shots,
         theta=args.theta,
-        precision=args.precision
+        precision=args.precision,
+        cpu_threads=args.cpu_threads
     )
 
     print(json.dumps(result, indent=4))

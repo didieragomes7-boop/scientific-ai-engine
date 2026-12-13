@@ -1,0 +1,851 @@
+{
+    "experiment": "EXP 018-C",
+    "benchmark": "CPU optimization confirmation 007",
+    "timestamp": "2026-12-13T21:35:06.140755+00:00",
+    "source_benchmark": "results/benchmark_006.json",
+    "source_sha256": "1d7b9b9ccb2ce34f155b0c911c3f25464d51fa345c8ee93310d4052fe5d2ac64",
+    "configuration": {
+        "task": "ghz",
+        "qubits": 12,
+        "cpu_threads": 4,
+        "shots": 4096,
+        "precision": "double",
+        "repetitions_per_session": 30,
+        "warmup_per_mode": 3
+    },
+    "qualification_policy": {
+        "required_sessions": 2,
+        "minimum_median_speedup": 1.1,
+        "minimum_paired_speedup": 1.1,
+        "maximum_cv_percent": 20.0,
+        "minimum_win_rate_percent": 70.0,
+        "require_wall_and_engine_qualification": true
+    },
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "sessions": [
+        {
+            "seed": 43,
+            "system_fingerprint": {
+                "configuration": {
+                    "schema_version": "1.0",
+                    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+                    "architecture": "x86_64",
+                    "cpu": {
+                        "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                        "physical_cores": 6,
+                        "logical_cores": 12
+                    },
+                    "ram_total_bytes": 8240975872,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "memory_mib": 8192,
+                            "driver": "610.88"
+                        }
+                    ],
+                    "software": {
+                        "python": "3.12.3",
+                        "qiskit": "2.6.3",
+                        "qiskit_aer": null,
+                        "qiskit_aer_gpu": "0.18.4",
+                        "numpy": "2.5.5",
+                        "scipy": "1.18.1"
+                    }
+                },
+                "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+            },
+            "system_fingerprint_after": {
+                "configuration": {
+                    "schema_version": "1.0",
+                    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+                    "architecture": "x86_64",
+                    "cpu": {
+                        "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                        "physical_cores": 6,
+                        "logical_cores": 12
+                    },
+                    "ram_total_bytes": 8240975872,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "memory_mib": 8192,
+                            "driver": "610.88"
+                        }
+                    ],
+                    "software": {
+                        "python": "3.12.3",
+                        "qiskit": "2.6.3",
+                        "qiskit_aer": null,
+                        "qiskit_aer_gpu": "0.18.4",
+                        "numpy": "2.5.5",
+                        "scipy": "1.18.1"
+                    }
+                },
+                "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+            },
+            "fingerprint_verified": true,
+            "simulator_options": {
+                "DEFAULT": {
+                    "max_parallel_threads": null,
+                    "max_parallel_experiments": null,
+                    "max_parallel_shots": null,
+                    "statevector_parallel_threshold": 14
+                },
+                "CONFIGURED": {
+                    "max_parallel_threads": 4,
+                    "max_parallel_experiments": 1,
+                    "max_parallel_shots": 1,
+                    "statevector_parallel_threshold": 14
+                }
+            },
+            "execution_orders": [
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ]
+            ],
+            "wall_time": {
+                "default": {
+                    "samples_s": [
+                        0.08686788100749254,
+                        0.12159511499339715,
+                        0.07736210303846747,
+                        0.07710222603054717,
+                        0.06994962401222438,
+                        0.07817862200317904,
+                        0.08065953198820353,
+                        0.07216401898767799,
+                        0.07676747598452494,
+                        0.07240154297323897,
+                        0.08124760299688205,
+                        0.07845743698999286,
+                        0.08647078298963606,
+                        0.07491765898885205,
+                        0.07792239898117259,
+                        0.07725572498748079,
+                        0.06900509301340207,
+                        0.07397418195614591,
+                        0.07068742997944355,
+                        0.0773000679910183,
+                        0.07002367300447077,
+                        0.07798005599761382,
+                        0.07824903499567881,
+                        0.07163326302543283,
+                        0.07943484501447529,
+                        0.07407644396880642,
+                        0.07234870904358104,
+                        0.06872611900325865,
+                        0.07791995600564405,
+                        0.10671199101489037
+                    ],
+                    "median_s": 0.07727789648924954,
+                    "mean_s": 0.07857968703222772,
+                    "stdev_s": 0.010854506354051002,
+                    "cv_percent": 13.813374377018409,
+                    "min_s": 0.06872611900325865,
+                    "max_s": 0.12159511499339715
+                },
+                "configured": {
+                    "samples_s": [
+                        0.07227546704234555,
+                        0.08067932102130726,
+                        0.07433014496928081,
+                        0.07142493198625743,
+                        0.06840250204550102,
+                        0.06810763501562178,
+                        0.07183707394869998,
+                        0.06990653503453359,
+                        0.0710729620186612,
+                        0.07242607197258621,
+                        0.06914033100474626,
+                        0.06888210098259151,
+                        0.06706257199402899,
+                        0.06922808097442612,
+                        0.0780801450018771,
+                        0.06696177896810696,
+                        0.06648170197149739,
+                        0.06952221796382219,
+                        0.06693626497872174,
+                        0.06935122300637886,
+                        0.07727706298464909,
+                        0.08251720800762996,
+                        0.06783794797956944,
+                        0.0676580349681899,
+                        0.07354070496512577,
+                        0.07175875798566267,
+                        0.06666432996280491,
+                        0.07135771302273497,
+                        0.06942252197768539,
+                        0.06745277100708336
+                    ],
+                    "median_s": 0.06947236997075379,
+                    "mean_s": 0.07091987049207091,
+                    "stdev_s": 0.00412953586336387,
+                    "cv_percent": 5.822819239109534,
+                    "min_s": 0.06648170197149739,
+                    "max_s": 0.08251720800762996
+                },
+                "speedup": 1.1123544010630657,
+                "paired_speedup": 1.0801350404042442,
+                "configured_wins": 25,
+                "default_wins": 5,
+                "ties": 0,
+                "configured_win_rate_percent": 83.33333333333333,
+                "time_reduction_percent": 10.100593925433277,
+                "checks": {
+                    "stable_default": true,
+                    "stable_configured": true,
+                    "median_speedup": true,
+                    "paired_speedup": false,
+                    "configured_win_rate": true
+                },
+                "optimization_candidate": false
+            },
+            "engine_time": {
+                "default": {
+                    "samples_s": [
+                        0.083073,
+                        0.108372,
+                        0.064469,
+                        0.064416,
+                        0.06596,
+                        0.066153,
+                        0.064773,
+                        0.067104,
+                        0.063584,
+                        0.062418,
+                        0.06781,
+                        0.065198,
+                        0.076028,
+                        0.066124,
+                        0.067567,
+                        0.06358,
+                        0.060917,
+                        0.06421,
+                        0.06069,
+                        0.065006,
+                        0.061102,
+                        0.064872,
+                        0.069147,
+                        0.059942,
+                        0.071773,
+                        0.066072,
+                        0.063711,
+                        0.059641,
+                        0.064472,
+                        0.09686
+                    ],
+                    "median_s": 0.064939,
+                    "mean_s": 0.06816813333333334,
+                    "stdev_s": 0.01058414809737309,
+                    "cv_percent": 15.526533557282516,
+                    "min_s": 0.059641,
+                    "max_s": 0.108372
+                },
+                "configured": {
+                    "samples_s": [
+                        0.067424,
+                        0.076088,
+                        0.069766,
+                        0.065729,
+                        0.063664,
+                        0.06463,
+                        0.068149,
+                        0.065302,
+                        0.063135,
+                        0.068597,
+                        0.066029,
+                        0.064833,
+                        0.062439,
+                        0.065664,
+                        0.072965,
+                        0.063614,
+                        0.062614,
+                        0.065996,
+                        0.062768,
+                        0.064392,
+                        0.072937,
+                        0.074723,
+                        0.063451,
+                        0.063319,
+                        0.070289,
+                        0.067372,
+                        0.061767,
+                        0.066431,
+                        0.065692,
+                        0.063862
+                    ],
+                    "median_s": 0.065678,
+                    "mean_s": 0.0664547,
+                    "stdev_s": 0.0037739752219459613,
+                    "cv_percent": 5.67901927470286,
+                    "min_s": 0.061767,
+                    "max_s": 0.076088
+                },
+                "speedup": 0.9887481348396723,
+                "paired_speedup": 1.0025476877265467,
+                "configured_wins": 15,
+                "default_wins": 15,
+                "ties": 0,
+                "configured_win_rate_percent": 50.0,
+                "time_reduction_percent": -1.1379910377431246,
+                "checks": {
+                    "stable_default": true,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            },
+            "qualified": false,
+            "measured_executions": 60,
+            "total_executions": 66
+        },
+        {
+            "seed": 44,
+            "system_fingerprint": {
+                "configuration": {
+                    "schema_version": "1.0",
+                    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+                    "architecture": "x86_64",
+                    "cpu": {
+                        "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                        "physical_cores": 6,
+                        "logical_cores": 12
+                    },
+                    "ram_total_bytes": 8240975872,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "memory_mib": 8192,
+                            "driver": "610.88"
+                        }
+                    ],
+                    "software": {
+                        "python": "3.12.3",
+                        "qiskit": "2.6.3",
+                        "qiskit_aer": null,
+                        "qiskit_aer_gpu": "0.18.4",
+                        "numpy": "2.5.5",
+                        "scipy": "1.18.1"
+                    }
+                },
+                "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+            },
+            "system_fingerprint_after": {
+                "configuration": {
+                    "schema_version": "1.0",
+                    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+                    "architecture": "x86_64",
+                    "cpu": {
+                        "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                        "physical_cores": 6,
+                        "logical_cores": 12
+                    },
+                    "ram_total_bytes": 8240975872,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "memory_mib": 8192,
+                            "driver": "610.88"
+                        }
+                    ],
+                    "software": {
+                        "python": "3.12.3",
+                        "qiskit": "2.6.3",
+                        "qiskit_aer": null,
+                        "qiskit_aer_gpu": "0.18.4",
+                        "numpy": "2.5.5",
+                        "scipy": "1.18.1"
+                    }
+                },
+                "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+            },
+            "fingerprint_verified": true,
+            "simulator_options": {
+                "DEFAULT": {
+                    "max_parallel_threads": null,
+                    "max_parallel_experiments": null,
+                    "max_parallel_shots": null,
+                    "statevector_parallel_threshold": 14
+                },
+                "CONFIGURED": {
+                    "max_parallel_threads": 4,
+                    "max_parallel_experiments": 1,
+                    "max_parallel_shots": 1,
+                    "statevector_parallel_threshold": 14
+                }
+            },
+            "execution_orders": [
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ]
+            ],
+            "wall_time": {
+                "default": {
+                    "samples_s": [
+                        0.07456835103221238,
+                        0.07363381300820038,
+                        0.07675045600626618,
+                        0.07546636497136205,
+                        0.07591272995341569,
+                        0.07368132896954194,
+                        0.07598636101465672,
+                        0.0739924440276809,
+                        0.06879696698160842,
+                        0.0759116539848037,
+                        0.07724352402146906,
+                        0.06982724001863971,
+                        0.07498344901250675,
+                        0.07044797501293942,
+                        0.07107752899173647,
+                        0.07208096602698788,
+                        0.06974456901662052,
+                        0.08215561899123713,
+                        0.07268791797105223,
+                        0.07779051701072603,
+                        0.07940969499759376,
+                        0.08591901598265395,
+                        0.07849843602161855,
+                        0.07299301301827654,
+                        0.07443919102661312,
+                        0.09402499598218128,
+                        0.07585642096819356,
+                        0.07302431797143072,
+                        0.07381907204398885,
+                        0.075482604035642
+                    ],
+                    "median_s": 0.07477590002235956,
+                    "mean_s": 0.07554021793572853,
+                    "stdev_s": 0.005025069756125857,
+                    "cv_percent": 6.652177996628644,
+                    "min_s": 0.06879696698160842,
+                    "max_s": 0.09402499598218128
+                },
+                "configured": {
+                    "samples_s": [
+                        0.07226701203035191,
+                        0.06491638999432325,
+                        0.07990921899909154,
+                        0.06827663298463449,
+                        0.06814108899561688,
+                        0.06577210099203512,
+                        0.06734633701853454,
+                        0.06650218000868335,
+                        0.06738132296595722,
+                        0.07599741203011945,
+                        0.06118262902600691,
+                        0.06717377301538363,
+                        0.06750006100628525,
+                        0.06821578502422199,
+                        0.06795469496864825,
+                        0.06813225999940187,
+                        0.07272341300267726,
+                        0.07369088096311316,
+                        0.06906565598910674,
+                        0.07017267198534682,
+                        0.0668418369605206,
+                        0.09169397997902706,
+                        0.06904667400522158,
+                        0.06970746704610065,
+                        0.07091726997168735,
+                        0.06577662198105827,
+                        0.06791742099449039,
+                        0.06760758900782093,
+                        0.07020350499078631,
+                        0.07167608599411324
+                    ],
+                    "median_s": 0.06817843700991943,
+                    "mean_s": 0.06979033239767887,
+                    "stdev_s": 0.005420992886537585,
+                    "cv_percent": 7.767541291604278,
+                    "min_s": 0.06118262902600691,
+                    "max_s": 0.09169397997902706
+                },
+                "speedup": 1.0967675896043239,
+                "paired_speedup": 1.0690383065264775,
+                "configured_wins": 26,
+                "default_wins": 4,
+                "ties": 0,
+                "configured_win_rate_percent": 86.66666666666667,
+                "time_reduction_percent": 8.822980412763137,
+                "checks": {
+                    "stable_default": true,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": true
+                },
+                "optimization_candidate": false
+            },
+            "engine_time": {
+                "default": {
+                    "samples_s": [
+                        0.062709,
+                        0.065524,
+                        0.064288,
+                        0.063596,
+                        0.062779,
+                        0.063094,
+                        0.06292,
+                        0.062942,
+                        0.059121,
+                        0.063605,
+                        0.065495,
+                        0.06001,
+                        0.061388,
+                        0.061273,
+                        0.061997,
+                        0.061941,
+                        0.066259,
+                        0.068657,
+                        0.064499,
+                        0.068672,
+                        0.066944,
+                        0.071288,
+                        0.06246,
+                        0.063004,
+                        0.063495,
+                        0.079701,
+                        0.066446,
+                        0.063959,
+                        0.061529,
+                        0.063416
+                    ],
+                    "median_s": 0.0634555,
+                    "mean_s": 0.0644337,
+                    "stdev_s": 0.0038997668909113363,
+                    "cv_percent": 6.0523714933510515,
+                    "min_s": 0.059121,
+                    "max_s": 0.079701
+                },
+                "configured": {
+                    "samples_s": [
+                        0.067965,
+                        0.060348,
+                        0.072918,
+                        0.06448,
+                        0.063732,
+                        0.060715,
+                        0.064059,
+                        0.06187,
+                        0.062846,
+                        0.066704,
+                        0.057476,
+                        0.063113,
+                        0.063775,
+                        0.06482,
+                        0.063237,
+                        0.063544,
+                        0.063222,
+                        0.065464,
+                        0.064446,
+                        0.065344,
+                        0.06289,
+                        0.07786,
+                        0.064213,
+                        0.066054,
+                        0.067107,
+                        0.062413,
+                        0.062476,
+                        0.062951,
+                        0.065621,
+                        0.063627
+                    ],
+                    "median_s": 0.06375349999999999,
+                    "mean_s": 0.06450966666666666,
+                    "stdev_s": 0.003670231922892079,
+                    "cv_percent": 5.689429371658118,
+                    "min_s": 0.057476,
+                    "max_s": 0.07786
+                },
+                "speedup": 0.9953257468217432,
+                "paired_speedup": 0.9836331373418585,
+                "configured_wins": 12,
+                "default_wins": 18,
+                "ties": 0,
+                "configured_win_rate_percent": 40.0,
+                "time_reduction_percent": -0.46962044267240266,
+                "checks": {
+                    "stable_default": true,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            },
+            "qualified": false,
+            "measured_executions": 60,
+            "total_executions": 66
+        }
+    ],
+    "total_measurements": 120,
+    "total_executions": 132,
+    "total_measured_shots": 491520,
+    "total_simulated_shots": 540672,
+    "eligible_for_integration": false,
+    "decision": "ABSTAIN_KEEP_CPU_DEFAULT"
+}

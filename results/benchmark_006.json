@@ -1,0 +1,1428 @@
+{
+    "benchmark": "Operational CPU comparison 006",
+    "experiment": "EXP 018-B",
+    "timestamp": "2026-12-13T21:32:15.018509+00:00",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "historical_profile_compatible": true,
+    "source_profile": "results/cpu_optimization_profile_001.json",
+    "source_profile_sha256": "6d920a24af7f181a0da6e49c2285822aa5c56aa7295ea8dc0c922f4d46766b37",
+    "configuration": {
+        "task": "ghz",
+        "shots": 4096,
+        "precision": "double",
+        "repetitions": 30,
+        "warmup": 3,
+        "order_seed": 42,
+        "simulator_seed": 42,
+        "minimum_speedup": 1.1,
+        "maximum_cv_percent": 20.0,
+        "minimum_win_rate_percent": 70.0,
+        "primary_metric": "end_to_end_wall_time"
+    },
+    "results": [
+        {
+            "task": "ghz",
+            "qubits": 12,
+            "configured_cpu_threads": 4,
+            "simulator_options": {
+                "DEFAULT": {
+                    "max_parallel_threads": null,
+                    "max_parallel_experiments": null,
+                    "max_parallel_shots": null,
+                    "statevector_parallel_threshold": 14
+                },
+                "CONFIGURED": {
+                    "max_parallel_threads": 4,
+                    "max_parallel_experiments": 1,
+                    "max_parallel_shots": 1,
+                    "statevector_parallel_threshold": 14
+                }
+            },
+            "execution_orders": [
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ]
+            ],
+            "wall_time": {
+                "default": {
+                    "samples_s": [
+                        0.07433187402784824,
+                        0.07705809699837118,
+                        0.07802941801492125,
+                        0.08629810001002625,
+                        0.08833480102475733,
+                        0.07691201200941578,
+                        0.0776843799976632,
+                        0.08167598798172548,
+                        0.08534441102528945,
+                        0.07421654899371788,
+                        0.07952265103813261,
+                        0.07631408196175471,
+                        0.08694581198506057,
+                        0.08076729899039492,
+                        0.07530465599847957,
+                        0.07642592000775039,
+                        0.07717647700337693,
+                        0.07724204898113385,
+                        0.08219454897334799,
+                        0.07259703800082207,
+                        0.09453396400203928,
+                        0.10070728202117607,
+                        0.082059943000786,
+                        0.06498726102290675,
+                        0.07499885698780417,
+                        0.089366770000197,
+                        0.0734258980373852,
+                        0.07035504601662979,
+                        0.07496778498170897,
+                        0.07234615902416408
+                    ],
+                    "median_s": 0.07720926299225539,
+                    "mean_s": 0.07940417093729289,
+                    "stdev_s": 0.007423362992173773,
+                    "cv_percent": 9.34883256704003,
+                    "min_s": 0.06498726102290675,
+                    "max_s": 0.10070728202117607
+                },
+                "configured": {
+                    "samples_s": [
+                        0.06759409100050107,
+                        0.06908445799490437,
+                        0.07076657301513478,
+                        0.07509204803500324,
+                        0.08522305398946628,
+                        0.06791712599806488,
+                        0.06789350596955046,
+                        0.0709791139815934,
+                        0.07341064000502229,
+                        0.06831612798850983,
+                        0.06954096298431978,
+                        0.07661814999300987,
+                        0.07242733403109014,
+                        0.07184763596160337,
+                        0.06756472098641098,
+                        0.07221631600987166,
+                        0.0702793569653295,
+                        0.06945741298841313,
+                        0.07323709200136364,
+                        0.07380429899785668,
+                        0.07603250601096079,
+                        0.07472064299508929,
+                        0.06499369698576629,
+                        0.07117012096568942,
+                        0.06908459699479863,
+                        0.06441480200737715,
+                        0.06586241599870846,
+                        0.06879891897551715,
+                        0.0685545009910129,
+                        0.06531697796890512
+                    ],
+                    "median_s": 0.06991015997482464,
+                    "mean_s": 0.07074063995969482,
+                    "stdev_s": 0.0042419736215806615,
+                    "cv_percent": 5.9965157567101,
+                    "min_s": 0.06441480200737715,
+                    "max_s": 0.08522305398946628
+                },
+                "speedup": 1.104406899083899,
+                "paired_speedup": 1.1146967341115337,
+                "configured_wins": 27,
+                "default_wins": 3,
+                "ties": 0,
+                "configured_win_rate_percent": 90.0,
+                "time_reduction_percent": 9.453662338627566,
+                "checks": {
+                    "stable_default": true,
+                    "stable_configured": true,
+                    "median_speedup": true,
+                    "paired_speedup": true,
+                    "configured_win_rate": true
+                },
+                "optimization_candidate": true
+            },
+            "engine_time": {
+                "default": {
+                    "samples_s": [
+                        0.065241,
+                        0.066441,
+                        0.067044,
+                        0.071454,
+                        0.080485,
+                        0.065308,
+                        0.063775,
+                        0.068394,
+                        0.071803,
+                        0.063314,
+                        0.068292,
+                        0.063701,
+                        0.082211,
+                        0.066982,
+                        0.068101,
+                        0.063012,
+                        0.064933,
+                        0.065928,
+                        0.07291,
+                        0.063688,
+                        0.082544,
+                        0.082714,
+                        0.073831,
+                        0.061522,
+                        0.066656,
+                        0.078433,
+                        0.062903,
+                        0.063527,
+                        0.064372,
+                        0.063092
+                    ],
+                    "median_s": 0.06654850000000001,
+                    "mean_s": 0.0687537,
+                    "stdev_s": 0.006497022178102722,
+                    "cv_percent": 9.449705511270988,
+                    "min_s": 0.061522,
+                    "max_s": 0.082714
+                },
+                "configured": {
+                    "samples_s": [
+                        0.063095,
+                        0.065495,
+                        0.066879,
+                        0.07055,
+                        0.075479,
+                        0.064181,
+                        0.064309,
+                        0.067155,
+                        0.064604,
+                        0.063838,
+                        0.065684,
+                        0.072156,
+                        0.067902,
+                        0.067473,
+                        0.063336,
+                        0.06727,
+                        0.065843,
+                        0.065288,
+                        0.068254,
+                        0.068589,
+                        0.070495,
+                        0.070499,
+                        0.0615,
+                        0.063759,
+                        0.065018,
+                        0.056274,
+                        0.061132,
+                        0.065104,
+                        0.065199,
+                        0.060751
+                    ],
+                    "median_s": 0.06539149999999999,
+                    "mean_s": 0.0659037,
+                    "stdev_s": 0.003772164147432137,
+                    "cv_percent": 5.723751697449669,
+                    "min_s": 0.056274,
+                    "max_s": 0.075479
+                },
+                "speedup": 1.0176934311034311,
+                "paired_speedup": 1.0180047843737607,
+                "configured_wins": 20,
+                "default_wins": 10,
+                "ties": 0,
+                "configured_win_rate_percent": 66.66666666666667,
+                "time_reduction_percent": 1.738581635949743,
+                "checks": {
+                    "stable_default": true,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            }
+        },
+        {
+            "task": "ghz",
+            "qubits": 15,
+            "configured_cpu_threads": 4,
+            "simulator_options": {
+                "DEFAULT": {
+                    "max_parallel_threads": null,
+                    "max_parallel_experiments": null,
+                    "max_parallel_shots": null,
+                    "statevector_parallel_threshold": 14
+                },
+                "CONFIGURED": {
+                    "max_parallel_threads": 4,
+                    "max_parallel_experiments": 1,
+                    "max_parallel_shots": 1,
+                    "statevector_parallel_threshold": 14
+                }
+            },
+            "execution_orders": [
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ]
+            ],
+            "wall_time": {
+                "default": {
+                    "samples_s": [
+                        0.0753891909844242,
+                        0.07140683004399762,
+                        0.06204535800497979,
+                        0.0764986890135333,
+                        0.07012649899115786,
+                        0.07900657801656052,
+                        0.20953492395346984,
+                        0.07648093497846276,
+                        0.07483915699413046,
+                        0.0690915469895117,
+                        0.07069276896072552,
+                        0.07627487002173439,
+                        0.07233619503676891,
+                        0.06841041398001835,
+                        0.0683741900138557,
+                        0.07779101800406352,
+                        0.07251273904694244,
+                        0.07089239999186248,
+                        0.07227385096484795,
+                        0.0760185819817707,
+                        0.06777736596995965,
+                        0.07912525598658249,
+                        0.09071922901785001,
+                        0.07142879802267998,
+                        0.07192872901214287,
+                        0.07514674798585474,
+                        0.08086737804114819,
+                        0.06992764701135457,
+                        0.1282147360034287,
+                        0.07246530102565885
+                    ],
+                    "median_s": 0.07248902003630064,
+                    "mean_s": 0.07991993080164926,
+                    "stdev_s": 0.026925393142427353,
+                    "cv_percent": 33.69046103061905,
+                    "min_s": 0.06204535800497979,
+                    "max_s": 0.20953492395346984
+                },
+                "configured": {
+                    "samples_s": [
+                        0.06345655402401462,
+                        0.06419173802714795,
+                        0.0688957929960452,
+                        0.06895694800186902,
+                        0.06148176302667707,
+                        0.06928663200233132,
+                        0.066633164009545,
+                        0.06995930499397218,
+                        0.07408879196736962,
+                        0.06660613801795989,
+                        0.06691688601858914,
+                        0.06859002402052283,
+                        0.06516197003656998,
+                        0.06461756798671558,
+                        0.07316216098843142,
+                        0.06801320298109204,
+                        0.06657382094999775,
+                        0.06553643400548026,
+                        0.07060995203210041,
+                        0.07350718398811296,
+                        0.06388630100991577,
+                        0.0684662499697879,
+                        0.06990784499794245,
+                        0.07124360097805038,
+                        0.07927523000398651,
+                        0.06837238802108914,
+                        0.06807375798234716,
+                        0.06686629098840058,
+                        0.07607714197365567,
+                        0.07951335003599524
+                    ],
+                    "median_s": 0.06841931899543852,
+                    "mean_s": 0.06893093953452384,
+                    "stdev_s": 0.004356120419462725,
+                    "cv_percent": 6.319543080188216,
+                    "min_s": 0.06148176302667707,
+                    "max_s": 0.07951335003599524
+                },
+                "speedup": 1.0594817531161551,
+                "paired_speedup": 1.0912141735655445,
+                "configured_wins": 26,
+                "default_wins": 4,
+                "ties": 0,
+                "configured_win_rate_percent": 86.66666666666667,
+                "time_reduction_percent": 5.6142310088122755,
+                "checks": {
+                    "stable_default": false,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": true
+                },
+                "optimization_candidate": false
+            },
+            "engine_time": {
+                "default": {
+                    "samples_s": [
+                        0.066321,
+                        0.065819,
+                        0.057732,
+                        0.068644,
+                        0.059634,
+                        0.066327,
+                        0.204786,
+                        0.06488,
+                        0.064772,
+                        0.060624,
+                        0.062823,
+                        0.063908,
+                        0.063086,
+                        0.061218,
+                        0.063395,
+                        0.067091,
+                        0.061966,
+                        0.062676,
+                        0.064203,
+                        0.063504,
+                        0.06283,
+                        0.06732,
+                        0.079503,
+                        0.064577,
+                        0.063927,
+                        0.063754,
+                        0.069001,
+                        0.062394,
+                        0.121927,
+                        0.061364
+                    ],
+                    "median_s": 0.0639175,
+                    "mean_s": 0.0710002,
+                    "stdev_s": 0.027622256969635044,
+                    "cv_percent": 38.904477691098116,
+                    "min_s": 0.057732,
+                    "max_s": 0.204786
+                },
+                "configured": {
+                    "samples_s": [
+                        0.060167,
+                        0.059886,
+                        0.064868,
+                        0.065271,
+                        0.057065,
+                        0.06481,
+                        0.061864,
+                        0.065816,
+                        0.069169,
+                        0.061665,
+                        0.063406,
+                        0.064486,
+                        0.060588,
+                        0.06106,
+                        0.068151,
+                        0.064047,
+                        0.06336,
+                        0.061511,
+                        0.067396,
+                        0.064419,
+                        0.059905,
+                        0.064328,
+                        0.066373,
+                        0.066354,
+                        0.07603,
+                        0.064326,
+                        0.064566,
+                        0.062125,
+                        0.072339,
+                        0.074791
+                    ],
+                    "median_s": 0.0643735,
+                    "mean_s": 0.0646714,
+                    "stdev_s": 0.0042684131396848735,
+                    "cv_percent": 6.600155771616005,
+                    "min_s": 0.057065,
+                    "max_s": 0.07603
+                },
+                "speedup": 0.9929163397982089,
+                "paired_speedup": 1.0034587993074726,
+                "configured_wins": 16,
+                "default_wins": 14,
+                "ties": 0,
+                "configured_win_rate_percent": 53.333333333333336,
+                "time_reduction_percent": -0.7134196425079065,
+                "checks": {
+                    "stable_default": false,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            }
+        },
+        {
+            "task": "ghz",
+            "qubits": 18,
+            "configured_cpu_threads": 6,
+            "simulator_options": {
+                "DEFAULT": {
+                    "max_parallel_threads": null,
+                    "max_parallel_experiments": null,
+                    "max_parallel_shots": null,
+                    "statevector_parallel_threshold": 14
+                },
+                "CONFIGURED": {
+                    "max_parallel_threads": 6,
+                    "max_parallel_experiments": 1,
+                    "max_parallel_shots": 1,
+                    "statevector_parallel_threshold": 14
+                }
+            },
+            "execution_orders": [
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ]
+            ],
+            "wall_time": {
+                "default": {
+                    "samples_s": [
+                        0.07851517497329041,
+                        0.07244263595202938,
+                        0.07635070296237245,
+                        0.08361207996495068,
+                        0.07395018299575895,
+                        0.07491610501892865,
+                        0.07480436499463394,
+                        0.07360010500997305,
+                        0.07762981398263946,
+                        0.07291656697634608,
+                        0.06694695603800938,
+                        0.07286695303628221,
+                        0.07315406500129029,
+                        0.07819035998545587,
+                        0.07280252501368523,
+                        0.0761537219514139,
+                        0.08567466802196577,
+                        0.1392785839852877,
+                        0.07843717600917444,
+                        0.07363155495841056,
+                        0.07831572502618656,
+                        0.07098196196602657,
+                        0.07369986199773848,
+                        0.0785757889971137,
+                        0.14770957501605153,
+                        0.07875449798302725,
+                        0.10457115399185568,
+                        0.08100286999251693,
+                        0.07094949996098876,
+                        0.07374770502792671
+                    ],
+                    "median_s": 0.07553491348517127,
+                    "mean_s": 0.08113943122637769,
+                    "stdev_s": 0.018192314935994942,
+                    "cv_percent": 22.421053070040237,
+                    "min_s": 0.06694695603800938,
+                    "max_s": 0.14770957501605153
+                },
+                "configured": {
+                    "samples_s": [
+                        0.07421254302607849,
+                        0.0734597310074605,
+                        0.07337331702001393,
+                        0.08426546899136156,
+                        0.07814207003684714,
+                        0.07210717600537464,
+                        0.0823361609946005,
+                        0.10210487304721028,
+                        0.07867268903646618,
+                        0.07726687198737636,
+                        0.08216568001080304,
+                        0.07092592399567366,
+                        0.07521636597812176,
+                        0.0767257179832086,
+                        0.07717868499457836,
+                        0.07626989198615775,
+                        0.06912689399905503,
+                        0.07621995703084394,
+                        0.07284403301309794,
+                        0.08240914798807353,
+                        0.07372441096231341,
+                        0.0726578920148313,
+                        0.0775793949724175,
+                        0.07241987698944286,
+                        0.0798897190252319,
+                        0.08350650500506163,
+                        0.07920173101592809,
+                        0.07709760003490373,
+                        0.07994997495552525,
+                        0.07708172302227467
+                    ],
+                    "median_s": 0.0770896615285892,
+                    "mean_s": 0.07760440087101111,
+                    "stdev_s": 0.0060280951343841425,
+                    "cv_percent": 7.767723307861937,
+                    "min_s": 0.06912689399905503,
+                    "max_s": 0.10210487304721028
+                },
+                "speedup": 0.9798319513591153,
+                "paired_speedup": 0.9894950964276712,
+                "configured_wins": 13,
+                "default_wins": 17,
+                "ties": 0,
+                "configured_win_rate_percent": 43.333333333333336,
+                "time_reduction_percent": -2.058317103551266,
+                "checks": {
+                    "stable_default": false,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            },
+            "engine_time": {
+                "default": {
+                    "samples_s": [
+                        0.068446,
+                        0.066207,
+                        0.067605,
+                        0.075683,
+                        0.066526,
+                        0.069325,
+                        0.068907,
+                        0.067157,
+                        0.069355,
+                        0.066103,
+                        0.061456,
+                        0.066891,
+                        0.066832,
+                        0.066942,
+                        0.067395,
+                        0.068579,
+                        0.072866,
+                        0.13334,
+                        0.066333,
+                        0.067203,
+                        0.065956,
+                        0.065337,
+                        0.067111,
+                        0.068742,
+                        0.141871,
+                        0.074674,
+                        0.098983,
+                        0.074297,
+                        0.06545,
+                        0.068247
+                    ],
+                    "median_s": 0.0675,
+                    "mean_s": 0.07379396666666667,
+                    "stdev_s": 0.01850468594797905,
+                    "cv_percent": 25.07615023808954,
+                    "min_s": 0.061456,
+                    "max_s": 0.141871
+                },
+                "configured": {
+                    "samples_s": [
+                        0.070256,
+                        0.069867,
+                        0.06762,
+                        0.078996,
+                        0.074014,
+                        0.066831,
+                        0.078059,
+                        0.097725,
+                        0.074256,
+                        0.072996,
+                        0.076882,
+                        0.067127,
+                        0.071156,
+                        0.0721,
+                        0.073347,
+                        0.073197,
+                        0.063087,
+                        0.07114,
+                        0.068467,
+                        0.07829,
+                        0.070395,
+                        0.068906,
+                        0.073882,
+                        0.067223,
+                        0.07639,
+                        0.078769,
+                        0.075413,
+                        0.072097,
+                        0.075369,
+                        0.072527
+                    ],
+                    "median_s": 0.0727615,
+                    "mean_s": 0.0732128,
+                    "stdev_s": 0.006095790941297119,
+                    "cv_percent": 8.326127318306526,
+                    "min_s": 0.063087,
+                    "max_s": 0.097725
+                },
+                "speedup": 0.9276884066436233,
+                "paired_speedup": 0.9443011240294334,
+                "configured_wins": 7,
+                "default_wins": 23,
+                "ties": 0,
+                "configured_win_rate_percent": 23.333333333333332,
+                "time_reduction_percent": -7.794814814814832,
+                "checks": {
+                    "stable_default": false,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            }
+        },
+        {
+            "task": "ghz",
+            "qubits": 20,
+            "configured_cpu_threads": 6,
+            "simulator_options": {
+                "DEFAULT": {
+                    "max_parallel_threads": null,
+                    "max_parallel_experiments": null,
+                    "max_parallel_shots": null,
+                    "statevector_parallel_threshold": 14
+                },
+                "CONFIGURED": {
+                    "max_parallel_threads": 6,
+                    "max_parallel_experiments": 1,
+                    "max_parallel_shots": 1,
+                    "statevector_parallel_threshold": 14
+                }
+            },
+            "execution_orders": [
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "CONFIGURED",
+                    "DEFAULT"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ],
+                [
+                    "DEFAULT",
+                    "CONFIGURED"
+                ]
+            ],
+            "wall_time": {
+                "default": {
+                    "samples_s": [
+                        0.1055295139667578,
+                        0.09923343500122428,
+                        0.09724380099214613,
+                        0.09742682601790875,
+                        0.08492704201489687,
+                        0.10100254800636321,
+                        0.10102641599951312,
+                        0.10641394095728174,
+                        0.14066809200448915,
+                        0.10646952001843601,
+                        0.0901487380033359,
+                        0.08928620000369847,
+                        0.09309440897777677,
+                        0.15361420798581094,
+                        0.09578350395895541,
+                        0.10199053602991626,
+                        0.10853594401851296,
+                        0.08938021602807567,
+                        0.18782824196387082,
+                        0.09916246001375839,
+                        0.10095103800995275,
+                        0.10457612900063396,
+                        0.11746293696342036,
+                        0.17319903895258904,
+                        0.09791103802854195,
+                        0.10524165403330699,
+                        0.09586386295268312,
+                        0.09452758199768141,
+                        0.10225327295484021,
+                        0.1034760819748044
+                    ],
+                    "median_s": 0.10101448200293817,
+                    "mean_s": 0.10814094089437276,
+                    "stdev_s": 0.024111890249396254,
+                    "cv_percent": 22.296726891758478,
+                    "min_s": 0.08492704201489687,
+                    "max_s": 0.18782824196387082
+                },
+                "configured": {
+                    "samples_s": [
+                        0.10535716399317607,
+                        0.107147001021076,
+                        0.10895701497793198,
+                        0.10358320601517335,
+                        0.10432096105068922,
+                        0.10529228701489046,
+                        0.09665542899165303,
+                        0.10424814402358606,
+                        0.10780136694665998,
+                        0.10528846498345956,
+                        0.11036149295978248,
+                        0.10197098203934729,
+                        0.09587405400816351,
+                        0.10566603404004127,
+                        0.10393592604668811,
+                        0.09172844799468294,
+                        0.10994102602126077,
+                        0.10635086602997035,
+                        0.10078723198967054,
+                        0.10549636202631518,
+                        0.1116967280395329,
+                        0.10151423403294757,
+                        0.09588402597000822,
+                        0.10960636899108067,
+                        0.10888584499480203,
+                        0.10723993298597634,
+                        0.10555212100734934,
+                        0.10504950198810548,
+                        0.10941897897282615,
+                        0.10854255000595003
+                    ],
+                    "median_s": 0.10542676300974563,
+                    "mean_s": 0.10480512497209322,
+                    "stdev_s": 0.004759387223129777,
+                    "cv_percent": 4.541177947545098,
+                    "min_s": 0.09172844799468294,
+                    "max_s": 0.1116967280395329
+                },
+                "speedup": 0.9581483782595166,
+                "paired_speedup": 0.956290750472913,
+                "configured_wins": 11,
+                "default_wins": 19,
+                "ties": 0,
+                "configured_win_rate_percent": 36.666666666666664,
+                "time_reduction_percent": -4.367968749945295,
+                "checks": {
+                    "stable_default": false,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            },
+            "engine_time": {
+                "default": {
+                    "samples_s": [
+                        0.095357,
+                        0.091701,
+                        0.088574,
+                        0.091191,
+                        0.080432,
+                        0.094271,
+                        0.092149,
+                        0.094815,
+                        0.133121,
+                        0.102645,
+                        0.079899,
+                        0.084498,
+                        0.087729,
+                        0.145195,
+                        0.086802,
+                        0.092833,
+                        0.100185,
+                        0.082068,
+                        0.177411,
+                        0.091259,
+                        0.094562,
+                        0.092183,
+                        0.105135,
+                        0.158876,
+                        0.088571,
+                        0.095568,
+                        0.090385,
+                        0.087044,
+                        0.089495,
+                        0.098138
+                    ],
+                    "median_s": 0.092166,
+                    "mean_s": 0.0997364,
+                    "stdev_s": 0.023093592826314104,
+                    "cv_percent": 23.154628426847275,
+                    "min_s": 0.079899,
+                    "max_s": 0.177411
+                },
+                "configured": {
+                    "samples_s": [
+                        0.100161,
+                        0.102119,
+                        0.10481,
+                        0.099129,
+                        0.100143,
+                        0.101347,
+                        0.091243,
+                        0.100702,
+                        0.102212,
+                        0.099638,
+                        0.104424,
+                        0.098948,
+                        0.092199,
+                        0.100328,
+                        0.099868,
+                        0.08657,
+                        0.104349,
+                        0.098679,
+                        0.096112,
+                        0.101762,
+                        0.106661,
+                        0.096023,
+                        0.091898,
+                        0.10431,
+                        0.098915,
+                        0.101527,
+                        0.101476,
+                        0.100799,
+                        0.100314,
+                        0.104219
+                    ],
+                    "median_s": 0.100321,
+                    "mean_s": 0.09969616666666667,
+                    "stdev_s": 0.004469091330023584,
+                    "cv_percent": 4.48271130119371,
+                    "min_s": 0.08657,
+                    "max_s": 0.106661
+                },
+                "speedup": 0.9187109378893752,
+                "paired_speedup": 0.9357433612951955,
+                "configured_wins": 8,
+                "default_wins": 22,
+                "ties": 0,
+                "configured_win_rate_percent": 26.666666666666668,
+                "time_reduction_percent": -8.848165267018192,
+                "checks": {
+                    "stable_default": false,
+                    "stable_configured": true,
+                    "median_speedup": false,
+                    "paired_speedup": false,
+                    "configured_win_rate": false
+                },
+                "optimization_candidate": false
+            }
+        }
+    ],
+    "system_fingerprint_after": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "fingerprint_verified": true,
+    "source_profile_unchanged": true,
+    "total_executions": 264,
+    "total_measurements": 240,
+    "total_measured_shots": 983040,
+    "total_simulated_shots": 1081344,
+    "eligible_candidates": 1
+}

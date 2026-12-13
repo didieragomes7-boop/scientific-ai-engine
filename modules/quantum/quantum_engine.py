@@ -1,4 +1,5 @@
 import math
+import os
 
 from qiskit_aer import AerSimulator
 from modules.quantum.circuit_factory import CircuitFactory
@@ -6,10 +7,17 @@ from modules.quantum.circuit_factory import CircuitFactory
 
 class QuantumEngine:
 
-    def __init__(self, device="CPU", precision="double"):
+    def __init__(
+        self, device="CPU", precision="double", cpu_threads=None
+    ):
 
         self.device = device.upper()
         self.precision = precision
+        self.cpu_threads = cpu_threads
+
+        self.validate_cpu_threads(
+            self.device, cpu_threads
+        )
 
         if precision not in ("single", "double"):
             raise ValueError("Invalid precision")
@@ -27,6 +35,41 @@ class QuantumEngine:
             device=self.device,
             precision=self.precision
         )
+
+        if cpu_threads is not None:
+
+            self.simulator.set_options(
+                max_parallel_threads=cpu_threads,
+                max_parallel_experiments=1,
+                max_parallel_shots=1,
+                statevector_parallel_threshold=14
+            )
+
+    @staticmethod
+    def cpu_thread_capacity():
+
+        try:
+            return len(os.sched_getaffinity(0))
+        except (AttributeError, OSError):
+            return os.cpu_count() or 1
+
+    @staticmethod
+    def validate_cpu_threads(device, cpu_threads):
+
+        if cpu_threads is None:
+            return
+
+        if device != "CPU":
+            raise ValueError(
+                "CPU threads require explicit CPU execution"
+            )
+
+        if (
+            type(cpu_threads) is not int
+            or cpu_threads < 1
+            or cpu_threads > QuantumEngine.cpu_thread_capacity()
+        ):
+            raise ValueError("Invalid CPU thread limit")
 
     @staticmethod
     def available_devices():
@@ -77,6 +120,7 @@ class QuantumEngine:
             "shots": shots,
             "device": actual_device,
             "requested_device": self.device,
+            "cpu_threads_limit": self.cpu_threads,
             "method": metadata.get("method"),
             "precision": self.precision,
             "depth": circuit.depth(),
