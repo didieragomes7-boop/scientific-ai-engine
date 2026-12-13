@@ -13,6 +13,7 @@ from modules.service_executors import (
 )
 from modules.quantum.task_executor import prepare_quantum_task
 from modules.mathematics import prepare_mathematical_task
+from modules.data_analysis import prepare_data_analysis_task
 from modules.catalog import QUANTUM_MODULE, build_registry
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
@@ -46,6 +47,11 @@ class ScientificEngine:
         self.module_runtime.register(
             "mathematics",
             prepare_mathematical_task
+        )
+
+        self.module_runtime.register(
+            "data_analysis",
+            prepare_data_analysis_task
         )
 
         self.resource_manager = ResourceManager()

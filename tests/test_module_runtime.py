@@ -195,7 +195,7 @@ class TestModuleRuntime(unittest.TestCase):
 
         self.assertEqual(
             engine.module_runtime.bound_modules(),
-            ("infrastructure", "mathematics", "memory", "quantum")
+            ("data_analysis", "infrastructure", "mathematics", "memory", "quantum")
         )
 
         self.assertIs(

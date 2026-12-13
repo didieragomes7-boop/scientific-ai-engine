@@ -223,8 +223,8 @@ class TestNumericalComputing(unittest.TestCase):
 
         catalog = self.engine.module_registry.catalog()
 
-        self.assertEqual(catalog["module_count"], 4)
-        self.assertEqual(catalog["task_count"], 13)
+        self.assertEqual(catalog["module_count"], 5)
+        self.assertEqual(catalog["task_count"], 15)
 
         for name in (
             "matrix_multiply",

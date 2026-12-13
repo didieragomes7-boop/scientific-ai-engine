@@ -108,6 +108,24 @@ MATHEMATICAL_MODULE = ModuleSpec(
 )
 
 
+DATA_ANALYSIS_MODULE = ModuleSpec(
+    name="data_analysis",
+    description="Scientific measurement and data analysis",
+    tasks=(
+        TaskSpec(
+            name="descriptive_statistics",
+            description="Compute descriptive sample statistics",
+            input_names=("values",)
+        ),
+        TaskSpec(
+            name="linear_regression",
+            description="Fit and validate a linear regression model",
+            input_names=("x", "y")
+        ),
+    )
+)
+
+
 def build_registry():
 
     registry = ModuleRegistry()
@@ -116,7 +134,8 @@ def build_registry():
         QUANTUM_MODULE,
         INFRASTRUCTURE_MODULE,
         MEMORY_MODULE,
-        MATHEMATICAL_MODULE
+        MATHEMATICAL_MODULE,
+        DATA_ANALYSIS_MODULE
     ):
 
         registry.register(module)
