@@ -1,6 +1,7 @@
 import math
 
 from time import perf_counter
+from core.decision_engine import DecisionEngine
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
 from modules.quantum.quantum_engine import QuantumEngine
@@ -19,6 +20,7 @@ class ScientificEngine:
     def __init__(self):
 
         self.resource_manager = ResourceManager()
+        self.decision_engine = DecisionEngine()
         self.memory = ScientificMemory()
         self.validator = ScientificValidator()
         self.quantum_engines = {}
@@ -116,7 +118,9 @@ class ScientificEngine:
                 if task == "rotation" and not math.isfinite(theta):
                     raise ValueError("Invalid rotation angle")
 
-                if device not in QuantumEngine.available_devices():
+                available_devices = QuantumEngine.available_devices()
+
+                if device != "AUTO" and device not in available_devices:
                     raise ValueError(
                         f"Device {device} unavailable"
                     )
@@ -127,6 +131,22 @@ class ScientificEngine:
                 )
 
                 record["resources"] = resources
+
+                if device == "AUTO":
+
+                    decision = self.decision_engine.decide(
+                        resources,
+                        available_devices
+                    )
+
+                    record["decision"] = decision
+
+                    if decision["status"] == "rejected":
+                        raise RuntimeError(decision["reason"])
+
+                    device = decision["selected_device"]
+
+                record["selected_device"] = device
 
                 if device == "CPU":
 
@@ -203,7 +223,9 @@ class ScientificEngine:
             record["message"] = str(error)
 
             if task in self.QUANTUM_TASKS:
-                record["requested_device"] = device
+                record["requested_device"] = record.get(
+                    "parameters", {}
+                ).get("device", device)
 
         record["execution_time_s"] = round(
             perf_counter() - start, 6

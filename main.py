@@ -15,7 +15,7 @@ def main():
     parser.add_argument(
         "--device",
         type=str.upper,
-        choices=["CPU", "GPU"],
+        choices=["CPU", "GPU", "AUTO"],
         default="CPU"
     )
 
