@@ -10,15 +10,25 @@ class ScientificEngine:
     def __init__(self):
         self.resource_manager = ResourceManager()
         self.memory = ScientificMemory()
-        self.quantum = QuantumEngine()
         self.validator = ScientificValidator()
+        self.quantum_engines = {}
 
         self.tasks = {
-            "resource_scan": self.resource_manager.scan,
-            "bell_state": self.quantum.bell_state
+            "resource_scan": self.resource_manager.scan
         }
 
-    def execute(self, task):
+    def get_quantum_engine(self, device="CPU"):
+        device = device.upper()
+
+        if device not in self.quantum_engines:
+            self.quantum_engines[device] = QuantumEngine(
+                device=device
+            )
+
+        return self.quantum_engines[device]
+
+    def execute(self, task, device="CPU"):
+
         if task == "history":
             return {
                 "status": "success",
@@ -29,10 +39,15 @@ class ScientificEngine:
         start = perf_counter()
 
         try:
-            if task not in self.tasks:
-                raise ValueError("Unknown task")
+            if task == "bell_state":
+                quantum = self.get_quantum_engine(device)
+                result = quantum.bell_state()
 
-            result = self.tasks[task]()
+            elif task in self.tasks:
+                result = self.tasks[task]()
+
+            else:
+                raise ValueError("Unknown task")
 
             record = {
                 "status": "success",
@@ -41,7 +56,10 @@ class ScientificEngine:
             }
 
             if task == "bell_state":
-                record["validation"] = self.validator.validate_bell(result)
+                record["validation"] = (
+                    self.validator.validate_bell(result)
+                )
+
                 if not record["validation"]["passed"]:
                     record["status"] = "validation_failed"
 
@@ -51,6 +69,9 @@ class ScientificEngine:
                 "task": task,
                 "message": str(error)
             }
+
+            if task == "bell_state":
+                record["requested_device"] = device
 
         record["execution_time_s"] = round(
             perf_counter() - start, 6

@@ -1,0 +1,37 @@
+{
+    "timestamp": "2026-12-13T02:09:15.349422+00:00",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "cpu": {
+        "physical_cores": 6,
+        "logical_cores": 12,
+        "usage_percent": 0.1
+    },
+    "ram": {
+        "total_bytes": 8240975872,
+        "available_bytes": 7664861184,
+        "total_gib": 7.68,
+        "available_gib": 7.14,
+        "usage_percent": 7.0
+    },
+    "gpu": {
+        "available": true,
+        "devices": [
+            {
+                "name": "NVIDIA GeForce RTX 3060 Ti",
+                "memory_total_mib": 8192.0,
+                "memory_used_mib": 884.0,
+                "memory_free_mib": 7141.0,
+                "usage_percent": 12.0,
+                "temperature_c": 48.0,
+                "power_w": 18.61
+            }
+        ]
+    },
+    "storage": {
+        "total_gib": 1006.85,
+        "free_gib": 913.52,
+        "usage_percent": 4.4
+    }
+}
