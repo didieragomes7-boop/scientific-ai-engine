@@ -1,13 +1,23 @@
+import math
+
+from time import perf_counter
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
 from modules.quantum.quantum_engine import QuantumEngine
 from validation.scientific_validator import ScientificValidator
-from time import perf_counter
 
 
 class ScientificEngine:
 
+    QUANTUM_TASKS = {
+        "bell_state",
+        "superposition",
+        "ghz",
+        "rotation"
+    }
+
     def __init__(self):
+
         self.resource_manager = ResourceManager()
         self.memory = ScientificMemory()
         self.validator = ScientificValidator()
@@ -17,17 +27,31 @@ class ScientificEngine:
             "resource_scan": self.resource_manager.scan
         }
 
-    def get_quantum_engine(self, device="CPU"):
-        device = device.upper()
+    def get_quantum_engine(
+        self, device="CPU", precision="double"
+    ):
 
-        if device not in self.quantum_engines:
-            self.quantum_engines[device] = QuantumEngine(
-                device=device
+        device = device.upper()
+        key = (device, precision)
+
+        if key not in self.quantum_engines:
+
+            self.quantum_engines[key] = QuantumEngine(
+                device=device,
+                precision=precision
             )
 
-        return self.quantum_engines[device]
+        return self.quantum_engines[key]
 
-    def execute(self, task, device="CPU"):
+    def execute(
+        self,
+        task,
+        device="CPU",
+        qubits=None,
+        shots=1024,
+        theta=90.0,
+        precision="double"
+    ):
 
         if task == "history":
             return {
@@ -38,39 +62,147 @@ class ScientificEngine:
 
         start = perf_counter()
 
+        record = {
+            "status": "success",
+            "task": task
+        }
+
         try:
-            if task == "bell_state":
-                quantum = self.get_quantum_engine(device)
-                result = quantum.bell_state()
 
-            elif task in self.tasks:
-                result = self.tasks[task]()
+            if task in self.QUANTUM_TASKS:
 
-            else:
-                raise ValueError("Unknown task")
+                device = device.upper()
 
-            record = {
-                "status": "success",
-                "task": task,
-                "result": result
-            }
+                defaults = {
+                    "bell_state": 2,
+                    "superposition": 1,
+                    "ghz": 3,
+                    "rotation": 1
+                }
 
-            if task == "bell_state":
-                record["validation"] = (
-                    self.validator.validate_bell(result)
+                if qubits is None:
+                    qubits = defaults[task]
+
+                record["parameters"] = {
+                    "device": device,
+                    "qubits": qubits,
+                    "shots": shots,
+                    "precision": precision
+                }
+
+                if task == "rotation":
+                    record["parameters"]["theta_deg"] = theta
+
+                if type(qubits) is not int or not 1 <= qubits <= 20:
+                    raise ValueError(
+                        "Temporary execution limit: 1 to 20 qubits"
+                    )
+
+                if type(shots) is not int or not 1 <= shots <= 1000000:
+                    raise ValueError("Invalid shot count")
+
+                if precision not in ("single", "double"):
+                    raise ValueError("Invalid precision")
+
+                if task == "bell_state" and qubits != 2:
+                    raise ValueError("Bell requires 2 qubits")
+
+                if task == "rotation" and qubits != 1:
+                    raise ValueError("Rotation requires 1 qubit")
+
+                if task == "ghz" and qubits < 2:
+                    raise ValueError("GHZ requires at least 2 qubits")
+
+                if task == "rotation" and not math.isfinite(theta):
+                    raise ValueError("Invalid rotation angle")
+
+                if device not in QuantumEngine.available_devices():
+                    raise ValueError(
+                        f"Device {device} unavailable"
+                    )
+
+                resources = self.resource_manager.assess_feasibility(
+                    qubits=qubits,
+                    precision=precision
                 )
+
+                record["resources"] = resources
+
+                if device == "CPU":
+
+                    feasible = (
+                        resources["cpu"]["memory_feasible"] is True
+                    )
+
+                elif device == "GPU":
+
+                    feasible = (
+                        len(resources["gpu"]) == 1
+                        and resources["gpu"][0]["memory_feasible"] is True
+                    )
+
+                else:
+                    raise ValueError("Invalid device")
+
+                if not feasible:
+                    raise RuntimeError(
+                        "Insufficient or unverified memory"
+                    )
+
+                quantum = self.get_quantum_engine(
+                    device=device,
+                    precision=precision
+                )
+
+                if task == "bell_state":
+
+                    result = quantum.bell_state(shots=shots)
+                    validate = self.validator.validate_bell
+
+                elif task == "superposition":
+
+                    result = quantum.superposition(
+                        qubits=qubits,
+                        shots=shots
+                    )
+                    validate = self.validator.validate_superposition
+
+                elif task == "ghz":
+
+                    result = quantum.ghz_state(
+                        qubits=qubits,
+                        shots=shots
+                    )
+                    validate = self.validator.validate_ghz
+
+                else:
+
+                    result = quantum.rotation(
+                        theta=math.radians(theta),
+                        shots=shots
+                    )
+                    validate = self.validator.validate_rotation
+
+                record["result"] = result
+                record["validation"] = validate(result)
 
                 if not record["validation"]["passed"]:
                     record["status"] = "validation_failed"
 
-        except Exception as error:
-            record = {
-                "status": "error",
-                "task": task,
-                "message": str(error)
-            }
+            elif task in self.tasks:
 
-            if task == "bell_state":
+                record["result"] = self.tasks[task]()
+
+            else:
+
+                raise ValueError("Unknown task")
+
+        except Exception as error:
+
+            record["status"] = "error"
+            record["message"] = str(error)
+
+            if task in self.QUANTUM_TASKS:
                 record["requested_device"] = device
 
         record["execution_time_s"] = round(
@@ -78,8 +210,11 @@ class ScientificEngine:
         )
 
         try:
+
             record["memory_id"] = self.memory.save(record)
+
         except Exception as error:
+
             record["memory_error"] = str(error)
 
         return record

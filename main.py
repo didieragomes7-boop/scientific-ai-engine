@@ -5,6 +5,7 @@ from core.engine import ScientificEngine
 
 
 def main():
+
     parser = argparse.ArgumentParser(
         description="Scientific AI Engine V0.2.0-dev"
     )
@@ -15,8 +16,32 @@ def main():
         "--device",
         type=str.upper,
         choices=["CPU", "GPU"],
-        default="CPU",
-        help="Quantum simulation device"
+        default="CPU"
+    )
+
+    parser.add_argument(
+        "--qubits",
+        type=int,
+        default=None
+    )
+
+    parser.add_argument(
+        "--shots",
+        type=int,
+        default=1024
+    )
+
+    parser.add_argument(
+        "--theta",
+        type=float,
+        default=90.0,
+        help="Rotation angle in degrees"
+    )
+
+    parser.add_argument(
+        "--precision",
+        choices=["single", "double"],
+        default="double"
     )
 
     args = parser.parse_args()
@@ -24,12 +49,18 @@ def main():
     engine = ScientificEngine()
 
     result = engine.execute(
-        args.task,
-        device=args.device
+        task=args.task,
+        device=args.device,
+        qubits=args.qubits,
+        shots=args.shots,
+        theta=args.theta,
+        precision=args.precision
     )
 
     print(json.dumps(result, indent=4))
 
+    return 0 if result["status"] == "success" else 1
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,12 +1,18 @@
-from qiskit import QuantumCircuit
+import math
+
 from qiskit_aer import AerSimulator
+from modules.quantum.circuit_factory import CircuitFactory
 
 
 class QuantumEngine:
 
-    def __init__(self, device="CPU"):
+    def __init__(self, device="CPU", precision="double"):
 
         self.device = device.upper()
+        self.precision = precision
+
+        if precision not in ("single", "double"):
+            raise ValueError("Invalid precision")
 
         available = AerSimulator().available_devices()
 
@@ -18,22 +24,24 @@ class QuantumEngine:
 
         self.simulator = AerSimulator(
             method="statevector",
-            device=self.device
+            device=self.device,
+            precision=self.precision
         )
 
     @staticmethod
     def available_devices():
-        return list(
-            AerSimulator().available_devices()
-        )
+        return list(AerSimulator().available_devices())
 
-    def bell_state(self, shots=1024):
+    def run_circuit(self, circuit, experiment, shots=1024):
 
-        circuit = QuantumCircuit(2, 2)
+        if type(shots) is not int or not 1 <= shots <= 1000000:
+            raise ValueError("Shots must be between 1 and 1000000")
 
-        circuit.h(0)
-        circuit.cx(0, 1)
-        circuit.measure([0, 1], [0, 1])
+        # Temporary safety limit until resource integration
+        if circuit.num_qubits > 20:
+            raise ValueError(
+                "Temporary execution limit: 20 qubits"
+            )
 
         result = self.simulator.run(
             circuit,
@@ -55,24 +63,89 @@ class QuantumEngine:
 
         counts = result.get_counts()
 
+        if sum(counts.values()) != shots:
+            raise RuntimeError("Unexpected shot count")
+
         probabilities = {
-            state: counts.get(state, 0) / shots
-            for state in ("00", "01", "10", "11")
+            state: count / shots
+            for state, count in counts.items()
         }
 
-        correlation_rate = (
-            counts.get("00", 0)
-            + counts.get("11", 0)
-        ) / shots
-
         return {
-            "experiment": "Bell state",
-            "qubits": 2,
+            "experiment": experiment,
+            "qubits": circuit.num_qubits,
             "shots": shots,
             "device": actual_device,
             "requested_device": self.device,
             "method": metadata.get("method"),
+            "precision": self.precision,
+            "depth": circuit.depth(),
+            "operations": dict(circuit.count_ops()),
             "counts": counts,
-            "probabilities": probabilities,
-            "correlation_rate": correlation_rate
+            "probabilities": probabilities
         }
+
+    def bell_state(self, shots=1024):
+
+        report = self.run_circuit(
+            CircuitFactory.bell(),
+            "Bell state",
+            shots
+        )
+
+        counts = report["counts"]
+
+        report["probabilities"] = {
+            state: counts.get(state, 0) / shots
+            for state in ("00", "01", "10", "11")
+        }
+
+        report["correlation_rate"] = (
+            counts.get("00", 0)
+            + counts.get("11", 0)
+        ) / shots
+
+        return report
+
+    def superposition(self, qubits=1, shots=1024):
+
+        return self.run_circuit(
+            CircuitFactory.superposition(qubits),
+            "Superposition",
+            shots
+        )
+
+    def ghz_state(self, qubits=3, shots=1024):
+
+        report = self.run_circuit(
+            CircuitFactory.ghz(qubits),
+            "GHZ state",
+            shots
+        )
+
+        counts = report["counts"]
+
+        report["correlation_rate"] = (
+            counts.get("0" * qubits, 0)
+            + counts.get("1" * qubits, 0)
+        ) / shots
+
+        return report
+
+    def rotation(self, theta=math.pi / 2, shots=1024):
+
+        report = self.run_circuit(
+            CircuitFactory.rotation(theta),
+            "Ry rotation",
+            shots
+        )
+
+        report["theta_rad"] = theta
+        report["theta_deg"] = math.degrees(theta)
+
+        report["theoretical_probabilities"] = {
+            "0": math.cos(theta / 2) ** 2,
+            "1": math.sin(theta / 2) ** 2
+        }
+
+        return report
