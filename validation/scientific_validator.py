@@ -108,6 +108,14 @@ class ScientificValidator:
             **metrics
         }
 
+    @staticmethod
+    def minimum_superposition_shots(qubits):
+
+        if type(qubits) is not int or qubits < 1:
+            raise ValueError("Invalid qubits")
+
+        return 5 * (2 ** qubits)
+
     def validate_superposition(self, result):
 
         from scipy.stats import chi2
@@ -121,7 +129,9 @@ class ScientificValidator:
         categories = 2 ** qubits
         expected = shots / categories
 
-        checks["sufficient_sampling"] = expected >= 5
+        checks["sufficient_sampling"] = (
+            shots >= self.minimum_superposition_shots(qubits)
+        )
 
         if not all(checks.values()):
             return self.build_report(

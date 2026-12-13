@@ -51,6 +51,12 @@ def main():
         help="Maximum CPU threads for explicit CPU execution"
     )
 
+    parser.add_argument(
+        "--plan",
+        action="store_true",
+        help="Plan a scientific task without executing it"
+    )
+
     args = parser.parse_args()
 
     engine = ScientificEngine()
@@ -62,12 +68,16 @@ def main():
         shots=args.shots,
         theta=args.theta,
         precision=args.precision,
-        cpu_threads=args.cpu_threads
+        cpu_threads=args.cpu_threads,
+        plan_only=args.plan
     )
 
     print(json.dumps(result, indent=4))
 
-    return 0 if result["status"] == "success" else 1
+    return (
+        0 if result["status"] in ("success", "planned")
+        else 1
+    )
 
 
 if __name__ == "__main__":

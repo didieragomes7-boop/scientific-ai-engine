@@ -2,6 +2,7 @@ import math
 
 from time import perf_counter
 from core.decision_engine import DecisionEngine
+from core.workload_estimator import WorkloadEstimator
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
 from memory.memory_advisor import MemoryAdvisor
@@ -72,10 +73,15 @@ class ScientificEngine:
         shots=1024,
         theta=90.0,
         precision="double",
-        cpu_threads=None
+        cpu_threads=None,
+        plan_only=False
     ):
 
-        if task == "history" and cpu_threads is None:
+        if (
+            task == "history"
+            and cpu_threads is None
+            and not plan_only
+        ):
             return {
                 "status": "success",
                 "task": task,
@@ -89,7 +95,17 @@ class ScientificEngine:
             "task": task
         }
 
+        if plan_only:
+
+            record["mode"] = "planning"
+            record["simulation_executed"] = False
+
         try:
+
+            if plan_only and task not in self.QUANTUM_TASKS:
+                raise ValueError(
+                    "Planning requires a quantum task"
+                )
 
             if (
                 cpu_threads is not None
@@ -156,6 +172,15 @@ class ScientificEngine:
                 if task == "rotation" and not math.isfinite(theta):
                     raise ValueError("Invalid rotation angle")
 
+                if plan_only:
+
+                    record["workload"] = WorkloadEstimator.estimate(
+                        task=task,
+                        qubits=qubits,
+                        shots=shots,
+                        precision=precision
+                    )
+
                 available_devices = QuantumEngine.available_devices()
 
                 if device != "AUTO" and device not in available_devices:
@@ -185,6 +210,16 @@ class ScientificEngine:
                     )
 
                 record["resources"] = resources
+
+                if plan_only:
+
+                    record["resource_budget"] = (
+                        WorkloadEstimator.assess_resources(
+                            record["workload"],
+                            resources,
+                            available_devices
+                        )
+                    )
 
                 if device == "AUTO":
 
@@ -287,6 +322,57 @@ class ScientificEngine:
                         "Insufficient or unverified memory"
                     )
 
+                if plan_only:
+
+                    minimum_shots = (
+                        self.validator.minimum_superposition_shots(
+                            qubits
+                        )
+                        if task == "superposition"
+                        else None
+                    )
+
+                    sampling_feasible = (
+                        minimum_shots is None
+                        or shots >= minimum_shots
+                    )
+
+                    record["validation_preflight"] = {
+                        "minimum_shots_for_current_test":
+                            minimum_shots,
+                        "requested_shots": shots,
+                        "sampling_feasible":
+                            sampling_feasible,
+                        "scientific_validation_performed":
+                            False
+                    }
+
+                    record["plan"] = {
+                        "selected_device": device,
+                        "qubits": qubits,
+                        "shots": shots,
+                        "precision": precision,
+                        "cpu_threads_limit": cpu_threads,
+                        "requires_fresh_resource_check": True,
+                        "memory_estimate_only": True
+                    }
+
+                    if not sampling_feasible:
+
+                        raise ValueError(
+                            f"Insufficient sampling: "
+                            f"minimum {minimum_shots} shots "
+                            f"for current validation method"
+                        )
+
+                    record["status"] = "planned"
+
+                    record["execution_time_s"] = round(
+                        perf_counter() - start, 6
+                    )
+
+                    return record
+
                 execution_options = {
                     "device": device,
                     "precision": precision
@@ -357,6 +443,9 @@ class ScientificEngine:
         record["execution_time_s"] = round(
             perf_counter() - start, 6
         )
+
+        if plan_only:
+            return record
 
         try:
 

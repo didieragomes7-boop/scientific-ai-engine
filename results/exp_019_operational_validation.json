@@ -1,0 +1,642 @@
+{
+    "experiment": "EXP 019-C",
+    "timestamp": "2026-12-13T21:44:17.085800+00:00",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "plans": [
+        {
+            "task": "ghz",
+            "parameters": {
+                "device": "AUTO",
+                "qubits": 20,
+                "shots": 4096
+            },
+            "status": "planned",
+            "selected_device": "GPU",
+            "workload": {
+                "task": "ghz",
+                "qubits": 20,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 1048576,
+                    "possible_bitstrings": 1048576,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 16777216,
+                    "statevector_mib": 16.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false
+                },
+                "measurement": {
+                    "logical_measured_bits": 81920,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 20,
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5994892492,
+                    "required_statevector_bytes": 16777216,
+                    "remaining_budget_bytes": 5978115276,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.2798584965850293,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6174015488,
+                    "required_statevector_bytes": 16777216,
+                    "remaining_budget_bytes": 6157238272,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.2717391304347826,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                }
+            },
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "decision": {
+                "status": "accepted",
+                "policy": "performance_memory_v1",
+                "qubits": 20,
+                "gpu_threshold": 15,
+                "preferred_device": "GPU",
+                "selected_device": "GPU",
+                "candidates": {
+                    "CPU": true,
+                    "GPU": true
+                },
+                "reason": "Preferred device is feasible",
+                "memory_used": true,
+                "memory_advice": {
+                    "task": "ghz",
+                    "qubits": 20,
+                    "shots": 4096,
+                    "precision": "double",
+                    "source": "performance_memory",
+                    "status": "recommended",
+                    "recommended_device": "GPU",
+                    "knowledge_matches": 2,
+                    "eligible_profiles": 1,
+                    "profile_id": 3,
+                    "profile_sha256": "bb04b4edbead81e4ac4e84419ae043783b9e1371a72ee79007eb44415003b41d",
+                    "benchmark_sha256": "3fa6176dae780b3f56438e07b6c850913f96c9cef968b93287d9239c49957724",
+                    "system_sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9",
+                    "evaluation": {
+                        "profile_id": 3,
+                        "task": "ghz",
+                        "qubits": 20,
+                        "admissible": true,
+                        "recommended_device": "GPU",
+                        "status": "admissible",
+                        "gpu_speedup": 3.1808104473138754,
+                        "cpu_cv_percent": 7.867614028192368,
+                        "gpu_cv_percent": 18.607894539495604,
+                        "reason": "Compatibility, provenance and statistical criteria satisfied"
+                    },
+                    "reason": "Compatibility, provenance and statistical criteria satisfied",
+                    "evidence_validation": {
+                        "passed": true,
+                        "checks": {
+                            "benchmark_hash": true,
+                            "system_fingerprint": true,
+                            "configuration": true,
+                            "sample_count": true,
+                            "cpu_source_statistics": true,
+                            "cpu_profile_statistics": true,
+                            "gpu_source_statistics": true,
+                            "gpu_profile_statistics": true,
+                            "median_speedup": true,
+                            "paired_speedup": true,
+                            "paired_wins": true,
+                            "cpu_threads": true
+                        },
+                        "passed_checks": 12,
+                        "total_checks": 12,
+                        "recomputed_gpu_speedup": 3.1808104473138754,
+                        "recomputed_paired_speedup": 3.1466035721868826,
+                        "cpu_cv_percent": 7.867614028192368,
+                        "gpu_cv_percent": 18.607894539495604
+                    },
+                    "gpu_speedup": 3.1808104473138754,
+                    "reference_cpu_threads": 6
+                }
+            },
+            "message": null,
+            "history_unchanged": true
+        },
+        {
+            "task": "ghz",
+            "parameters": {
+                "device": "CPU",
+                "qubits": 20,
+                "shots": 4096,
+                "cpu_threads": 6
+            },
+            "status": "planned",
+            "selected_device": "CPU",
+            "workload": {
+                "task": "ghz",
+                "qubits": 20,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 1048576,
+                    "possible_bitstrings": 1048576,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 16777216,
+                    "statevector_mib": 16.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false
+                },
+                "measurement": {
+                    "logical_measured_bits": 81920,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 20,
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5879860428,
+                    "required_statevector_bytes": 16777216,
+                    "remaining_budget_bytes": 5863083212,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.2853335756084719,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6063285862,
+                    "required_statevector_bytes": 16777216,
+                    "remaining_budget_bytes": 6046508646,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.27670171556889067,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                }
+            },
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "decision": null,
+            "message": null,
+            "history_unchanged": true
+        },
+        {
+            "task": "superposition",
+            "parameters": {
+                "device": "CPU",
+                "qubits": 12,
+                "shots": 4096
+            },
+            "status": "error",
+            "selected_device": "CPU",
+            "workload": {
+                "task": "superposition",
+                "qubits": 12,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 4096,
+                    "possible_bitstrings": 4096,
+                    "ideal_support_upper_bound": 4096
+                },
+                "memory": {
+                    "statevector_bytes": 65536,
+                    "statevector_mib": 0.0625,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false
+                },
+                "measurement": {
+                    "logical_measured_bits": 49152,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 4096
+                },
+                "sampling": {
+                    "minimum_shots": 20480,
+                    "expected_count_per_outcome": 1.0,
+                    "current_sampling_feasible": false,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": 20480,
+                    "maximum_qubits_at_current_shots": 9
+                },
+                "limits": {
+                    "maximum_qubits": 20,
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5882186956,
+                    "required_statevector_bytes": 65536,
+                    "remaining_budget_bytes": 5882121420,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.001114143438320188,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6063285862,
+                    "required_statevector_bytes": 65536,
+                    "remaining_budget_bytes": 6063220326,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.0010808660764409792,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                }
+            },
+            "validation_preflight": {
+                "minimum_shots_for_current_test": 20480,
+                "requested_shots": 4096,
+                "sampling_feasible": false,
+                "scientific_validation_performed": false
+            },
+            "decision": null,
+            "message": "Insufficient sampling: minimum 20480 shots for current validation method",
+            "history_unchanged": true
+        },
+        {
+            "task": "superposition",
+            "parameters": {
+                "device": "CPU",
+                "qubits": 12,
+                "shots": 20480
+            },
+            "status": "planned",
+            "selected_device": "CPU",
+            "workload": {
+                "task": "superposition",
+                "qubits": 12,
+                "shots": 20480,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 4096,
+                    "possible_bitstrings": 4096,
+                    "ideal_support_upper_bound": 4096
+                },
+                "memory": {
+                    "statevector_bytes": 65536,
+                    "statevector_mib": 0.0625,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false
+                },
+                "measurement": {
+                    "logical_measured_bits": 245760,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 4096
+                },
+                "sampling": {
+                    "minimum_shots": 20480,
+                    "expected_count_per_outcome": 5.0,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": 20480,
+                    "maximum_qubits_at_current_shots": 12
+                },
+                "limits": {
+                    "maximum_qubits": 20,
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5881606963,
+                    "required_statevector_bytes": 65536,
+                    "remaining_budget_bytes": 5881541427,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.00111425330547032,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6063285862,
+                    "required_statevector_bytes": 65536,
+                    "remaining_budget_bytes": 6063220326,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.0010808660764409792,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                }
+            },
+            "validation_preflight": {
+                "minimum_shots_for_current_test": 20480,
+                "requested_shots": 20480,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "decision": null,
+            "message": null,
+            "history_unchanged": true
+        },
+        {
+            "task": "superposition",
+            "parameters": {
+                "device": "CPU",
+                "qubits": 20,
+                "shots": 1000000
+            },
+            "status": "error",
+            "selected_device": "CPU",
+            "workload": {
+                "task": "superposition",
+                "qubits": 20,
+                "shots": 1000000,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 1048576,
+                    "possible_bitstrings": 1048576,
+                    "ideal_support_upper_bound": 1048576
+                },
+                "memory": {
+                    "statevector_bytes": 16777216,
+                    "statevector_mib": 16.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false
+                },
+                "measurement": {
+                    "logical_measured_bits": 20000000,
+                    "maximum_distinct_observed_bitstrings": 1000000,
+                    "ideal_distinct_bitstrings_upper_bound": 1000000
+                },
+                "sampling": {
+                    "minimum_shots": 5242880,
+                    "expected_count_per_outcome": 0.95367431640625,
+                    "current_sampling_feasible": false,
+                    "possible_within_shot_limit": false,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": 17
+                },
+                "limits": {
+                    "maximum_qubits": 20,
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5878064742,
+                    "required_statevector_bytes": 16777216,
+                    "remaining_budget_bytes": 5861287526,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.2854207419684116,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6063285862,
+                    "required_statevector_bytes": 16777216,
+                    "remaining_budget_bytes": 6046508646,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 0.27670171556889067,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 20,
+                    "memory_estimate_only": true
+                }
+            },
+            "validation_preflight": {
+                "minimum_shots_for_current_test": 5242880,
+                "requested_shots": 1000000,
+                "sampling_feasible": false,
+                "scientific_validation_performed": false
+            },
+            "decision": null,
+            "message": "Insufficient sampling: minimum 5242880 shots for current validation method",
+            "history_unchanged": true
+        }
+    ],
+    "executions": [
+        {
+            "task": "ghz",
+            "parameters": {
+                "device": "AUTO",
+                "qubits": 20,
+                "shots": 4096
+            },
+            "status": "success",
+            "planned_device": "GPU",
+            "executed_device": "GPU",
+            "device_matches_plan": true,
+            "shots": 4096,
+            "distinct_outcomes": 2,
+            "cpu_threads_limit": null,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "execution_time_s": 1.047045,
+            "temporary_memory_id": 1
+        },
+        {
+            "task": "ghz",
+            "parameters": {
+                "device": "CPU",
+                "qubits": 20,
+                "shots": 4096,
+                "cpu_threads": 6
+            },
+            "status": "success",
+            "planned_device": "CPU",
+            "executed_device": "CPU",
+            "device_matches_plan": true,
+            "shots": 4096,
+            "distinct_outcomes": 2,
+            "cpu_threads_limit": 6,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "execution_time_s": 0.081504,
+            "temporary_memory_id": 2
+        },
+        {
+            "task": "superposition",
+            "parameters": {
+                "device": "CPU",
+                "qubits": 12,
+                "shots": 20480
+            },
+            "status": "success",
+            "planned_device": "CPU",
+            "executed_device": "CPU",
+            "device_matches_plan": true,
+            "shots": 20480,
+            "distinct_outcomes": 4074,
+            "cpu_threads_limit": null,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "sufficient_sampling": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "chi_squared": 4106.4,
+                "degrees_of_freedom": 4095,
+                "expected_count": 5.0,
+                "p_value": 0.44701086635964327,
+                "significance_level": 0.01
+            },
+            "execution_time_s": 0.081641,
+            "temporary_memory_id": 3
+        }
+    ],
+    "temporary_history_records": 3,
+    "system_fingerprint_after": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "fingerprint_verified": true,
+    "total_plans": 5,
+    "total_executions": 3,
+    "accepted_plans": 3,
+    "rejected_plans": 2,
+    "total_simulated_shots": 28672,
+    "scientific_validation_passed": 3,
+    "operational_validation_passed": true
+}
