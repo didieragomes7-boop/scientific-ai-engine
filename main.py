@@ -7,7 +7,7 @@ from core.engine import ScientificEngine
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Scientific AI Engine V0.2.0-dev"
+        description="Scientific AI Engine V0.2.0"
     )
 
     parser.add_argument("task")
