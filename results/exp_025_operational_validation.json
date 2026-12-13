@@ -1,0 +1,1435 @@
+{
+    "experiment": "EXP 025-C",
+    "timestamp": "2026-12-13T23:53:05.567627+00:00",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "workflows": [
+        {
+            "schema_version": 1,
+            "run_id": "ad115d330f984802b720f20cdc08278f",
+            "workflow_id": "optical_calibration",
+            "workflow_fingerprint": "6cd7797e5ff3d627022c61a9b5e7c22741f13258e79a3f97098fc3482e4a591d",
+            "workflow": {
+                "schema_version": 1,
+                "workflow_id": "optical_calibration",
+                "steps": [
+                    {
+                        "id": "statistics",
+                        "task": "descriptive_statistics",
+                        "inputs": {
+                            "values": [
+                                98,
+                                99,
+                                100,
+                                101,
+                                102
+                            ]
+                        }
+                    },
+                    {
+                        "id": "calibration",
+                        "task": "linear_regression",
+                        "inputs": {
+                            "x": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    {
+                        "id": "primitive",
+                        "task": "symbolic_integrate",
+                        "inputs": {
+                            "coefficients": [
+                                0,
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "started_at": "2026-12-13T23:53:05.574639+00:00",
+            "status": "success",
+            "total_steps": 3,
+            "attempted_steps": 3,
+            "completed_steps": 3,
+            "skipped_steps": 0,
+            "steps": [
+                {
+                    "step_id": "statistics",
+                    "module": "data_analysis",
+                    "task": "descriptive_statistics",
+                    "resolved_inputs": {
+                        "values": [
+                            98,
+                            99,
+                            100,
+                            101,
+                            102
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "descriptive_statistics",
+                        "parameters": {
+                            "inputs": {
+                                "values": [
+                                    98,
+                                    99,
+                                    100,
+                                    101,
+                                    102
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "descriptive_statistics",
+                            "backend": "numpy",
+                            "backend_version": "2.5.5",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "population_ddof": 0,
+                            "sample_ddof": 1,
+                            "standard_error_assumption": "independent_identically_distributed_samples",
+                            "statistics": {
+                                "count": 5,
+                                "minimum": 98.0,
+                                "maximum": 102.0,
+                                "mean": 100.0,
+                                "median": 100.0,
+                                "population_variance": 2.0,
+                                "sample_variance": 2.5,
+                                "population_std": 1.4142135623730951,
+                                "sample_std": 1.5811388300841898,
+                                "standard_error_mean": 0.7071067811865476
+                            }
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "independent_fraction_statistics",
+                            "relative_tolerance": 1e-12,
+                            "mean_absolute_tolerance": 1.8118839761882555e-13,
+                            "checked_statistics": 10,
+                            "checks": {
+                                "count": true,
+                                "minimum": true,
+                                "maximum": true,
+                                "mean": true,
+                                "median": true,
+                                "population_variance": true,
+                                "sample_variance": true,
+                                "population_std": true,
+                                "sample_std": true,
+                                "standard_error_mean": true
+                            },
+                            "reference_statistics": {
+                                "count": 5,
+                                "minimum": 98.0,
+                                "maximum": 102.0,
+                                "mean": 100.0,
+                                "median": 100.0,
+                                "population_variance": 2.0,
+                                "sample_variance": 2.5,
+                                "population_std": 1.4142135623730951,
+                                "sample_std": 1.5811388300841898,
+                                "standard_error_mean": 0.7071067811865476
+                            }
+                        },
+                        "execution_time_s": 0.000402,
+                        "memory_id": 1
+                    },
+                    "status": "success"
+                },
+                {
+                    "step_id": "calibration",
+                    "module": "data_analysis",
+                    "task": "linear_regression",
+                    "resolved_inputs": {
+                        "x": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4
+                        ],
+                        "y": [
+                            1,
+                            3,
+                            4,
+                            7,
+                            10
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "linear_regression",
+                        "parameters": {
+                            "inputs": {
+                                "x": [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ],
+                                "y": [
+                                    1,
+                                    3,
+                                    4,
+                                    7,
+                                    10
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "linear_regression",
+                            "backend": "scipy.stats.linregress",
+                            "backend_version": "1.18.1",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "model": "ordinary_least_squares",
+                            "includes_intercept": true,
+                            "residual_degrees_of_freedom": 3,
+                            "metrics": {
+                                "count": 5,
+                                "slope": 2.2,
+                                "intercept": 0.5999999999999996,
+                                "r_squared": 0.9680000000000002,
+                                "residuals": [
+                                    0.40000000000000036,
+                                    0.20000000000000018,
+                                    -1.0,
+                                    -0.20000000000000018,
+                                    0.5999999999999996
+                                ],
+                                "residual_sum_squares": 1.6,
+                                "rmse": 0.565685424949238,
+                                "residual_standard_error": 0.7302967433402214
+                            }
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "independent_fraction_least_squares",
+                            "relative_tolerance": 1e-12,
+                            "residual_absolute_tolerance": 9e-12,
+                            "slope_absolute_tolerance": 2.25e-12,
+                            "intercept_absolute_tolerance": 1.9e-11,
+                            "checks": {
+                                "count": true,
+                                "slope": true,
+                                "intercept": true,
+                                "r_squared": true,
+                                "residuals": true,
+                                "residual_sum_squares": true,
+                                "rmse": true,
+                                "residual_standard_error": true
+                            },
+                            "reference_metrics": {
+                                "count": 5,
+                                "slope": 2.2,
+                                "intercept": 0.6,
+                                "r_squared": 0.968,
+                                "residuals": [
+                                    0.4,
+                                    0.2,
+                                    -1.0,
+                                    -0.2,
+                                    0.6
+                                ],
+                                "residual_sum_squares": 1.6,
+                                "rmse": 0.565685424949238,
+                                "residual_standard_error": 0.7302967433402214
+                            }
+                        },
+                        "execution_time_s": 0.245108,
+                        "memory_id": 2
+                    },
+                    "status": "success"
+                },
+                {
+                    "step_id": "primitive",
+                    "module": "mathematics",
+                    "task": "symbolic_integrate",
+                    "resolved_inputs": {
+                        "coefficients": [
+                            0,
+                            0,
+                            1
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "symbolic_integrate",
+                        "parameters": {
+                            "inputs": {
+                                "coefficients": [
+                                    0,
+                                    0,
+                                    1
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "symbolic_integrate",
+                            "backend": "sympy",
+                            "backend_version": "1.14.0",
+                            "device": "CPU",
+                            "precision": "exact_rational",
+                            "variable": "x",
+                            "expression": "x**3/3",
+                            "coefficients": [
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    1,
+                                    3
+                                ]
+                            ],
+                            "integration_constant": 0
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "independent_fraction_reference",
+                            "exact_comparison": true,
+                            "checked_coefficients": 4,
+                            "reference_coefficients": [
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    0,
+                                    1
+                                ],
+                                [
+                                    1,
+                                    3
+                                ]
+                            ]
+                        },
+                        "execution_time_s": 0.001022,
+                        "memory_id": 3
+                    },
+                    "status": "success"
+                }
+            ],
+            "failure": null,
+            "finished_at": "2026-12-13T23:53:05.835942+00:00"
+        },
+        {
+            "schema_version": 1,
+            "run_id": "80cf2fef33ef47378fb52008fc66a1c8",
+            "workflow_id": "scientific_dataflow",
+            "workflow_fingerprint": "7eb6ece80b7b46966cc0111ef74c271aede5ee2f0bd456c3381ee822f92c29c0",
+            "workflow": {
+                "schema_version": 1,
+                "workflow_id": "scientific_dataflow",
+                "steps": [
+                    {
+                        "id": "matrix",
+                        "task": "matrix_multiply",
+                        "inputs": {
+                            "a": [
+                                [
+                                    1
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "id": "regression",
+                        "task": "linear_regression",
+                        "inputs": {
+                            "x": {
+                                "$ref": {
+                                    "path": [
+                                        "matrix",
+                                        0
+                                    ],
+                                    "step": "matrix"
+                                }
+                            },
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    {
+                        "id": "residual_analysis",
+                        "task": "descriptive_statistics",
+                        "inputs": {
+                            "values": {
+                                "$ref": {
+                                    "path": [
+                                        "metrics",
+                                        "residuals"
+                                    ],
+                                    "step": "regression"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "started_at": "2026-12-13T23:53:05.836438+00:00",
+            "status": "success",
+            "total_steps": 3,
+            "attempted_steps": 3,
+            "completed_steps": 3,
+            "skipped_steps": 0,
+            "steps": [
+                {
+                    "step_id": "matrix",
+                    "module": "mathematics",
+                    "task": "matrix_multiply",
+                    "resolved_inputs": {
+                        "a": [
+                            [
+                                1
+                            ]
+                        ],
+                        "b": [
+                            [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ]
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "matrix_multiply",
+                        "parameters": {
+                            "inputs": {
+                                "a": [
+                                    [
+                                        1
+                                    ]
+                                ],
+                                "b": [
+                                    [
+                                        0,
+                                        1,
+                                        2,
+                                        3,
+                                        4
+                                    ]
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "matrix_multiply",
+                            "backend": "numpy",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "shape_a": [
+                                1,
+                                1
+                            ],
+                            "shape_b": [
+                                1,
+                                5
+                            ],
+                            "shape_result": [
+                                1,
+                                5
+                            ],
+                            "matrix": [
+                                [
+                                    0.0,
+                                    1.0,
+                                    2.0,
+                                    3.0,
+                                    4.0
+                                ]
+                            ]
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "python_fsum_reference",
+                            "checked_elements": 5,
+                            "relative_tolerance": 1e-12,
+                            "maximum_absolute_error": 0.0,
+                            "maximum_normalized_error": 0.0
+                        },
+                        "execution_time_s": 9.6e-05,
+                        "memory_id": 4
+                    },
+                    "status": "success"
+                },
+                {
+                    "step_id": "regression",
+                    "module": "data_analysis",
+                    "task": "linear_regression",
+                    "resolved_inputs": {
+                        "x": [
+                            0.0,
+                            1.0,
+                            2.0,
+                            3.0,
+                            4.0
+                        ],
+                        "y": [
+                            1,
+                            3,
+                            4,
+                            7,
+                            10
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "linear_regression",
+                        "parameters": {
+                            "inputs": {
+                                "x": [
+                                    0.0,
+                                    1.0,
+                                    2.0,
+                                    3.0,
+                                    4.0
+                                ],
+                                "y": [
+                                    1,
+                                    3,
+                                    4,
+                                    7,
+                                    10
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "linear_regression",
+                            "backend": "scipy.stats.linregress",
+                            "backend_version": "1.18.1",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "model": "ordinary_least_squares",
+                            "includes_intercept": true,
+                            "residual_degrees_of_freedom": 3,
+                            "metrics": {
+                                "count": 5,
+                                "slope": 2.2,
+                                "intercept": 0.5999999999999996,
+                                "r_squared": 0.9680000000000002,
+                                "residuals": [
+                                    0.40000000000000036,
+                                    0.20000000000000018,
+                                    -1.0,
+                                    -0.20000000000000018,
+                                    0.5999999999999996
+                                ],
+                                "residual_sum_squares": 1.6,
+                                "rmse": 0.565685424949238,
+                                "residual_standard_error": 0.7302967433402214
+                            }
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "independent_fraction_least_squares",
+                            "relative_tolerance": 1e-12,
+                            "residual_absolute_tolerance": 9e-12,
+                            "slope_absolute_tolerance": 2.25e-12,
+                            "intercept_absolute_tolerance": 1.9e-11,
+                            "checks": {
+                                "count": true,
+                                "slope": true,
+                                "intercept": true,
+                                "r_squared": true,
+                                "residuals": true,
+                                "residual_sum_squares": true,
+                                "rmse": true,
+                                "residual_standard_error": true
+                            },
+                            "reference_metrics": {
+                                "count": 5,
+                                "slope": 2.2,
+                                "intercept": 0.6,
+                                "r_squared": 0.968,
+                                "residuals": [
+                                    0.4,
+                                    0.2,
+                                    -1.0,
+                                    -0.2,
+                                    0.6
+                                ],
+                                "residual_sum_squares": 1.6,
+                                "rmse": 0.565685424949238,
+                                "residual_standard_error": 0.7302967433402214
+                            }
+                        },
+                        "execution_time_s": 0.000941,
+                        "memory_id": 5
+                    },
+                    "status": "success"
+                },
+                {
+                    "step_id": "residual_analysis",
+                    "module": "data_analysis",
+                    "task": "descriptive_statistics",
+                    "resolved_inputs": {
+                        "values": [
+                            0.40000000000000036,
+                            0.20000000000000018,
+                            -1.0,
+                            -0.20000000000000018,
+                            0.5999999999999996
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "descriptive_statistics",
+                        "parameters": {
+                            "inputs": {
+                                "values": [
+                                    0.40000000000000036,
+                                    0.20000000000000018,
+                                    -1.0,
+                                    -0.20000000000000018,
+                                    0.5999999999999996
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "descriptive_statistics",
+                            "backend": "numpy",
+                            "backend_version": "2.5.5",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "population_ddof": 0,
+                            "sample_ddof": 1,
+                            "standard_error_assumption": "independent_identically_distributed_samples",
+                            "statistics": {
+                                "count": 5,
+                                "minimum": -1.0,
+                                "maximum": 0.5999999999999996,
+                                "mean": 0.0,
+                                "median": 0.20000000000000018,
+                                "population_variance": 0.32,
+                                "sample_variance": 0.4,
+                                "population_std": 0.565685424949238,
+                                "sample_std": 0.6324555320336759,
+                                "standard_error_mean": 0.282842712474619
+                            }
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "independent_fraction_statistics",
+                            "relative_tolerance": 1e-12,
+                            "mean_absolute_tolerance": 1.7763568394002505e-15,
+                            "checked_statistics": 10,
+                            "checks": {
+                                "count": true,
+                                "minimum": true,
+                                "maximum": true,
+                                "mean": true,
+                                "median": true,
+                                "population_variance": true,
+                                "sample_variance": true,
+                                "population_std": true,
+                                "sample_std": true,
+                                "standard_error_mean": true
+                            },
+                            "reference_statistics": {
+                                "count": 5,
+                                "minimum": -1.0,
+                                "maximum": 0.5999999999999996,
+                                "mean": 0.0,
+                                "median": 0.20000000000000018,
+                                "population_variance": 0.32,
+                                "sample_variance": 0.4,
+                                "population_std": 0.565685424949238,
+                                "sample_std": 0.6324555320336759,
+                                "standard_error_mean": 0.282842712474619
+                            }
+                        },
+                        "execution_time_s": 0.000271,
+                        "memory_id": 6
+                    },
+                    "status": "success"
+                }
+            ],
+            "failure": null,
+            "finished_at": "2026-12-13T23:53:05.850679+00:00"
+        },
+        {
+            "schema_version": 1,
+            "run_id": "b5353e04a6c643808aa522b54470e9ce",
+            "workflow_id": "scientific_dataflow",
+            "workflow_fingerprint": "63365c235e16ed5072abeb6c99e14421a9e45345f183ca76fa777daa314a97a9",
+            "workflow": {
+                "schema_version": 1,
+                "workflow_id": "scientific_dataflow",
+                "steps": [
+                    {
+                        "id": "matrix",
+                        "task": "matrix_multiply",
+                        "inputs": {
+                            "a": [
+                                [
+                                    1
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "id": "regression",
+                        "task": "linear_regression",
+                        "inputs": {
+                            "x": {
+                                "$ref": {
+                                    "path": [
+                                        "missing"
+                                    ],
+                                    "step": "matrix"
+                                }
+                            },
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    {
+                        "id": "residual_analysis",
+                        "task": "descriptive_statistics",
+                        "inputs": {
+                            "values": {
+                                "$ref": {
+                                    "path": [
+                                        "metrics",
+                                        "residuals"
+                                    ],
+                                    "step": "regression"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "started_at": "2026-12-13T23:53:05.851358+00:00",
+            "status": "failed",
+            "total_steps": 3,
+            "attempted_steps": 2,
+            "completed_steps": 1,
+            "skipped_steps": 1,
+            "steps": [
+                {
+                    "step_id": "matrix",
+                    "module": "mathematics",
+                    "task": "matrix_multiply",
+                    "resolved_inputs": {
+                        "a": [
+                            [
+                                1
+                            ]
+                        ],
+                        "b": [
+                            [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ]
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "matrix_multiply",
+                        "parameters": {
+                            "inputs": {
+                                "a": [
+                                    [
+                                        1
+                                    ]
+                                ],
+                                "b": [
+                                    [
+                                        0,
+                                        1,
+                                        2,
+                                        3,
+                                        4
+                                    ]
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "matrix_multiply",
+                            "backend": "numpy",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "shape_a": [
+                                1,
+                                1
+                            ],
+                            "shape_b": [
+                                1,
+                                5
+                            ],
+                            "shape_result": [
+                                1,
+                                5
+                            ],
+                            "matrix": [
+                                [
+                                    0.0,
+                                    1.0,
+                                    2.0,
+                                    3.0,
+                                    4.0
+                                ]
+                            ]
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "python_fsum_reference",
+                            "checked_elements": 5,
+                            "relative_tolerance": 1e-12,
+                            "maximum_absolute_error": 0.0,
+                            "maximum_normalized_error": 0.0
+                        },
+                        "execution_time_s": 8.1e-05,
+                        "memory_id": 7
+                    },
+                    "status": "success"
+                },
+                {
+                    "step_id": "regression",
+                    "module": "data_analysis",
+                    "task": "linear_regression",
+                    "status": "failed",
+                    "reason": "ValueError: Referenced scientific result unavailable"
+                },
+                {
+                    "step_id": "residual_analysis",
+                    "module": "data_analysis",
+                    "task": "descriptive_statistics",
+                    "status": "skipped",
+                    "reason": "Previous step failed"
+                }
+            ],
+            "failure": {
+                "step_id": "regression",
+                "reason": "ValueError: Referenced scientific result unavailable"
+            },
+            "finished_at": "2026-12-13T23:53:05.855843+00:00"
+        },
+        {
+            "schema_version": 1,
+            "run_id": "04f85510c63244c8af00fa78abf46489",
+            "workflow_id": "scientific_dataflow",
+            "workflow_fingerprint": "907550b0af0063c8541dfc7edf58f8559192688bda9fae00d7152e2d7f99ab61",
+            "workflow": {
+                "schema_version": 1,
+                "workflow_id": "scientific_dataflow",
+                "steps": [
+                    {
+                        "id": "matrix",
+                        "task": "matrix_multiply",
+                        "inputs": {
+                            "a": [
+                                [
+                                    1
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "id": "regression",
+                        "task": "linear_regression",
+                        "inputs": {
+                            "x": {
+                                "$ref": {
+                                    "path": [
+                                        "matrix"
+                                    ],
+                                    "step": "matrix"
+                                }
+                            },
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    {
+                        "id": "residual_analysis",
+                        "task": "descriptive_statistics",
+                        "inputs": {
+                            "values": {
+                                "$ref": {
+                                    "path": [
+                                        "metrics",
+                                        "residuals"
+                                    ],
+                                    "step": "regression"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "started_at": "2026-12-13T23:53:05.856537+00:00",
+            "status": "failed",
+            "total_steps": 3,
+            "attempted_steps": 2,
+            "completed_steps": 1,
+            "skipped_steps": 1,
+            "steps": [
+                {
+                    "step_id": "matrix",
+                    "module": "mathematics",
+                    "task": "matrix_multiply",
+                    "resolved_inputs": {
+                        "a": [
+                            [
+                                1
+                            ]
+                        ],
+                        "b": [
+                            [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ]
+                        ]
+                    },
+                    "record": {
+                        "status": "success",
+                        "task": "matrix_multiply",
+                        "parameters": {
+                            "inputs": {
+                                "a": [
+                                    [
+                                        1
+                                    ]
+                                ],
+                                "b": [
+                                    [
+                                        0,
+                                        1,
+                                        2,
+                                        3,
+                                        4
+                                    ]
+                                ]
+                            }
+                        },
+                        "result": {
+                            "operation": "matrix_multiply",
+                            "backend": "numpy",
+                            "device": "CPU",
+                            "precision": "float64",
+                            "shape_a": [
+                                1,
+                                1
+                            ],
+                            "shape_b": [
+                                1,
+                                5
+                            ],
+                            "shape_result": [
+                                1,
+                                5
+                            ],
+                            "matrix": [
+                                [
+                                    0.0,
+                                    1.0,
+                                    2.0,
+                                    3.0,
+                                    4.0
+                                ]
+                            ]
+                        },
+                        "validation": {
+                            "passed": true,
+                            "method": "python_fsum_reference",
+                            "checked_elements": 5,
+                            "relative_tolerance": 1e-12,
+                            "maximum_absolute_error": 0.0,
+                            "maximum_normalized_error": 0.0
+                        },
+                        "execution_time_s": 0.000109,
+                        "memory_id": 8
+                    },
+                    "status": "success"
+                },
+                {
+                    "step_id": "regression",
+                    "module": "data_analysis",
+                    "task": "linear_regression",
+                    "resolved_inputs": {
+                        "x": [
+                            [
+                                0.0,
+                                1.0,
+                                2.0,
+                                3.0,
+                                4.0
+                            ]
+                        ],
+                        "y": [
+                            1,
+                            3,
+                            4,
+                            7,
+                            10
+                        ]
+                    },
+                    "record": {
+                        "status": "error",
+                        "task": "linear_regression",
+                        "parameters": {
+                            "inputs": {
+                                "x": [
+                                    [
+                                        0.0,
+                                        1.0,
+                                        2.0,
+                                        3.0,
+                                        4.0
+                                    ]
+                                ],
+                                "y": [
+                                    1,
+                                    3,
+                                    4,
+                                    7,
+                                    10
+                                ]
+                            }
+                        },
+                        "message": "Invalid sample count",
+                        "execution_time_s": 2.1e-05,
+                        "memory_id": 9
+                    },
+                    "status": "failed",
+                    "reason": "Scientific execution did not succeed"
+                },
+                {
+                    "step_id": "residual_analysis",
+                    "module": "data_analysis",
+                    "task": "descriptive_statistics",
+                    "status": "skipped",
+                    "reason": "Previous step failed"
+                }
+            ],
+            "failure": {
+                "step_id": "regression",
+                "reason": "Scientific execution did not succeed"
+            },
+            "finished_at": "2026-12-13T23:53:05.863344+00:00"
+        }
+    ],
+    "rejected_contracts": [
+        {
+            "case": "forward_reference",
+            "reason": "Reference requires a preceding workflow step"
+        },
+        {
+            "case": "unknown_reference",
+            "reason": "Reference requires a preceding workflow step"
+        }
+    ],
+    "catalog": {
+        "schema_version": 2,
+        "module_count": 5,
+        "task_count": 15,
+        "modules": [
+            {
+                "name": "data_analysis",
+                "description": "Scientific measurement and data analysis",
+                "tasks": [
+                    {
+                        "name": "descriptive_statistics",
+                        "description": "Compute descriptive sample statistics",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "values"
+                        ]
+                    },
+                    {
+                        "name": "linear_regression",
+                        "description": "Fit and validate a linear regression model",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "x",
+                            "y"
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "infrastructure",
+                "description": "Computational resource assessment",
+                "tasks": [
+                    {
+                        "name": "resource_scan",
+                        "description": "Inspect available hardware resources",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": []
+                    }
+                ]
+            },
+            {
+                "name": "mathematics",
+                "description": "Scientific numerical and symbolic computation",
+                "tasks": [
+                    {
+                        "name": "matrix_multiply",
+                        "description": "Multiply two real matrices",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "name": "linear_solve",
+                        "description": "Solve a real linear system",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "name": "polynomial_integrate",
+                        "description": "Numerically integrate a real polynomial",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients",
+                            "lower",
+                            "upper"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_differentiate",
+                        "description": "Differentiate a polynomial exactly",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_integrate",
+                        "description": "Compute an exact polynomial primitive",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_simplify",
+                        "description": "Collect polynomial terms exactly",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "terms"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_solve",
+                        "description": "Solve linear and quadratic real equations",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "memory",
+                "description": "Scientific experiment history",
+                "tasks": [
+                    {
+                        "name": "history",
+                        "description": "Retrieve stored scientific experiments",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": []
+                    }
+                ]
+            },
+            {
+                "name": "quantum",
+                "description": "Quantum circuit simulation with Qiskit Aer",
+                "tasks": [
+                    {
+                        "name": "bell_state",
+                        "description": "Bell state simulation",
+                        "supports_planning": true,
+                        "default_qubits": 2,
+                        "input_names": []
+                    },
+                    {
+                        "name": "superposition",
+                        "description": "Uniform quantum superposition",
+                        "supports_planning": true,
+                        "default_qubits": 1,
+                        "input_names": []
+                    },
+                    {
+                        "name": "ghz",
+                        "description": "GHZ state simulation",
+                        "supports_planning": true,
+                        "default_qubits": 3,
+                        "input_names": []
+                    },
+                    {
+                        "name": "rotation",
+                        "description": "Single-qubit Ry rotation",
+                        "supports_planning": true,
+                        "default_qubits": 1,
+                        "input_names": []
+                    }
+                ]
+            }
+        ]
+    },
+    "original_fingerprint_preserved": true,
+    "validated_transfers": 2,
+    "cross_validation": {
+        "residual_mean": 0.0,
+        "sample_variance": 0.4,
+        "population_variance": 0.32,
+        "rmse_squared": 0.32,
+        "passed": true
+    },
+    "controlled_failures": 2,
+    "workflow_without_quantum_engine": true,
+    "quantum_regression": {
+        "status": "success",
+        "task": "ghz",
+        "parameters": {
+            "device": "AUTO",
+            "qubits": 26,
+            "shots": 4096,
+            "precision": "double"
+        },
+        "scaling_policy": {
+            "policy": "controlled_scaling_v1",
+            "qubits": 26,
+            "required_budget_bytes": 3758096384,
+            "memory_factor": 3,
+            "extra_headroom_bytes": 536870912,
+            "host_budget_feasible": true,
+            "gpu_budget_feasible": true,
+            "CPU": true,
+            "GPU": true,
+            "memory_estimate_only": true
+        },
+        "resources": {
+            "estimate": {
+                "qubits": 26,
+                "precision": "double",
+                "amplitudes": 67108864,
+                "required_bytes": 1073741824,
+                "required_mib": 1024.0,
+                "required_gib": 1.0
+            },
+            "reserve_percent": 20.0,
+            "cpu": {
+                "available_bytes": 7418150912,
+                "budget_bytes": 5934520729,
+                "budget_gib": 5.527,
+                "memory_feasible": true
+            },
+            "gpu_detected": true,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "available_bytes": 7572815872,
+                    "budget_bytes": 6058252697,
+                    "budget_gib": 5.6422,
+                    "memory_feasible": true
+                }
+            ],
+            "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+        },
+        "decision": {
+            "status": "accepted",
+            "policy": "qubit_threshold_v1",
+            "qubits": 26,
+            "gpu_threshold": 15,
+            "preferred_device": "GPU",
+            "selected_device": "GPU",
+            "candidates": {
+                "CPU": true,
+                "GPU": true
+            },
+            "reason": "Preferred device is feasible",
+            "memory_used": false,
+            "memory_advice": {
+                "task": "ghz",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "source": "performance_memory",
+                "status": "abstained",
+                "recommended_device": null,
+                "knowledge_matches": 0,
+                "eligible_profiles": 0,
+                "reason": "No eligible experimental knowledge"
+            }
+        },
+        "selected_device": "GPU",
+        "result": {
+            "experiment": "GHZ state",
+            "qubits": 26,
+            "shots": 4096,
+            "device": "GPU",
+            "requested_device": "GPU",
+            "cpu_threads_limit": null,
+            "method": "statevector",
+            "precision": "double",
+            "depth": 27,
+            "operations": {
+                "measure": 26,
+                "cx": 25,
+                "h": 1
+            },
+            "counts": {
+                "00000000000000000000000000": 2022,
+                "11111111111111111111111111": 2074
+            },
+            "probabilities": {
+                "00000000000000000000000000": 0.49365234375,
+                "11111111111111111111111111": 0.50634765625
+            },
+            "correlation_rate": 1.0
+        },
+        "validation": {
+            "passed": true,
+            "checks": {
+                "shot_count": true,
+                "valid_outcomes": true,
+                "nonnegative_counts": true,
+                "valid_probabilities": true,
+                "normalization": true,
+                "probability_consistency": true,
+                "perfect_z_correlation": true,
+                "statistical_agreement": true
+            },
+            "passed_checks": 8,
+            "total_checks": 8,
+            "p_value": 0.4255270718156992,
+            "significance_level": 0.01,
+            "correlation_rate": 1.0,
+            "total_variation_distance": 0.00634765625
+        },
+        "execution_time_s": 0.997925,
+        "memory_id": 10
+    },
+    "history_read_only": true,
+    "temporary_history_records": 10,
+    "fingerprint_verified": true,
+    "previous_evidence_unchanged": true,
+    "successful_workflows": 2,
+    "operational_validation_passed": true
+}
