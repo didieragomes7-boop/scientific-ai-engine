@@ -1,0 +1,458 @@
+{
+    "experiment": "EXP 020-A",
+    "timestamp": "2026-12-13T21:48:31.351411+00:00",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "configuration": {
+        "qubits": [
+            20,
+            22,
+            24,
+            26
+        ],
+        "shots": 4096,
+        "precision": "double",
+        "task": "ghz",
+        "memory_factor": 3,
+        "extra_headroom_bytes": 536870912,
+        "minimum_free_memory_bytes": 536870912,
+        "timeout_s": 120,
+        "poll_interval_s": 0.05
+    },
+    "available_devices": [
+        "CPU",
+        "GPU"
+    ],
+    "results": [
+        {
+            "device": "CPU",
+            "qubits": 20,
+            "statevector_bytes": 16777216,
+            "conservative_requirement_bytes": 587202560,
+            "status": "passed",
+            "host_available_before_bytes": 7500382208,
+            "gpu_before": null,
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.0849578840425238,
+            "initial_process_rss_bytes": 304357376,
+            "initial_process_peak_rss_bytes": 304607232,
+            "simulation_process_peak_rss_bytes": 323100672,
+            "final_process_peak_rss_bytes": 362991616,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "00000000000000000000": 2022,
+                "11111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7293140992,
+            "gpu_telemetry_samples": 0,
+            "peak_observed_gpu_used_bytes": null,
+            "peak_observed_gpu_delta_bytes": null
+        },
+        {
+            "device": "CPU",
+            "qubits": 22,
+            "statevector_bytes": 67108864,
+            "conservative_requirement_bytes": 738197504,
+            "status": "passed",
+            "host_available_before_bytes": 7500697600,
+            "gpu_before": null,
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.16589366202242672,
+            "initial_process_rss_bytes": 305123328,
+            "initial_process_peak_rss_bytes": 305123328,
+            "simulation_process_peak_rss_bytes": 374067200,
+            "final_process_peak_rss_bytes": 374067200,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "0000000000000000000000": 2022,
+                "1111111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7266283520,
+            "gpu_telemetry_samples": 0,
+            "peak_observed_gpu_used_bytes": null,
+            "peak_observed_gpu_delta_bytes": null
+        },
+        {
+            "device": "CPU",
+            "qubits": 24,
+            "statevector_bytes": 268435456,
+            "conservative_requirement_bytes": 1342177280,
+            "status": "passed",
+            "host_available_before_bytes": 7499206656,
+            "gpu_before": null,
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.451506698038429,
+            "initial_process_rss_bytes": 305119232,
+            "initial_process_peak_rss_bytes": 305119232,
+            "simulation_process_peak_rss_bytes": 575389696,
+            "final_process_peak_rss_bytes": 575389696,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "000000000000000000000000": 2022,
+                "111111111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7063547904,
+            "gpu_telemetry_samples": 0,
+            "peak_observed_gpu_used_bytes": null,
+            "peak_observed_gpu_delta_bytes": null
+        },
+        {
+            "device": "CPU",
+            "qubits": 26,
+            "statevector_bytes": 1073741824,
+            "conservative_requirement_bytes": 3758096384,
+            "status": "passed",
+            "host_available_before_bytes": 7497924608,
+            "gpu_before": null,
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 2.209678534010891,
+            "initial_process_rss_bytes": 304963584,
+            "initial_process_peak_rss_bytes": 304963584,
+            "simulation_process_peak_rss_bytes": 1380540416,
+            "final_process_peak_rss_bytes": 1380540416,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "00000000000000000000000000": 2022,
+                "11111111111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 6258749440,
+            "gpu_telemetry_samples": 0,
+            "peak_observed_gpu_used_bytes": null,
+            "peak_observed_gpu_delta_bytes": null
+        },
+        {
+            "device": "GPU",
+            "qubits": 20,
+            "statevector_bytes": 16777216,
+            "conservative_requirement_bytes": 587202560,
+            "status": "passed",
+            "host_available_before_bytes": 7496912896,
+            "gpu_before": {
+                "total_bytes": 8589934592,
+                "used_bytes": 697303040,
+                "free_bytes": 7717519360
+            },
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.29889949201606214,
+            "initial_process_rss_bytes": 304828416,
+            "initial_process_peak_rss_bytes": 304828416,
+            "simulation_process_peak_rss_bytes": 422174720,
+            "final_process_peak_rss_bytes": 479043584,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "00000000000000000000": 2022,
+                "11111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7054041088,
+            "gpu_telemetry_samples": 15,
+            "peak_observed_gpu_used_bytes": 836763648,
+            "peak_observed_gpu_delta_bytes": 139460608
+        },
+        {
+            "device": "GPU",
+            "qubits": 22,
+            "statevector_bytes": 67108864,
+            "conservative_requirement_bytes": 738197504,
+            "status": "passed",
+            "host_available_before_bytes": 7498842112,
+            "gpu_before": {
+                "total_bytes": 8589934592,
+                "used_bytes": 697303040,
+                "free_bytes": 7717519360
+            },
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.21411072701448575,
+            "initial_process_rss_bytes": 304984064,
+            "initial_process_peak_rss_bytes": 304984064,
+            "simulation_process_peak_rss_bytes": 422014976,
+            "final_process_peak_rss_bytes": 479322112,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "0000000000000000000000": 2022,
+                "1111111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7187517440,
+            "gpu_telemetry_samples": 14,
+            "peak_observed_gpu_used_bytes": 836763648,
+            "peak_observed_gpu_delta_bytes": 139460608
+        },
+        {
+            "device": "GPU",
+            "qubits": 24,
+            "statevector_bytes": 268435456,
+            "conservative_requirement_bytes": 1342177280,
+            "status": "passed",
+            "host_available_before_bytes": 7498735616,
+            "gpu_before": {
+                "total_bytes": 8589934592,
+                "used_bytes": 697303040,
+                "free_bytes": 7717519360
+            },
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.2620648629963398,
+            "initial_process_rss_bytes": 304992256,
+            "initial_process_peak_rss_bytes": 304992256,
+            "simulation_process_peak_rss_bytes": 422060032,
+            "final_process_peak_rss_bytes": 479326208,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "000000000000000000000000": 2022,
+                "111111111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7182073856,
+            "gpu_telemetry_samples": 16,
+            "peak_observed_gpu_used_bytes": 1107296256,
+            "peak_observed_gpu_delta_bytes": 409993216
+        },
+        {
+            "device": "GPU",
+            "qubits": 26,
+            "statevector_bytes": 1073741824,
+            "conservative_requirement_bytes": 3758096384,
+            "status": "passed",
+            "host_available_before_bytes": 7500959744,
+            "gpu_before": {
+                "total_bytes": 8589934592,
+                "used_bytes": 688914432,
+                "free_bytes": 7725907968
+            },
+            "shots": 4096,
+            "precision": "double",
+            "method": "statevector",
+            "simulation_time_s": 0.6365533390198834,
+            "initial_process_rss_bytes": 304926720,
+            "initial_process_peak_rss_bytes": 304926720,
+            "simulation_process_peak_rss_bytes": 421900288,
+            "final_process_peak_rss_bytes": 478838784,
+            "validation": {
+                "passed": true,
+                "checks": {
+                    "shot_count": true,
+                    "valid_outcomes": true,
+                    "nonnegative_counts": true,
+                    "valid_probabilities": true,
+                    "normalization": true,
+                    "probability_consistency": true,
+                    "perfect_z_correlation": true,
+                    "statistical_agreement": true
+                },
+                "passed_checks": 8,
+                "total_checks": 8,
+                "p_value": 0.4255270718156992,
+                "significance_level": 0.01,
+                "correlation_rate": 1.0,
+                "total_variation_distance": 0.00634765625
+            },
+            "counts": {
+                "00000000000000000000000000": 2022,
+                "11111111111111111111111111": 2074
+            },
+            "minimum_observed_host_available_bytes": 7181029376,
+            "gpu_telemetry_samples": 19,
+            "peak_observed_gpu_used_bytes": 1946157056,
+            "peak_observed_gpu_delta_bytes": 1257242624
+        }
+    ],
+    "system_fingerprint_after": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "fingerprint_verified": true,
+    "validated_cases": 8,
+    "maximum_validated_qubits": {
+        "CPU": 26,
+        "GPU": 26
+    }
+}

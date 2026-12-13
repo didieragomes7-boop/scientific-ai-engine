@@ -3,6 +3,8 @@ import os
 
 from qiskit_aer import AerSimulator
 from modules.quantum.circuit_factory import CircuitFactory
+from core.scaling_policy import ScalingPolicy
+from infrastructure.resource_manager import ResourceManager
 
 
 class QuantumEngine:
@@ -80,11 +82,59 @@ class QuantumEngine:
         if type(shots) is not int or not 1 <= shots <= 1000000:
             raise ValueError("Shots must be between 1 and 1000000")
 
-        # Temporary safety limit until resource integration
-        if circuit.num_qubits > 20:
-            raise ValueError(
-                "Temporary execution limit: 20 qubits"
+        if circuit.num_qubits > ScalingPolicy.BASE_MAX_QUBITS:
+
+            task = (
+                "ghz" if experiment == "GHZ state"
+                else "unsupported"
             )
+
+            ScalingPolicy.validate(
+                task,
+                circuit.num_qubits,
+                shots,
+                self.precision,
+                self.cpu_threads
+            )
+
+            if circuit != CircuitFactory.ghz(circuit.num_qubits):
+
+                raise ValueError(
+                    "Extended execution requires the supported GHZ circuit"
+                )
+
+            manager = ResourceManager()
+
+            if self.device == "GPU":
+
+                snapshot = manager.capture_gpu_snapshot()[
+                    "resource_gpu"
+                ]
+
+            else:
+
+                snapshot = {
+                    "available": False,
+                    "devices": []
+                }
+
+            resources = manager.assess_feasibility(
+                qubits=circuit.num_qubits,
+                precision=self.precision,
+                gpu_snapshot=snapshot
+            )
+
+            _, assessment = ScalingPolicy.apply(
+                resources,
+                circuit.num_qubits
+            )
+
+            if assessment.get(self.device) is not True:
+
+                raise RuntimeError(
+                    "Insufficient or unverified memory "
+                    "for extended execution"
+                )
 
         result = self.simulator.run(
             circuit,

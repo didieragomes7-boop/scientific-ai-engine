@@ -3,6 +3,7 @@ import math
 from time import perf_counter
 from core.decision_engine import DecisionEngine
 from core.workload_estimator import WorkloadEstimator
+from core.scaling_policy import ScalingPolicy
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
 from memory.memory_advisor import MemoryAdvisor
@@ -149,10 +150,13 @@ class ScientificEngine:
                 if task == "rotation":
                     record["parameters"]["theta_deg"] = theta
 
-                if type(qubits) is not int or not 1 <= qubits <= 20:
-                    raise ValueError(
-                        "Temporary execution limit: 1 to 20 qubits"
-                    )
+                extended = ScalingPolicy.validate(
+                    task,
+                    qubits,
+                    shots,
+                    precision,
+                    cpu_threads
+                )
 
                 if type(shots) is not int or not 1 <= shots <= 1000000:
                     raise ValueError("Invalid shot count")
@@ -190,7 +194,7 @@ class ScientificEngine:
 
                 snapshot = None
 
-                if device == "AUTO":
+                if device == "AUTO" or extended:
 
                     snapshot = (
                         self.resource_manager.capture_gpu_snapshot()
@@ -208,6 +212,14 @@ class ScientificEngine:
                         qubits=qubits,
                         precision=precision
                     )
+
+                if extended:
+
+                    resources, assessment = ScalingPolicy.apply(
+                        resources, qubits
+                    )
+
+                    record["scaling_policy"] = assessment
 
                 record["resources"] = resources
 

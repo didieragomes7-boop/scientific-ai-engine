@@ -1,4 +1,5 @@
 from infrastructure.resource_manager import ResourceManager
+from core.scaling_policy import ScalingPolicy
 from validation.scientific_validator import ScientificValidator
 
 
@@ -24,11 +25,12 @@ class WorkloadEstimator:
         ):
             raise ValueError("Unsupported workload")
 
-        if (
-            type(qubits) is not int
-            or not 1 <= qubits <= cls.MAX_QUBITS
-        ):
-            raise ValueError("Invalid qubit count")
+        extended = ScalingPolicy.validate(
+            task,
+            qubits,
+            shots,
+            precision
+        )
 
         if (
             type(shots) is not int
@@ -98,7 +100,11 @@ class WorkloadEstimator:
                 "bytes_per_amplitude": (
                     memory["required_bytes"] // dimension
                 ),
-                "includes_simulator_overhead": False
+                "includes_simulator_overhead": False,
+                "conservative_requirement_bytes": (
+                    ScalingPolicy.required_bytes(qubits)
+                    if extended else None
+                )
             },
             "measurement": {
                 "logical_measured_bits": shots * qubits,
@@ -125,7 +131,15 @@ class WorkloadEstimator:
                     max_qubits_at_current_shots
             },
             "limits": {
-                "maximum_qubits": cls.MAX_QUBITS,
+                "maximum_qubits": (
+                    ScalingPolicy.MAX_QUBITS
+                    if extended else cls.MAX_QUBITS
+                ),
+                "extended_configuration": extended,
+                "supported_extended_qubits": (
+                    list(ScalingPolicy.EXTENDED_QUBITS)
+                    if extended else []
+                ),
                 "maximum_shots": cls.MAX_SHOTS
             },
             "runtime_prediction_available": False
@@ -143,7 +157,17 @@ class WorkloadEstimator:
                 "memory_feasible": None
             }
 
-        required = workload["memory"]["statevector_bytes"]
+        statevector = workload["memory"]["statevector_bytes"]
+
+        conservative = workload["memory"].get(
+            "conservative_requirement_bytes"
+        )
+
+        required = (
+            conservative
+            if conservative is not None
+            else statevector
+        )
 
         bytes_per_amplitude = workload[
             "memory"
@@ -157,9 +181,16 @@ class WorkloadEstimator:
         return {
             "status": "estimated",
             "budget_bytes": budget,
-            "required_statevector_bytes": required,
+            "required_statevector_bytes": statevector,
+            "required_budget_bytes": required,
             "remaining_budget_bytes": budget - required,
-            "memory_feasible": required <= budget,
+            "memory_feasible": (
+                required <= budget
+                and (
+                    conservative is None
+                    or resource.get("memory_feasible") is True
+                )
+            ),
             "budget_usage_percent": (
                 100 * required / budget
                 if budget > 0 else None
@@ -168,7 +199,7 @@ class WorkloadEstimator:
                 maximum_qubits,
             "maximum_qubits_within_engine_limit": min(
                 maximum_qubits,
-                cls.MAX_QUBITS
+                workload["limits"]["maximum_qubits"]
             ),
             "memory_estimate_only": True
         }

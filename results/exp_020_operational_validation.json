@@ -1,0 +1,1853 @@
+{
+    "experiment": "EXP 020-C",
+    "timestamp": "2026-12-13T21:53:02.249286+00:00",
+    "source_evidence": "results/exp_020_memory_scaling.json",
+    "source_sha256": "6fccded07704ace9d357762272bb642299f812e448dd5023f50728a5578fc14c",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "scaling_policy": "controlled_scaling_v1",
+    "plans": [
+        {
+            "status": "error",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 21,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "message": "Base execution limit: 20 qubits. Extended execution requires GHZ, 22, 24 or 26 qubits, double precision, 4096 shots and native CPU configuration",
+            "requested_device": "CPU",
+            "execution_time_s": 1.1e-05
+        },
+        {
+            "status": "error",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 27,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "message": "Base execution limit: 20 qubits. Extended execution requires GHZ, 22, 24 or 26 qubits, double precision, 4096 shots and native CPU configuration",
+            "requested_device": "CPU",
+            "execution_time_s": 1.2e-05
+        },
+        {
+            "status": "error",
+            "task": "superposition",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "message": "Base execution limit: 20 qubits. Extended execution requires GHZ, 22, 24 or 26 qubits, double precision, 4096 shots and native CPU configuration",
+            "requested_device": "CPU",
+            "execution_time_s": 6e-06
+        },
+        {
+            "status": "error",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "single"
+            },
+            "message": "Base execution limit: 20 qubits. Extended execution requires GHZ, 22, 24 or 26 qubits, double precision, 4096 shots and native CPU configuration",
+            "requested_device": "CPU",
+            "execution_time_s": 5e-06
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 22,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 22,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 4194304,
+                    "possible_bitstrings": 4194304,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 67108864,
+                    "statevector_mib": 64.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 738197504
+                },
+                "measurement": {
+                    "logical_measured_bits": 90112,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 22,
+                "required_budget_bytes": 738197504,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 22,
+                    "precision": "double",
+                    "amplitudes": 4194304,
+                    "required_bytes": 67108864,
+                    "required_mib": 64.0,
+                    "required_gib": 0.0625
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7488229376,
+                    "budget_bytes": 5990583500,
+                    "budget_gib": 5.5792,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7779385344,
+                        "budget_bytes": 6223508275,
+                        "budget_gib": 5.7961,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5990583500,
+                    "required_statevector_bytes": 67108864,
+                    "required_budget_bytes": 738197504,
+                    "remaining_budget_bytes": 5252385996,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 12.322631075921068,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6223508275,
+                    "required_statevector_bytes": 67108864,
+                    "required_budget_bytes": 738197504,
+                    "remaining_budget_bytes": 5485310771,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 11.861436851708854,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "selected_device": "CPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "CPU",
+                "qubits": 22,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.059762
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "GPU",
+                "qubits": 22,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 22,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 4194304,
+                    "possible_bitstrings": 4194304,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 67108864,
+                    "statevector_mib": 64.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 738197504
+                },
+                "measurement": {
+                    "logical_measured_bits": 90112,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 22,
+                "required_budget_bytes": 738197504,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 22,
+                    "precision": "double",
+                    "amplitudes": 4194304,
+                    "required_bytes": 67108864,
+                    "required_mib": 64.0,
+                    "required_gib": 0.0625
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7449907200,
+                    "budget_bytes": 5959925760,
+                    "budget_gib": 5.5506,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7772045312,
+                        "budget_bytes": 6217636249,
+                        "budget_gib": 5.7906,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5959925760,
+                    "required_statevector_bytes": 67108864,
+                    "required_budget_bytes": 738197504,
+                    "remaining_budget_bytes": 5221728256,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 12.386018445974736,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6217636249,
+                    "required_statevector_bytes": 67108864,
+                    "required_budget_bytes": 738197504,
+                    "remaining_budget_bytes": 5479438745,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 11.872638964988123,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "selected_device": "GPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "GPU",
+                "qubits": 22,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.061112
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 24,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 24,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 16777216,
+                    "possible_bitstrings": 16777216,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 268435456,
+                    "statevector_mib": 256.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 1342177280
+                },
+                "measurement": {
+                    "logical_measured_bits": 98304,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 24,
+                "required_budget_bytes": 1342177280,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 24,
+                    "precision": "double",
+                    "amplitudes": 16777216,
+                    "required_bytes": 268435456,
+                    "required_mib": 256.0,
+                    "required_gib": 0.25
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7345164288,
+                    "budget_bytes": 5876131430,
+                    "budget_gib": 5.4726,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7632584704,
+                        "budget_bytes": 6106067763,
+                        "budget_gib": 5.6867,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5876131430,
+                    "required_statevector_bytes": 268435456,
+                    "required_budget_bytes": 1342177280,
+                    "remaining_budget_bytes": 4533954150,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 22.84117188304619,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6106067763,
+                    "required_statevector_bytes": 268435456,
+                    "required_budget_bytes": 1342177280,
+                    "remaining_budget_bytes": 4763890483,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 21.981041352554016,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "selected_device": "CPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "CPU",
+                "qubits": 24,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.04947
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "GPU",
+                "qubits": 24,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 24,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 16777216,
+                    "possible_bitstrings": 16777216,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 268435456,
+                    "statevector_mib": 256.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 1342177280
+                },
+                "measurement": {
+                    "logical_measured_bits": 98304,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 24,
+                "required_budget_bytes": 1342177280,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 24,
+                    "precision": "double",
+                    "amplitudes": 16777216,
+                    "required_bytes": 268435456,
+                    "required_mib": 256.0,
+                    "required_gib": 0.25
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7344201728,
+                    "budget_bytes": 5875361382,
+                    "budget_gib": 5.4719,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7632584704,
+                        "budget_bytes": 6106067763,
+                        "budget_gib": 5.6867,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5875361382,
+                    "required_statevector_bytes": 268435456,
+                    "required_budget_bytes": 1342177280,
+                    "remaining_budget_bytes": 4533184102,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 22.844165536982114,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6106067763,
+                    "required_statevector_bytes": 268435456,
+                    "required_budget_bytes": 1342177280,
+                    "remaining_budget_bytes": 4763890483,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 21.981041352554016,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "selected_device": "GPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "GPU",
+                "qubits": 24,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.039175
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "CPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 67108864,
+                    "possible_bitstrings": 67108864,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 1073741824,
+                    "statevector_mib": 1024.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 3758096384
+                },
+                "measurement": {
+                    "logical_measured_bits": 106496,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 26,
+                "required_budget_bytes": 3758096384,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 26,
+                    "precision": "double",
+                    "amplitudes": 67108864,
+                    "required_bytes": 1073741824,
+                    "required_mib": 1024.0,
+                    "required_gib": 1.0
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7346266112,
+                    "budget_bytes": 5877012889,
+                    "budget_gib": 5.4734,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7632584704,
+                        "budget_bytes": 6106067763,
+                        "budget_gib": 5.6867,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5877012889,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2118916505,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 63.945688991664895,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6106067763,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2347971379,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 61.54691578715125,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "selected_device": "CPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "CPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.041829
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "GPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 67108864,
+                    "possible_bitstrings": 67108864,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 1073741824,
+                    "statevector_mib": 1024.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 3758096384
+                },
+                "measurement": {
+                    "logical_measured_bits": 106496,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 26,
+                "required_budget_bytes": 3758096384,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 26,
+                    "precision": "double",
+                    "amplitudes": 67108864,
+                    "required_bytes": 1073741824,
+                    "required_mib": 1024.0,
+                    "required_gib": 1.0
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7348121600,
+                    "budget_bytes": 5878497280,
+                    "budget_gib": 5.4748,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7644119040,
+                        "budget_bytes": 6115295232,
+                        "budget_gib": 5.6953,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5878497280,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2120400896,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 63.92954193899023,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6115295232,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2357198848,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 61.45404663923183,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "selected_device": "GPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "GPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.0408
+        },
+        {
+            "status": "planned",
+            "task": "ghz",
+            "mode": "planning",
+            "simulation_executed": false,
+            "parameters": {
+                "device": "AUTO",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double"
+            },
+            "workload": {
+                "task": "ghz",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "state_space": {
+                    "dimension": 67108864,
+                    "possible_bitstrings": 67108864,
+                    "ideal_support_upper_bound": 2
+                },
+                "memory": {
+                    "statevector_bytes": 1073741824,
+                    "statevector_mib": 1024.0,
+                    "bytes_per_amplitude": 16,
+                    "includes_simulator_overhead": false,
+                    "conservative_requirement_bytes": 3758096384
+                },
+                "measurement": {
+                    "logical_measured_bits": 106496,
+                    "maximum_distinct_observed_bitstrings": 4096,
+                    "ideal_distinct_bitstrings_upper_bound": 2
+                },
+                "sampling": {
+                    "minimum_shots": null,
+                    "expected_count_per_outcome": null,
+                    "current_sampling_feasible": true,
+                    "possible_within_shot_limit": true,
+                    "suggested_shots": null,
+                    "maximum_qubits_at_current_shots": null
+                },
+                "limits": {
+                    "maximum_qubits": 26,
+                    "extended_configuration": true,
+                    "supported_extended_qubits": [
+                        22,
+                        24,
+                        26
+                    ],
+                    "maximum_shots": 1000000
+                },
+                "runtime_prediction_available": false
+            },
+            "scaling_policy": {
+                "policy": "controlled_scaling_v1",
+                "qubits": 26,
+                "required_budget_bytes": 3758096384,
+                "memory_factor": 3,
+                "extra_headroom_bytes": 536870912,
+                "host_budget_feasible": true,
+                "gpu_budget_feasible": true,
+                "CPU": true,
+                "GPU": true,
+                "memory_estimate_only": true
+            },
+            "resources": {
+                "estimate": {
+                    "qubits": 26,
+                    "precision": "double",
+                    "amplitudes": 67108864,
+                    "required_bytes": 1073741824,
+                    "required_mib": 1024.0,
+                    "required_gib": 1.0
+                },
+                "reserve_percent": 20.0,
+                "cpu": {
+                    "available_bytes": 7348129792,
+                    "budget_bytes": 5878503833,
+                    "budget_gib": 5.4748,
+                    "memory_feasible": true
+                },
+                "gpu_detected": true,
+                "gpu": [
+                    {
+                        "name": "NVIDIA GeForce RTX 3060 Ti",
+                        "available_bytes": 7588544512,
+                        "budget_bytes": 6070835609,
+                        "budget_gib": 5.6539,
+                        "memory_feasible": true
+                    }
+                ],
+                "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+            },
+            "resource_budget": {
+                "CPU": {
+                    "status": "estimated",
+                    "budget_bytes": 5878503833,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2120407449,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 63.92947067420922,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                },
+                "GPU": {
+                    "status": "estimated",
+                    "budget_bytes": 6070835609,
+                    "required_statevector_bytes": 1073741824,
+                    "required_budget_bytes": 3758096384,
+                    "remaining_budget_bytes": 2312739225,
+                    "memory_feasible": true,
+                    "budget_usage_percent": 61.904103916578315,
+                    "maximum_qubits_by_statevector_budget": 28,
+                    "maximum_qubits_within_engine_limit": 26,
+                    "memory_estimate_only": true
+                }
+            },
+            "decision": {
+                "status": "accepted",
+                "policy": "qubit_threshold_v1",
+                "qubits": 26,
+                "gpu_threshold": 15,
+                "preferred_device": "GPU",
+                "selected_device": "GPU",
+                "candidates": {
+                    "CPU": true,
+                    "GPU": true
+                },
+                "reason": "Preferred device is feasible",
+                "memory_used": false,
+                "memory_advice": {
+                    "task": "ghz",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "precision": "double",
+                    "source": "performance_memory",
+                    "status": "abstained",
+                    "recommended_device": null,
+                    "knowledge_matches": 0,
+                    "eligible_profiles": 0,
+                    "reason": "No eligible experimental knowledge"
+                }
+            },
+            "selected_device": "GPU",
+            "validation_preflight": {
+                "minimum_shots_for_current_test": null,
+                "requested_shots": 4096,
+                "sampling_feasible": true,
+                "scientific_validation_performed": false
+            },
+            "plan": {
+                "selected_device": "GPU",
+                "qubits": 26,
+                "shots": 4096,
+                "precision": "double",
+                "cpu_threads_limit": null,
+                "requires_fresh_resource_check": true,
+                "memory_estimate_only": true
+            },
+            "execution_time_s": 0.047403
+        }
+    ],
+    "executions": [
+        {
+            "planned_device": "CPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "CPU",
+                    "qubits": 22,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 22,
+                    "required_budget_bytes": 738197504,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 22,
+                        "precision": "double",
+                        "amplitudes": 4194304,
+                        "required_bytes": 67108864,
+                        "required_mib": 64.0,
+                        "required_gib": 0.0625
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7488020480,
+                        "budget_bytes": 5990416384,
+                        "budget_gib": 5.579,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7779385344,
+                            "budget_bytes": 6223508275,
+                            "budget_gib": 5.7961,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "selected_device": "CPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 22,
+                    "shots": 4096,
+                    "device": "CPU",
+                    "requested_device": "CPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 23,
+                    "operations": {
+                        "measure": 22,
+                        "cx": 21,
+                        "h": 1
+                    },
+                    "counts": {
+                        "0000000000000000000000": 2022,
+                        "1111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "0000000000000000000000": 0.49365234375,
+                        "1111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 0.773949,
+                "memory_id": 1
+            }
+        },
+        {
+            "planned_device": "GPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "GPU",
+                    "qubits": 22,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 22,
+                    "required_budget_bytes": 738197504,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 22,
+                        "precision": "double",
+                        "amplitudes": 4194304,
+                        "required_bytes": 67108864,
+                        "required_mib": 64.0,
+                        "required_gib": 0.0625
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7448760320,
+                        "budget_bytes": 5959008256,
+                        "budget_gib": 5.5498,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7772045312,
+                            "budget_bytes": 6217636249,
+                            "budget_gib": 5.7906,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "selected_device": "GPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 22,
+                    "shots": 4096,
+                    "device": "GPU",
+                    "requested_device": "GPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 23,
+                    "operations": {
+                        "measure": 22,
+                        "cx": 21,
+                        "h": 1
+                    },
+                    "counts": {
+                        "0000000000000000000000": 2022,
+                        "1111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "0000000000000000000000": 0.49365234375,
+                        "1111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 0.347662,
+                "memory_id": 2
+            }
+        },
+        {
+            "planned_device": "CPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "CPU",
+                    "qubits": 24,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 24,
+                    "required_budget_bytes": 1342177280,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 24,
+                        "precision": "double",
+                        "amplitudes": 16777216,
+                        "required_bytes": 268435456,
+                        "required_mib": 256.0,
+                        "required_gib": 0.25
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7345057792,
+                        "budget_bytes": 5876046233,
+                        "budget_gib": 5.4725,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7632584704,
+                            "budget_bytes": 6106067763,
+                            "budget_gib": 5.6867,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "selected_device": "CPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 24,
+                    "shots": 4096,
+                    "device": "CPU",
+                    "requested_device": "CPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 25,
+                    "operations": {
+                        "measure": 24,
+                        "cx": 23,
+                        "h": 1
+                    },
+                    "counts": {
+                        "000000000000000000000000": 2022,
+                        "111111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "000000000000000000000000": 0.49365234375,
+                        "111111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 0.525679,
+                "memory_id": 3
+            }
+        },
+        {
+            "planned_device": "GPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "GPU",
+                    "qubits": 24,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 24,
+                    "required_budget_bytes": 1342177280,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 24,
+                        "precision": "double",
+                        "amplitudes": 16777216,
+                        "required_bytes": 268435456,
+                        "required_mib": 256.0,
+                        "required_gib": 0.25
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7345500160,
+                        "budget_bytes": 5876400128,
+                        "budget_gib": 5.4728,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7632584704,
+                            "budget_bytes": 6106067763,
+                            "budget_gib": 5.6867,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "selected_device": "GPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 24,
+                    "shots": 4096,
+                    "device": "GPU",
+                    "requested_device": "GPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 25,
+                    "operations": {
+                        "measure": 24,
+                        "cx": 23,
+                        "h": 1
+                    },
+                    "counts": {
+                        "000000000000000000000000": 2022,
+                        "111111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "000000000000000000000000": 0.49365234375,
+                        "111111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 0.199016,
+                "memory_id": 4
+            }
+        },
+        {
+            "planned_device": "CPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "CPU",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 26,
+                    "required_budget_bytes": 3758096384,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 26,
+                        "precision": "double",
+                        "amplitudes": 67108864,
+                        "required_bytes": 1073741824,
+                        "required_mib": 1024.0,
+                        "required_gib": 1.0
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7347027968,
+                        "budget_bytes": 5877622374,
+                        "budget_gib": 5.474,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7632584704,
+                            "budget_bytes": 6106067763,
+                            "budget_gib": 5.6867,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "selected_device": "CPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "device": "CPU",
+                    "requested_device": "CPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 27,
+                    "operations": {
+                        "measure": 26,
+                        "cx": 25,
+                        "h": 1
+                    },
+                    "counts": {
+                        "00000000000000000000000000": 2022,
+                        "11111111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "00000000000000000000000000": 0.49365234375,
+                        "11111111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 2.439038,
+                "memory_id": 5
+            }
+        },
+        {
+            "planned_device": "GPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "GPU",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 26,
+                    "required_budget_bytes": 3758096384,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 26,
+                        "precision": "double",
+                        "amplitudes": 67108864,
+                        "required_bytes": 1073741824,
+                        "required_mib": 1024.0,
+                        "required_gib": 1.0
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7347695616,
+                        "budget_bytes": 5878156492,
+                        "budget_gib": 5.4745,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7644119040,
+                            "budget_bytes": 6115295232,
+                            "budget_gib": 5.6953,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "selected_device": "GPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "device": "GPU",
+                    "requested_device": "GPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 27,
+                    "operations": {
+                        "measure": 26,
+                        "cx": 25,
+                        "h": 1
+                    },
+                    "counts": {
+                        "00000000000000000000000000": 2022,
+                        "11111111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "00000000000000000000000000": 0.49365234375,
+                        "11111111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 0.529469,
+                "memory_id": 6
+            }
+        },
+        {
+            "planned_device": "GPU",
+            "record": {
+                "status": "success",
+                "task": "ghz",
+                "parameters": {
+                    "device": "AUTO",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "precision": "double"
+                },
+                "scaling_policy": {
+                    "policy": "controlled_scaling_v1",
+                    "qubits": 26,
+                    "required_budget_bytes": 3758096384,
+                    "memory_factor": 3,
+                    "extra_headroom_bytes": 536870912,
+                    "host_budget_feasible": true,
+                    "gpu_budget_feasible": true,
+                    "CPU": true,
+                    "GPU": true,
+                    "memory_estimate_only": true
+                },
+                "resources": {
+                    "estimate": {
+                        "qubits": 26,
+                        "precision": "double",
+                        "amplitudes": 67108864,
+                        "required_bytes": 1073741824,
+                        "required_mib": 1024.0,
+                        "required_gib": 1.0
+                    },
+                    "reserve_percent": 20.0,
+                    "cpu": {
+                        "available_bytes": 7346950144,
+                        "budget_bytes": 5877560115,
+                        "budget_gib": 5.4739,
+                        "memory_feasible": true
+                    },
+                    "gpu_detected": true,
+                    "gpu": [
+                        {
+                            "name": "NVIDIA GeForce RTX 3060 Ti",
+                            "available_bytes": 7588544512,
+                            "budget_bytes": 6070835609,
+                            "budget_gib": 5.6539,
+                            "memory_feasible": true
+                        }
+                    ],
+                    "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                },
+                "decision": {
+                    "status": "accepted",
+                    "policy": "qubit_threshold_v1",
+                    "qubits": 26,
+                    "gpu_threshold": 15,
+                    "preferred_device": "GPU",
+                    "selected_device": "GPU",
+                    "candidates": {
+                        "CPU": true,
+                        "GPU": true
+                    },
+                    "reason": "Preferred device is feasible",
+                    "memory_used": false,
+                    "memory_advice": {
+                        "task": "ghz",
+                        "qubits": 26,
+                        "shots": 4096,
+                        "precision": "double",
+                        "source": "performance_memory",
+                        "status": "abstained",
+                        "recommended_device": null,
+                        "knowledge_matches": 0,
+                        "eligible_profiles": 0,
+                        "reason": "No eligible experimental knowledge"
+                    }
+                },
+                "selected_device": "GPU",
+                "result": {
+                    "experiment": "GHZ state",
+                    "qubits": 26,
+                    "shots": 4096,
+                    "device": "GPU",
+                    "requested_device": "GPU",
+                    "cpu_threads_limit": null,
+                    "method": "statevector",
+                    "precision": "double",
+                    "depth": 27,
+                    "operations": {
+                        "measure": 26,
+                        "cx": 25,
+                        "h": 1
+                    },
+                    "counts": {
+                        "00000000000000000000000000": 2022,
+                        "11111111111111111111111111": 2074
+                    },
+                    "probabilities": {
+                        "00000000000000000000000000": 0.49365234375,
+                        "11111111111111111111111111": 0.50634765625
+                    },
+                    "correlation_rate": 1.0
+                },
+                "validation": {
+                    "passed": true,
+                    "checks": {
+                        "shot_count": true,
+                        "valid_outcomes": true,
+                        "nonnegative_counts": true,
+                        "valid_probabilities": true,
+                        "normalization": true,
+                        "probability_consistency": true,
+                        "perfect_z_correlation": true,
+                        "statistical_agreement": true
+                    },
+                    "passed_checks": 8,
+                    "total_checks": 8,
+                    "p_value": 0.4255270718156992,
+                    "significance_level": 0.01,
+                    "correlation_rate": 1.0,
+                    "total_variation_distance": 0.00634765625
+                },
+                "execution_time_s": 0.506064,
+                "memory_id": 7
+            }
+        }
+    ],
+    "errors": [],
+    "temporary_history_records": 7,
+    "system_fingerprint_after": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "fingerprint_verified": true,
+    "source_unchanged": true,
+    "accepted_plans": 7,
+    "rejected_plans": 4,
+    "successful_executions": 7,
+    "validated_simulated_shots": 28672,
+    "maximum_validated_qubits": {
+        "CPU": 26,
+        "GPU": 26
+    },
+    "operational_validation_passed": true
+}
