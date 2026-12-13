@@ -64,11 +64,25 @@ def main():
         help="Plan a scientific task without executing it"
     )
 
+    parser.add_argument(
+        "--inputs",
+        type=json.loads,
+        default=None,
+        help="Scientific task inputs as a JSON object"
+    )
+
     args = parser.parse_args()
+
+    if args.inputs is not None and type(args.inputs) is not dict:
+        parser.error("--inputs requires a JSON object")
 
     if args.list_modules:
 
-        if args.task is not None or args.plan:
+        if (
+            args.task is not None
+            or args.plan
+            or args.inputs is not None
+        ):
 
             parser.error(
                 "--list-modules cannot execute or plan a task"
@@ -95,7 +109,8 @@ def main():
         theta=args.theta,
         precision=args.precision,
         cpu_threads=args.cpu_threads,
-        plan_only=args.plan
+        plan_only=args.plan,
+        task_inputs=args.inputs
     )
 
     print(json.dumps(result, indent=4))

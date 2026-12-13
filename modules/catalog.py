@@ -61,6 +61,33 @@ MEMORY_MODULE = ModuleSpec(
 )
 
 
+MATHEMATICAL_MODULE = ModuleSpec(
+    name="mathematics",
+    description="Scientific numerical computation",
+    tasks=(
+        TaskSpec(
+            name="matrix_multiply",
+            description="Multiply two real matrices",
+            input_names=("a", "b")
+        ),
+        TaskSpec(
+            name="linear_solve",
+            description="Solve a real linear system",
+            input_names=("a", "b")
+        ),
+        TaskSpec(
+            name="polynomial_integrate",
+            description="Numerically integrate a real polynomial",
+            input_names=(
+                "coefficients",
+                "lower",
+                "upper"
+            )
+        ),
+    )
+)
+
+
 def build_registry():
 
     registry = ModuleRegistry()
@@ -68,7 +95,8 @@ def build_registry():
     for module in (
         QUANTUM_MODULE,
         INFRASTRUCTURE_MODULE,
-        MEMORY_MODULE
+        MEMORY_MODULE,
+        MATHEMATICAL_MODULE
     ):
 
         registry.register(module)

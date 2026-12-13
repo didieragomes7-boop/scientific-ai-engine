@@ -19,6 +19,7 @@ class TaskSpec:
     description: str
     supports_planning: bool = False
     default_qubits: int | None = None
+    input_names: tuple[str, ...] = ()
 
     def __post_init__(self):
 
@@ -32,6 +33,18 @@ class TaskSpec:
 
         if type(self.supports_planning) is not bool:
             raise ValueError("Invalid planning capability")
+
+        if type(self.input_names) is not tuple:
+            raise ValueError("Invalid scientific input names")
+
+        for name in self.input_names:
+            validate_identifier(name)
+
+        if len(set(self.input_names)) != len(self.input_names):
+            raise ValueError("Duplicate scientific input names")
+
+        if self.input_names and self.default_qubits is not None:
+            raise ValueError("Incompatible input contracts")
 
         if self.default_qubits is not None:
 
@@ -125,7 +138,7 @@ class ModuleRegistry:
     def catalog(self):
 
         return {
-            "schema_version": 1,
+            "schema_version": 2,
             "module_count": len(self._modules),
             "task_count": len(self._tasks),
             "modules": [

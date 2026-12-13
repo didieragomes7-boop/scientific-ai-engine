@@ -1,4 +1,5 @@
 import math
+import json
 
 from time import perf_counter
 from functools import partial
@@ -11,6 +12,7 @@ from modules.service_executors import (
     prepare_memory_task
 )
 from modules.quantum.task_executor import prepare_quantum_task
+from modules.mathematics import prepare_mathematical_task
 from modules.catalog import QUANTUM_MODULE, build_registry
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
@@ -41,6 +43,11 @@ class ScientificEngine:
             "quantum",
             prepare_quantum_task
         )
+        self.module_runtime.register(
+            "mathematics",
+            prepare_mathematical_task
+        )
+
         self.resource_manager = ResourceManager()
         self.decision_engine = DecisionEngine()
         self.memory = ScientificMemory()
@@ -102,13 +109,15 @@ class ScientificEngine:
         theta=90.0,
         precision="double",
         cpu_threads=None,
-        plan_only=False
+        plan_only=False,
+        task_inputs=None
     ):
 
         if (
             task == "history"
             and cpu_threads is None
             and not plan_only
+            and task_inputs is None
         ):
             return {
                 "status": "success",
@@ -131,6 +140,58 @@ class ScientificEngine:
             record["simulation_executed"] = False
 
         try:
+
+            resolved = self.module_registry.resolve(task)
+
+            input_names = (
+                resolved[1].input_names
+                if resolved is not None else ()
+            )
+
+            context = {}
+
+            if input_names:
+
+                if type(task_inputs) is not dict:
+                    raise ValueError("Scientific inputs required")
+
+                if set(task_inputs) != set(input_names):
+                    raise ValueError("Unexpected or missing scientific inputs")
+
+                encoded = json.dumps(
+                    task_inputs,
+                    allow_nan=False
+                )
+
+                if len(encoded.encode("utf-8")) > 65536:
+                    raise ValueError("Scientific inputs exceed 64 KiB")
+
+                inputs = json.loads(encoded)
+
+                record["parameters"] = {
+                    "inputs": inputs
+                }
+
+                context["inputs"] = inputs
+
+                if (
+                    device.upper() != "CPU"
+                    or qubits is not None
+                    or shots != 1024
+                    or theta != 90.0
+                    or precision != "double"
+                    or cpu_threads is not None
+                ):
+                    raise ValueError(
+                        "Quantum options are unsupported "
+                        "for this scientific task"
+                    )
+
+            elif task_inputs is not None:
+
+                raise ValueError(
+                    "Task does not accept generic scientific inputs"
+                )
 
             if plan_only and task not in self.QUANTUM_TASKS:
                 raise ValueError(
@@ -454,7 +515,10 @@ class ScientificEngine:
 
             elif self.module_registry.resolve(task) is not None:
 
-                prepared = self.module_runtime.prepare(task)
+                prepared = self.module_runtime.prepare(
+                    task,
+                    **context
+                )
 
                 result = prepared.run()
 
