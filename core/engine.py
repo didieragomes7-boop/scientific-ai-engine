@@ -4,6 +4,11 @@ from time import perf_counter
 from core.decision_engine import DecisionEngine
 from infrastructure.resource_manager import ResourceManager
 from memory.scientific_memory import ScientificMemory
+from memory.memory_advisor import MemoryAdvisor
+from memory.knowledge_retriever import KnowledgeRetriever
+from memory.compatibility_guard import CompatibilityGuard
+from memory.admissibility_guard import AdmissibilityGuard
+from infrastructure.system_fingerprint import SystemFingerprint
 from modules.quantum.quantum_engine import QuantumEngine
 from validation.scientific_validator import ScientificValidator
 
@@ -24,6 +29,7 @@ class ScientificEngine:
         self.memory = ScientificMemory()
         self.validator = ScientificValidator()
         self.quantum_engines = {}
+        self.knowledge_retriever = None
 
         self.tasks = {
             "resource_scan": self.resource_manager.scan
@@ -125,18 +131,98 @@ class ScientificEngine:
                         f"Device {device} unavailable"
                     )
 
-                resources = self.resource_manager.assess_feasibility(
-                    qubits=qubits,
-                    precision=precision
-                )
+                snapshot = None
+
+                if device == "AUTO":
+
+                    snapshot = (
+                        self.resource_manager.capture_gpu_snapshot()
+                    )
+
+                    resources = self.resource_manager.assess_feasibility(
+                        qubits=qubits,
+                        precision=precision,
+                        gpu_snapshot=snapshot["resource_gpu"]
+                    )
+
+                else:
+
+                    resources = self.resource_manager.assess_feasibility(
+                        qubits=qubits,
+                        precision=precision
+                    )
 
                 record["resources"] = resources
 
                 if device == "AUTO":
 
+                    try:
+
+                        gpu_identity = snapshot[
+                            "fingerprint_gpu"
+                        ]
+
+                        if gpu_identity is None:
+                            raise ValueError(
+                                "GPU identity unavailable"
+                            )
+
+                        fingerprint = SystemFingerprint().generate(
+                            gpu_information=gpu_identity
+                        )
+
+                        compatibility = CompatibilityGuard(
+                            fingerprint=fingerprint
+                        )
+
+                        guard = AdmissibilityGuard(
+                            compatibility_guard=compatibility
+                        )
+
+                        if self.knowledge_retriever is None:
+
+                            self.knowledge_retriever = (
+                                KnowledgeRetriever()
+                            )
+
+                        advice = MemoryAdvisor(
+                            retriever=self.knowledge_retriever,
+                            guard=guard
+                        ).advise(
+                            task=task,
+                            qubits=qubits,
+                            shots=shots,
+                            precision=precision
+                        )
+
+                        expected = {
+                            "task": task,
+                            "qubits": qubits,
+                            "shots": shots,
+                            "precision": precision
+                        }
+
+                        if any(
+                            advice.get(key) != value
+                            for key, value in expected.items()
+                        ):
+                            raise ValueError(
+                                "Memory configuration mismatch"
+                            )
+
+                    except Exception as error:
+
+                        advice = {
+                            "source": "performance_memory",
+                            "status": "abstained",
+                            "recommended_device": None,
+                            "reason": str(error)
+                        }
+
                     decision = self.decision_engine.decide(
                         resources,
-                        available_devices
+                        available_devices,
+                        advice=advice
                     )
 
                     record["decision"] = decision

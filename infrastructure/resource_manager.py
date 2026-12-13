@@ -83,6 +83,131 @@ class ResourceManager:
                 "error": str(error)
             }
 
+    def capture_gpu_snapshot(self):
+
+        command = [
+            "nvidia-smi",
+            "--query-gpu=name,memory.total,memory.used,"
+            "memory.free,utilization.gpu,"
+            "temperature.gpu,power.draw,driver_version",
+            "--format=csv,noheader,nounits"
+        ]
+
+        def unavailable(reason):
+
+            return {
+                "resource_gpu": {
+                    "available": False,
+                    "devices": [],
+                    "error": reason
+                },
+                "fingerprint_gpu": None
+            }
+
+        try:
+
+            output = subprocess.check_output(
+                command,
+                text=True,
+                timeout=10
+            )
+
+            devices = []
+            identities = []
+            identity_valid = True
+
+            for values in csv.reader(
+                output.splitlines()
+            ):
+
+                if len(values) != 8:
+                    return unavailable(
+                        "Malformed GPU snapshot"
+                    )
+
+                values = [v.strip() for v in values]
+
+                name = values[0]
+                total = self.parse_number(values[1])
+                free = self.parse_number(values[3])
+                driver = values[7]
+
+                if (
+                    total is None
+                    or total <= 0
+                    or free is None
+                    or not 0 <= free <= total
+                ):
+                    free = None
+
+                devices.append({
+                    "name": name,
+                    "memory_total_mib": total,
+                    "memory_used_mib": self.parse_number(
+                        values[2]
+                    ),
+                    "memory_free_mib": free,
+                    "usage_percent": self.parse_number(
+                        values[4]
+                    ),
+                    "temperature_c": self.parse_number(
+                        values[5]
+                    ),
+                    "power_w": self.parse_number(
+                        values[6]
+                    )
+                })
+
+                try:
+
+                    memory_mib = int(values[1])
+
+                    if (
+                        not name
+                        or memory_mib <= 0
+                        or driver.casefold() in (
+                            "", "n/a", "[n/a]",
+                            "unknown", "[not supported]"
+                        )
+                    ):
+                        raise ValueError(
+                            "Incomplete GPU identity"
+                        )
+
+                    identities.append({
+                        "name": name,
+                        "memory_mib": memory_mib,
+                        "driver": driver
+                    })
+
+                except ValueError:
+
+                    identity_valid = False
+
+            if not devices:
+                return unavailable(
+                    "No GPU snapshot available"
+                )
+
+            return {
+                "resource_gpu": {
+                    "available": True,
+                    "devices": devices
+                },
+                "fingerprint_gpu": (
+                    identities if identity_valid
+                    else None
+                )
+            }
+
+        except (
+            OSError,
+            subprocess.SubprocessError,
+            csv.Error
+        ) as error:
+
+            return unavailable(str(error))
+
     def get_storage(self):
         disk = psutil.disk_usage(str(Path.home()))
 
@@ -131,7 +256,8 @@ class ResourceManager:
         }
 
     def assess_feasibility(
-        self, qubits, precision="double", reserve=0.20
+        self, qubits, precision="double", reserve=0.20,
+        gpu_snapshot=None
     ):
         if not 0 <= reserve < 1:
             raise ValueError("Reserve must be between 0 and 1")
@@ -142,7 +268,11 @@ class ResourceManager:
 
         required = estimate["required_bytes"]
         ram = self.get_ram()
-        gpu = self.get_gpu()
+        gpu = (
+            self.get_gpu()
+            if gpu_snapshot is None
+            else gpu_snapshot
+        )
 
         cpu_report = self.evaluate_memory(
             required, ram["available_bytes"], reserve

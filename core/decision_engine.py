@@ -7,7 +7,12 @@ class DecisionEngine:
 
         self.gpu_threshold = gpu_threshold
 
-    def decide(self, resources, available_devices):
+    def decide(
+        self,
+        resources,
+        available_devices,
+        advice=None
+    ):
 
         qubits = resources["estimate"]["qubits"]
 
@@ -22,19 +27,49 @@ class DecisionEngine:
             and resources["gpu"][0]["memory_feasible"] is True
         )
 
-        preferred = (
-            "GPU" if qubits >= self.gpu_threshold
-            else "CPU"
-        )
-
         candidates = {
             "CPU": cpu_feasible,
             "GPU": gpu_feasible
         }
 
+        preferred = (
+            "GPU" if qubits >= self.gpu_threshold
+            else "CPU"
+        )
+
+        policy = "qubit_threshold_v1"
+
+        memory_used = False
+
+        if isinstance(advice, dict):
+
+            evaluation = advice.get("evaluation")
+            evidence = advice.get("evidence_validation")
+            recommended = advice.get("recommended_device")
+
+            if (
+                advice.get("status") == "recommended"
+                and advice.get("source") == "performance_memory"
+                and type(advice.get("qubits")) is int
+                and advice.get("qubits") == qubits
+                and isinstance(recommended, str)
+                and recommended in candidates
+                and isinstance(evaluation, dict)
+                and evaluation.get("admissible") is True
+                and isinstance(evidence, dict)
+                and evidence.get("passed") is True
+            ):
+
+                preferred = advice["recommended_device"]
+
+                policy = "performance_memory_v1"
+
+                memory_used = True
+
         if candidates[preferred]:
 
             selected = preferred
+
             reason = "Preferred device is feasible"
 
         elif any(candidates.values()):
@@ -48,17 +83,20 @@ class DecisionEngine:
         else:
 
             selected = None
+
             reason = "No feasible execution device"
 
         return {
             "status": (
                 "accepted" if selected else "rejected"
             ),
-            "policy": "qubit_threshold_v1",
+            "policy": policy,
             "qubits": qubits,
             "gpu_threshold": self.gpu_threshold,
             "preferred_device": preferred,
             "selected_device": selected,
             "candidates": candidates,
-            "reason": reason
+            "reason": reason,
+            "memory_used": memory_used,
+            "memory_advice": advice
         }

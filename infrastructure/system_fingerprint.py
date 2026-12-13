@@ -73,7 +73,7 @@ class SystemFingerprint:
         ):
             return []
 
-    def capture(self):
+    def capture(self, gpu_information=None):
 
         return {
             "schema_version": "1.0",
@@ -89,7 +89,11 @@ class SystemFingerprint:
                 )
             },
             "ram_total_bytes": psutil.virtual_memory().total,
-            "gpu": self.gpu_information(),
+            "gpu": (
+                self.gpu_information()
+                if gpu_information is None
+                else gpu_information
+            ),
             "software": {
                 "python": platform.python_version(),
                 "qiskit": self.package_version("qiskit"),
@@ -117,9 +121,15 @@ class SystemFingerprint:
             canonical.encode("utf-8")
         ).hexdigest()
 
-    def generate(self):
+    def generate(self, gpu_information=None):
 
-        configuration = self.capture()
+        configuration = (
+            self.capture()
+            if gpu_information is None
+            else self.capture(
+                gpu_information=gpu_information
+            )
+        )
 
         return {
             "configuration": configuration,
