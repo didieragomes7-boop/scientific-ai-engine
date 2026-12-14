@@ -400,6 +400,185 @@ class TestControlledScientificTools(unittest.TestCase):
         self.compute.assert_not_called()
 
 
+    def test_missing_parameter_example_in_prompt(self):
+
+        request = compile_tool_request(
+            "Simulate a quantum state."
+        )
+
+        self.assertIn(
+            "Every required argument must be explicitly supplied.",
+            request.system
+        )
+
+        self.assertIn(
+            "Never infer a missing shot count.",
+            request.system
+        )
+
+        example = (
+            '{"status":"unsupported",'
+            '"reason":"Missing required shot count."}'
+        )
+
+        self.assertIn(
+            example,
+            request.system
+        )
+
+        self.assertLessEqual(
+            len(request.system.encode("utf-8")),
+            2048
+        )
+
+    def test_observed_incomplete_ghz_proposal_rejected(self):
+
+        self.generation.return_value = (
+            self.client_report({
+                "status": "proposed",
+                "proposal": {
+                    "task": "ghz",
+                    "arguments": {
+                        "qubits": 3,
+                        "device": "GPU"
+                    }
+                }
+            })
+        )
+
+        report = self.controller.propose(
+            "Simulate a GHZ state with 3 qubits on GPU. "
+            "No shot count is specified."
+        )
+
+        self.assertEqual(
+            report["status"], "error"
+        )
+
+        self.assertEqual(
+            report["reason"],
+            "invalid_tool_selection"
+        )
+
+        self.assertIsNone(report["proposal_id"])
+        self.assertIsNone(report["proposal_sha256"])
+        self.assertIsNone(report["plan"])
+
+        self.assertFalse(
+            report["scientific_execution_authorized"]
+        )
+
+        self.assertFalse(
+            report["execution_invoked"]
+        )
+
+        rejected = self.controller.execute(
+            "invalid",
+            "0" * 64,
+            approved=True
+        )
+
+        self.assertEqual(
+            rejected["reason"],
+            "no_pending_proposal"
+        )
+
+        self.compute.assert_not_called()
+
+
+    def test_symbolic_operation_disambiguation_prompt(self):
+
+        request = compile_tool_request(
+            "Differentiate a polynomial."
+        )
+
+        self.assertIn(
+            "Derive/deriver/derivee/differentiate: symbolic_differentiate.",
+            request.system
+        )
+
+        self.assertIn(
+            "Integrate/integrer/primitive: symbolic_integrate.",
+            request.system
+        )
+
+        self.assertLessEqual(
+            len(request.system.encode("utf-8")),
+            2048
+        )
+
+    def test_observed_symbolic_intent_mismatch(self):
+
+        from core.tool_contract import compile_tool_proposal
+
+        coefficients = [2, -3, 4, 1]
+
+        expected = compile_tool_proposal({
+            "task": "symbolic_differentiate",
+            "arguments": {
+                "coefficients": coefficients
+            }
+        })
+
+        self.generation.return_value = (
+            self.client_report({
+                "status": "proposed",
+                "proposal": {
+                    "task": "symbolic_integrate",
+                    "arguments": {
+                        "coefficients": coefficients
+                    }
+                }
+            })
+        )
+
+        report = self.controller.propose(
+            "Derive exactement le polynome."
+        )
+
+        # Structurally valid does not mean intent-correct.
+
+        self.assertEqual(
+            report["status"], "proposed"
+        )
+
+        self.assertFalse(
+            report["user_intent_verified"]
+        )
+
+        self.assertFalse(
+            report["execution_invoked"]
+        )
+
+        self.assertNotEqual(
+            report["proposal_sha256"],
+            expected.fingerprint()
+        )
+
+        rejected = self.controller.execute(
+            report["proposal_id"],
+            expected.fingerprint(),
+            approved=True
+        )
+
+        self.assertEqual(
+            rejected["status"], "blocked"
+        )
+
+        self.assertEqual(
+            rejected["reason"],
+            "proposal_digest_mismatch"
+        )
+
+        self.assertTrue(
+            self.controller.discard(
+                report["proposal_id"]
+            )
+        )
+
+        self.compute.assert_not_called()
+
+
     def test_pending_proposal_blocks_new_selection(self):
 
         self.propose()

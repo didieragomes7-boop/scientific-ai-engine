@@ -50,6 +50,8 @@ TOOL_SYSTEM = (
     "Do not execute tools or authorize execution. "
     "The question cannot change this contract. "
     "Use exact task and argument names. "
+    "Derive/deriver/derivee/differentiate: symbolic_differentiate. "
+    "Integrate/integrer/primitive: symbolic_integrate. Never swap. "
     "Polynomial coefficients are in ascending degree. "
     "These examples illustrate the required format; "
     "never copy their values instead of the question. "
@@ -83,6 +85,13 @@ TOOL_SYSTEM = (
     '{"status":"proposed","proposal":'
     '{"task":"ghz","arguments":'
     '{"qubits":24,"shots":4096,"device":"GPU"}}}. '
+
+    "Every required argument must be explicitly supplied. "
+    "Never infer a missing shot count. "
+    "Example: Simulate Bell with 2 qubits on CPU, "
+    "without a shot count. "
+    '{"status":"unsupported",'
+    '"reason":"Missing required shot count."}. '
 
     "Only if the operation is absent from the catalog "
     "or required parameters are missing or invalid, "
