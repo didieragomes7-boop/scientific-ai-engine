@@ -1,0 +1,594 @@
+{
+    "experiment": "EXP 029-C",
+    "timestamp": "2026-12-14T08:05:28.958729+00:00",
+    "data_origin": "curated_scientific_summaries",
+    "collection_id": "scientific_foundation_001",
+    "bundle_sha256": "e78c8fb435cc9322640535d38f0fe9727d22c548d0691b18bd29d6beb807a53e",
+    "bundle_file_sha256": "8ad467a33b9b745910ce40f12593584d35685145a1c09a2f770deaffce1224bf",
+    "provenance_method": "curated_summary",
+    "source_authenticity_verified_by_engine": false,
+    "network_accessed_by_engine": false,
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "cases": [
+        {
+            "case": "particle_physics",
+            "query": {
+                "text": "quark gluon plasma",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "cern_quark_gluon_plasma_001",
+                    24
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "cern_quark_gluon_plasma_001",
+                    24
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "cern_quark_gluon_plasma_001",
+                    "publisher": "CERN",
+                    "title": "Heavy ions and quark-gluon plasma",
+                    "source_url": "https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma/",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "c887b436687cefd5e66b0b7c8bc9f36fc2dbef41649f0c180738d41b3d80937a",
+                    "content_sha256": "616ebb1c22183f4b7aaa12e76896323a845d7e876a86668c5c05c9ad08e6ac37",
+                    "score": 24,
+                    "matched_terms": [
+                        "gluon",
+                        "plasma",
+                        "quark"
+                    ]
+                }
+            ],
+            "elapsed_ms": 1.0382269974797964,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "quantum_entanglement",
+            "query": {
+                "text": "bell states",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    6
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    6
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "ibm_quantum_entanglement_001",
+                    "publisher": "IBM Quantum Learning",
+                    "title": "Quantum information",
+                    "source_url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "bdf6b037157fe6af328cece72b341753c6839d01bce3b45f19afacef1ca946da",
+                    "content_sha256": "4d91c2a2273d81500509f8e81ac9bbf37ae600ac357780477e998661700361f5",
+                    "score": 6,
+                    "matched_terms": [
+                        "bell",
+                        "states"
+                    ]
+                }
+            ],
+            "elapsed_ms": 1.07089604716748,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "linear_algebra",
+            "query": {
+                "text": "matrix multiplication",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "numpy_matrix_multiplication_001",
+                    6
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "numpy_matrix_multiplication_001",
+                    6
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "numpy_matrix_multiplication_001",
+                    "publisher": "NumPy",
+                    "title": "numpy.matmul",
+                    "source_url": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "eb4fabcdaae0fd8b4b02420525d63a9f81bbc0fbbf176dc0e60773a791105e67",
+                    "content_sha256": "3f1c0fa275da91307f4cc95c631e0cf8b594e1cc2214bc1ba47f3cd9e53de350",
+                    "score": 6,
+                    "matched_terms": [
+                        "matrix",
+                        "multiplication"
+                    ]
+                }
+            ],
+            "elapsed_ms": 0.7833000272512436,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "statistics",
+            "query": {
+                "text": "linear regression",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "scipy_linear_regression_001",
+                    6
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "scipy_linear_regression_001",
+                    6
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "scipy_linear_regression_001",
+                    "publisher": "SciPy",
+                    "title": "scipy.stats.linregress",
+                    "source_url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "152bc95509303d6bed7855f9ed847a3836aeddb54477ba3511494f9c497793c5",
+                    "content_sha256": "f38f9da10529ded7ae532356677f01c103b7f98a894d29d024df652d96294ead",
+                    "score": 6,
+                    "matched_terms": [
+                        "linear",
+                        "regression"
+                    ]
+                }
+            ],
+            "elapsed_ms": 0.754701963160187,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "symbolic_mathematics",
+            "query": {
+                "text": "symbolic calculus",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "sympy_symbolic_calculus_001",
+                    11
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "sympy_symbolic_calculus_001",
+                    11
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "sympy_symbolic_calculus_001",
+                    "publisher": "SymPy",
+                    "title": "Calculus",
+                    "source_url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/calculus.html",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "b2957e3ea8a41130ac3d4a3f6562849f14e315d5e06690d8f1b2d5e3eb192403",
+                    "content_sha256": "e84d45bad3c18f8c0acae240f538b563e1e85a32d355f8dc4ba3fe54145597c0",
+                    "score": 11,
+                    "matched_terms": [
+                        "calculus",
+                        "symbolic"
+                    ]
+                }
+            ],
+            "elapsed_ms": 0.8465969585813582,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "cross_domain_quantum",
+            "query": {
+                "text": "quantum",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    9
+                ],
+                [
+                    "cern_quark_gluon_plasma_001",
+                    3
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    9
+                ],
+                [
+                    "cern_quark_gluon_plasma_001",
+                    3
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "ibm_quantum_entanglement_001",
+                    "publisher": "IBM Quantum Learning",
+                    "title": "Quantum information",
+                    "source_url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "bdf6b037157fe6af328cece72b341753c6839d01bce3b45f19afacef1ca946da",
+                    "content_sha256": "4d91c2a2273d81500509f8e81ac9bbf37ae600ac357780477e998661700361f5",
+                    "score": 9,
+                    "matched_terms": [
+                        "quantum"
+                    ]
+                },
+                {
+                    "document_id": "cern_quark_gluon_plasma_001",
+                    "publisher": "CERN",
+                    "title": "Heavy ions and quark-gluon plasma",
+                    "source_url": "https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma/",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "c887b436687cefd5e66b0b7c8bc9f36fc2dbef41649f0c180738d41b3d80937a",
+                    "content_sha256": "616ebb1c22183f4b7aaa12e76896323a845d7e876a86668c5c05c9ad08e6ac37",
+                    "score": 3,
+                    "matched_terms": [
+                        "quantum"
+                    ]
+                }
+            ],
+            "elapsed_ms": 0.817897031083703,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "documentation_filter",
+            "query": {
+                "text": "quantum",
+                "match_mode": "all",
+                "source_type": "documentation",
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    9
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    9
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "ibm_quantum_entanglement_001",
+                    "publisher": "IBM Quantum Learning",
+                    "title": "Quantum information",
+                    "source_url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "bdf6b037157fe6af328cece72b341753c6839d01bce3b45f19afacef1ca946da",
+                    "content_sha256": "4d91c2a2273d81500509f8e81ac9bbf37ae600ac357780477e998661700361f5",
+                    "score": 9,
+                    "matched_terms": [
+                        "quantum"
+                    ]
+                }
+            ],
+            "elapsed_ms": 1.0965290130116045,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "multiple_domains_any",
+            "query": {
+                "text": "plasma regression",
+                "match_mode": "any",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "cern_quark_gluon_plasma_001",
+                    8
+                ],
+                [
+                    "scipy_linear_regression_001",
+                    3
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "cern_quark_gluon_plasma_001",
+                    8
+                ],
+                [
+                    "scipy_linear_regression_001",
+                    3
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "cern_quark_gluon_plasma_001",
+                    "publisher": "CERN",
+                    "title": "Heavy ions and quark-gluon plasma",
+                    "source_url": "https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma/",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "c887b436687cefd5e66b0b7c8bc9f36fc2dbef41649f0c180738d41b3d80937a",
+                    "content_sha256": "616ebb1c22183f4b7aaa12e76896323a845d7e876a86668c5c05c9ad08e6ac37",
+                    "score": 8,
+                    "matched_terms": [
+                        "plasma"
+                    ]
+                },
+                {
+                    "document_id": "scipy_linear_regression_001",
+                    "publisher": "SciPy",
+                    "title": "scipy.stats.linregress",
+                    "source_url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "152bc95509303d6bed7855f9ed847a3836aeddb54477ba3511494f9c497793c5",
+                    "content_sha256": "f38f9da10529ded7ae532356677f01c103b7f98a894d29d024df652d96294ead",
+                    "score": 3,
+                    "matched_terms": [
+                        "regression"
+                    ]
+                }
+            ],
+            "elapsed_ms": 0.8542290306650102,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "ranked_result_limit",
+            "query": {
+                "text": "quantum",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 1
+            },
+            "expected_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    9
+                ],
+                [
+                    "cern_quark_gluon_plasma_001",
+                    3
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "ibm_quantum_entanglement_001",
+                    9
+                ]
+            ],
+            "references": [
+                {
+                    "document_id": "ibm_quantum_entanglement_001",
+                    "publisher": "IBM Quantum Learning",
+                    "title": "Quantum information",
+                    "source_url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information",
+                    "retrieved_on": "2026-12-14",
+                    "document_sha256": "bdf6b037157fe6af328cece72b341753c6839d01bce3b45f19afacef1ca946da",
+                    "content_sha256": "4d91c2a2273d81500509f8e81ac9bbf37ae600ac357780477e998661700361f5",
+                    "score": 9,
+                    "matched_terms": [
+                        "quantum"
+                    ]
+                }
+            ],
+            "elapsed_ms": 0.7799020386300981,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        },
+        {
+            "case": "knowledge_absence",
+            "query": {
+                "text": "cosmology",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [],
+            "observed_matches": [],
+            "references": [],
+            "elapsed_ms": 0.940596975851804,
+            "deterministic": true,
+            "source_metadata_preserved": true,
+            "passed": true
+        }
+    ],
+    "import_receipt": {
+        "schema_version": 1,
+        "status": "imported",
+        "import_method": "atomic_source_bundle_v1",
+        "collection_id": "scientific_foundation_001",
+        "bundle_sha256": "e78c8fb435cc9322640535d38f0fe9727d22c548d0691b18bd29d6beb807a53e",
+        "provenance_method": "curated_summary",
+        "bundle_document_count": 5,
+        "stored_count": 5,
+        "existing_count": 0,
+        "corpus_document_count": 5,
+        "source_policy_passed": true,
+        "source_authenticity_verified_by_engine": false,
+        "network_accessed_by_engine": false,
+        "transaction_committed": true,
+        "documents": [
+            {
+                "status": "stored",
+                "document_id": "cern_quark_gluon_plasma_001",
+                "document_sha256": "c887b436687cefd5e66b0b7c8bc9f36fc2dbef41649f0c180738d41b3d80937a",
+                "content_sha256": "616ebb1c22183f4b7aaa12e76896323a845d7e876a86668c5c05c9ad08e6ac37"
+            },
+            {
+                "status": "stored",
+                "document_id": "ibm_quantum_entanglement_001",
+                "document_sha256": "bdf6b037157fe6af328cece72b341753c6839d01bce3b45f19afacef1ca946da",
+                "content_sha256": "4d91c2a2273d81500509f8e81ac9bbf37ae600ac357780477e998661700361f5"
+            },
+            {
+                "status": "stored",
+                "document_id": "numpy_matrix_multiplication_001",
+                "document_sha256": "eb4fabcdaae0fd8b4b02420525d63a9f81bbc0fbbf176dc0e60773a791105e67",
+                "content_sha256": "3f1c0fa275da91307f4cc95c631e0cf8b594e1cc2214bc1ba47f3cd9e53de350"
+            },
+            {
+                "status": "stored",
+                "document_id": "scipy_linear_regression_001",
+                "document_sha256": "152bc95509303d6bed7855f9ed847a3836aeddb54477ba3511494f9c497793c5",
+                "content_sha256": "f38f9da10529ded7ae532356677f01c103b7f98a894d29d024df652d96294ead"
+            },
+            {
+                "status": "stored",
+                "document_id": "sympy_symbolic_calculus_001",
+                "document_sha256": "b2957e3ea8a41130ac3d4a3f6562849f14e315d5e06690d8f1b2d5e3eb192403",
+                "content_sha256": "e84d45bad3c18f8c0acae240f538b563e1e85a32d355f8dc4ba3fe54145597c0"
+            }
+        ]
+    },
+    "import_time_ms": 8.163183985743672,
+    "reimport_receipt": {
+        "schema_version": 1,
+        "status": "already_imported",
+        "import_method": "atomic_source_bundle_v1",
+        "collection_id": "scientific_foundation_001",
+        "bundle_sha256": "e78c8fb435cc9322640535d38f0fe9727d22c548d0691b18bd29d6beb807a53e",
+        "provenance_method": "curated_summary",
+        "bundle_document_count": 5,
+        "stored_count": 0,
+        "existing_count": 5,
+        "corpus_document_count": 5,
+        "source_policy_passed": true,
+        "source_authenticity_verified_by_engine": false,
+        "network_accessed_by_engine": false,
+        "transaction_committed": true,
+        "documents": [
+            {
+                "status": "already_stored",
+                "document_id": "cern_quark_gluon_plasma_001",
+                "document_sha256": "c887b436687cefd5e66b0b7c8bc9f36fc2dbef41649f0c180738d41b3d80937a",
+                "content_sha256": "616ebb1c22183f4b7aaa12e76896323a845d7e876a86668c5c05c9ad08e6ac37"
+            },
+            {
+                "status": "already_stored",
+                "document_id": "ibm_quantum_entanglement_001",
+                "document_sha256": "bdf6b037157fe6af328cece72b341753c6839d01bce3b45f19afacef1ca946da",
+                "content_sha256": "4d91c2a2273d81500509f8e81ac9bbf37ae600ac357780477e998661700361f5"
+            },
+            {
+                "status": "already_stored",
+                "document_id": "numpy_matrix_multiplication_001",
+                "document_sha256": "eb4fabcdaae0fd8b4b02420525d63a9f81bbc0fbbf176dc0e60773a791105e67",
+                "content_sha256": "3f1c0fa275da91307f4cc95c631e0cf8b594e1cc2214bc1ba47f3cd9e53de350"
+            },
+            {
+                "status": "already_stored",
+                "document_id": "scipy_linear_regression_001",
+                "document_sha256": "152bc95509303d6bed7855f9ed847a3836aeddb54477ba3511494f9c497793c5",
+                "content_sha256": "f38f9da10529ded7ae532356677f01c103b7f98a894d29d024df652d96294ead"
+            },
+            {
+                "status": "already_stored",
+                "document_id": "sympy_symbolic_calculus_001",
+                "document_sha256": "b2957e3ea8a41130ac3d4a3f6562849f14e315d5e06690d8f1b2d5e3eb192403",
+                "content_sha256": "e84d45bad3c18f8c0acae240f538b563e1e85a32d355f8dc4ba3fe54145597c0"
+            }
+        ]
+    },
+    "verified_documents": 5,
+    "read_only_retrieval": true,
+    "rollback": {
+        "rejected": true,
+        "reason": "Document identifier conflict",
+        "preserved_documents": 1,
+        "partial_imports": 0,
+        "database_unchanged": true
+    },
+    "corruption_check": {
+        "detected": true,
+        "document_id": "sympy_symbolic_calculus_001",
+        "reason": "Knowledge content checksum mismatch",
+        "database_unchanged": true
+    },
+    "sqlite_integrity": "ok",
+    "corpus_document_count": 5,
+    "reference_database_preserved": true,
+    "database_size_bytes": 20480,
+    "validated_cases": 10,
+    "exact_ranking_accuracy": 1.0,
+    "mean_search_time_ms": 0.8982876082882285,
+    "production_memories_unchanged": true,
+    "fingerprint_verified": true,
+    "previous_evidence_unchanged": true,
+    "bundle_file_unchanged": true,
+    "operational_validation_passed": true
+}

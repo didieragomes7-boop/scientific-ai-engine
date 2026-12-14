@@ -1,0 +1,67 @@
+{
+    "schema_version": 1,
+    "collection_id": "scientific_foundation_001",
+    "provenance_method": "curated_summary",
+    "documents": [
+        {
+            "schema_version": 1,
+            "document_id": "cern_quark_gluon_plasma_001",
+            "title": "Heavy ions and quark-gluon plasma",
+            "publisher": "CERN",
+            "source_url": "https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma/",
+            "source_type": "institutional_reference",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Collisions between heavy nuclei at sufficiently high energies can produce quark-gluon plasma. Experiments at the Large Hadron Collider investigate the properties of this dense medium. Energetic jets lose energy while traversing it, a phenomenon called jet quenching. These measurements provide information about strongly interacting matter and quantum chromodynamics."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "numpy_matrix_multiplication_001",
+            "title": "numpy.matmul",
+            "publisher": "NumPy",
+            "source_url": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "The numpy.matmul function implements matrix multiplication for compatible arrays. For two-dimensional inputs with shapes (n, k) and (k, m), the resulting shape is (n, m). Incompatible inner dimensions are rejected. The Python @ operator provides equivalent matrix multiplication syntax for NumPy arrays."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "scipy_linear_regression_001",
+            "title": "scipy.stats.linregress",
+            "publisher": "SciPy",
+            "source_url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "The scipy.stats.linregress function fits a linear regression model to paired observations by least squares. Its result includes the estimated slope, intercept and Pearson correlation coefficient. Squaring that coefficient gives R-squared, also known as the coefficient of determination for this regression model."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "sympy_symbolic_calculus_001",
+            "title": "Calculus",
+            "publisher": "SymPy",
+            "source_url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/calculus.html",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "SymPy supports symbolic calculus through operations including differentiation and integration. The diff function calculates derivatives of symbolic expressions. The integrate function handles definite and indefinite integrals. Indefinite integration results do not automatically include an arbitrary integration constant."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "ibm_quantum_entanglement_001",
+            "title": "Quantum information",
+            "publisher": "IBM Quantum Learning",
+            "source_url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "A pure joint quantum state exhibits entanglement when its state vector cannot be expressed as a tensor product of individual subsystem state vectors. The four Bell states provide entangled two-qubit examples and form a basis for the two-qubit state space. The GHZ state is an example of multipartite quantum entanglement."
+        }
+    ]
+}

@@ -138,6 +138,62 @@ class KnowledgeStorage:
 
         return document
 
+    def _save_in_transaction(self, conn, document):
+
+        payload = canonical_payload(document)
+        fingerprint = document.fingerprint()
+        content_hash = document.content_sha256()
+
+        existing = self.select_document(
+            conn,
+            document.document_id
+        )
+
+        if existing is not None:
+
+            stored = self.decode_document(existing)
+
+            if stored != document:
+
+                raise ValueError(
+                    "Document identifier conflict"
+                )
+
+            status = "already_stored"
+
+        else:
+
+            conn.execute(
+                """
+                INSERT INTO knowledge_documents (
+                    document_id,
+                    document_sha256,
+                    content_sha256,
+                    stored_at,
+                    payload
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    document.document_id,
+                    fingerprint,
+                    content_hash,
+                    datetime.now(
+                        timezone.utc
+                    ).isoformat(),
+                    payload
+                )
+            )
+
+            status = "stored"
+
+        return {
+            "status": status,
+            "document_id": document.document_id,
+            "document_sha256": fingerprint,
+            "content_sha256": content_hash
+        }
+
     def save(self, document):
 
         if type(document) is not KnowledgeDocument:
@@ -146,15 +202,9 @@ class KnowledgeStorage:
                 "Compiled KnowledgeDocument required"
             )
 
-        # Revalidate the complete document before storage.
-
         document = compile_document(
             document.to_dict()
         )
-
-        payload = canonical_payload(document)
-        fingerprint = document.fingerprint()
-        content_hash = document.content_sha256()
 
         with closing(
             sqlite3.connect(self.db_path, timeout=10)
@@ -169,57 +219,12 @@ class KnowledgeStorage:
                     initialize=True
                 )
 
-                existing = self.select_document(
+                receipt = self._save_in_transaction(
                     conn,
-                    document.document_id
+                    document
                 )
 
-                if existing is not None:
-
-                    stored = self.decode_document(
-                        existing
-                    )
-
-                    if stored != document:
-
-                        raise ValueError(
-                            "Document identifier conflict"
-                        )
-
-                    status = "already_stored"
-
-                else:
-
-                    conn.execute(
-                        """
-                        INSERT INTO knowledge_documents (
-                            document_id,
-                            document_sha256,
-                            content_sha256,
-                            stored_at,
-                            payload
-                        )
-                        VALUES (?, ?, ?, ?, ?)
-                        """,
-                        (
-                            document.document_id,
-                            fingerprint,
-                            content_hash,
-                            datetime.now(
-                                timezone.utc
-                            ).isoformat(),
-                            payload
-                        )
-                    )
-
-                    status = "stored"
-
-        return {
-            "status": status,
-            "document_id": document.document_id,
-            "document_sha256": fingerprint,
-            "content_sha256": content_hash
-        }
+        return receipt
 
     def load(self, document_id):
 
