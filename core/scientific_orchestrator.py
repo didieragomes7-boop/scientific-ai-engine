@@ -209,12 +209,55 @@ class ScientificOrchestrator:
             and result.get("discarded") is True
         )
 
+    def _check_pending_review(self):
+
+        review = self._router.refresh_review()
+
+        if review["status"] == "active":
+
+            return None
+
+        if review["status"] == "blocked":
+
+            return self._snapshot(
+                rejected="review_refresh_blocked"
+            )
+
+        event = self._events[-1]
+
+        event["review_refresh"] = deepcopy(review)
+
+        event["status"] = "interrupted"
+
+        if review["status"] in (
+            "expired", "unavailable"
+        ):
+
+            self._interrupt(review["reason"])
+
+        else:
+
+            self._interrupt(
+                review["reason"],
+                manual_review=True
+            )
+
+        return self._snapshot()
+
     def advance(self):
 
         if not self._lock.acquire(blocking=False):
             return self._busy()
 
         try:
+
+            if self._state == "awaiting_approval":
+
+                refreshed = self._check_pending_review()
+
+                if refreshed is not None:
+
+                    return refreshed
 
             if self._state != "ready":
 
@@ -370,6 +413,148 @@ class ScientificOrchestrator:
 
             self._lock.release()
 
+    def _assess_failed_execution(self, receipt, pending):
+
+        assessment = {
+            "method": "controlled_execution_failure_v1",
+            "category": "unknown_outcome",
+            "reason": "control_outcome_unknown",
+            "underlying_reason": receipt.get("reason"),
+            "execution_invoked": None,
+            "authorization_consumed": None,
+            "manual_review_required": True,
+            "automatic_retry_authorized": False
+        }
+
+        result = receipt.get("result")
+
+        if (
+            receipt.get("delegation_attempted") is not True
+            or receipt.get("status") not in ("blocked", "error")
+            or type(result) is not dict
+            or result.get("status") != receipt.get("status")
+            or result.get("reason") != receipt.get("reason")
+        ):
+
+            return assessment
+
+        flags = (
+            "authorization_accepted",
+            "authorization_consumed",
+            "scientific_execution_authorized",
+            "execution_invoked",
+            "scientific_validation_passed",
+            "persistence_receipt_verified"
+        )
+
+        if any(
+            type(result.get(key)) is not bool
+            for key in flags
+        ):
+
+            return assessment
+
+        reason = result["reason"]
+
+        consumed = result["authorization_consumed"]
+
+        invoked = result["execution_invoked"]
+
+        if result["authorization_accepted"] != consumed:
+
+            return assessment
+
+        if result["scientific_execution_authorized"] != invoked:
+
+            return assessment
+
+        if invoked and not consumed:
+
+            return assessment
+
+        if consumed and (
+            result.get("proposal_id") != pending["proposal_id"]
+            or result.get("proposal_sha256")
+            != pending["proposal_sha256"]
+        ):
+
+            return assessment
+
+        if not invoked:
+
+            if (
+                result.get("scientific_record") is not None
+                or result["scientific_validation_passed"]
+                or result["persistence_receipt_verified"]
+            ):
+
+                return assessment
+
+            if (
+                reason == "no_pending_proposal"
+                and not consumed
+                and receipt["status"] == "blocked"
+                and result.get("proposal_id") is None
+                and result.get("proposal_sha256") is None
+            ):
+
+                assessment.update({
+                    "category": "proposal_unavailable",
+                    "reason": "proposal_not_available_at_execution",
+                    "execution_invoked": False,
+                    "authorization_consumed": False,
+                    "manual_review_required": False
+                })
+
+                return assessment
+
+            pre_execution_reasons = {
+                "inference_busy": "blocked",
+                "scientific_handoff_blocked": "blocked",
+                "insufficient_host_ram": "blocked",
+                "resource_handoff_failed": "error"
+            }
+
+            if (
+                consumed
+                and reason in pre_execution_reasons
+                and receipt["status"]
+                == pre_execution_reasons[reason]
+            ):
+
+                assessment.update({
+                    "category": "pre_execution_failure",
+                    "reason": reason,
+                    "execution_invoked": False,
+                    "authorization_consumed": True,
+                    "manual_review_required": False
+                })
+
+                return assessment
+
+            return assessment
+
+        if invoked and consumed and receipt["status"] == "error":
+
+            categories = {
+                "calculation_failed": "calculation_failure",
+                "persistence_failed": "persistence_failure",
+                "invalid_engine_record": "invalid_scientific_record",
+                "scientific_execution_failed": "execution_exception"
+            }
+
+            if reason in categories:
+
+                assessment.update({
+                    "category": categories[reason],
+                    "reason": "authorized_execution_failed",
+                    "execution_invoked": True,
+                    "authorization_consumed": True,
+                    "manual_review_required": True
+                })
+
+        return assessment
+
     def control(
         self,
         request,
@@ -432,6 +617,12 @@ class ScientificOrchestrator:
                     rejected="proposal_digest_mismatch"
                 )
 
+            refreshed = self._check_pending_review()
+
+            if refreshed is not None:
+
+                return refreshed
+
             event = self._events[-1]
 
             self._state = "running"
@@ -478,7 +669,11 @@ class ScientificOrchestrator:
 
                 success = (
                     receipt["status"] == "success"
+                    and receipt.get("delegation_attempted") is True
+                    and receipt.get("reason") is None
                     and type(result) is dict
+                    and result.get("status") == "success"
+                    and result.get("reason") is None
                     and result.get("proposal_id")
                     == pending["proposal_id"]
                     and result.get("proposal_sha256")
@@ -499,15 +694,29 @@ class ScientificOrchestrator:
                         type(record) is dict
                         and record.get("task") == pending["task"]
                         and record.get("status") == "success"
+                        and type(record.get("result")) is dict
+                        and type(record.get("validation")) is dict
+                        and record["validation"].get("passed") is True
+                        and type(record.get("memory_id")) is int
+                        and record["memory_id"] > 0
+                        and "memory_error" not in record
                     )
 
                 if not success:
 
                     event["status"] = "interrupted"
 
+                    assessment = self._assess_failed_execution(
+                        receipt, pending
+                    )
+
+                    event["failure_assessment"] = assessment
+
                     self._interrupt(
-                        "authorized_execution_failed",
-                        manual_review=True
+                        assessment["reason"],
+                        manual_review=assessment[
+                            "manual_review_required"
+                        ]
                     )
 
                     return self._snapshot()

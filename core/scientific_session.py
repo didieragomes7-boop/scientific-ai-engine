@@ -94,6 +94,26 @@ class ScientificSession:
 
         self._lock = threading.Lock()
 
+    def review_status(self, proposal_id, proposal_sha256):
+
+        if not self._lock.acquire(blocking=False):
+
+            return {
+                "status": "blocked",
+                "reason": "session_busy"
+            }
+
+        try:
+
+            return self._tools.review_status(
+                proposal_id,
+                proposal_sha256
+            )
+
+        finally:
+
+            self._lock.release()
+
     def _delegate(self, action, payload):
 
         if action == "generate":

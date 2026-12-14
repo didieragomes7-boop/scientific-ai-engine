@@ -266,6 +266,58 @@ class ControlledScientificTools:
         ):
             self._pending = None
 
+    def review_status(self, proposal_id, proposal_sha256):
+
+        # Inspect the authoritative pending proposal.
+        # This operation cannot authorize execution.
+
+        if not self._lock.acquire(blocking=False):
+
+            return {
+                "status": "blocked",
+                "reason": "tool_controller_busy"
+            }
+
+        try:
+
+            pending = self._pending
+
+            if pending is None:
+
+                return {
+                    "status": "unavailable",
+                    "reason": "proposal_not_available"
+                }
+
+            if (
+                proposal_id != pending.proposal_id
+                or proposal_sha256
+                != pending.proposal.fingerprint()
+            ):
+
+                return {
+                    "status": "mismatch",
+                    "reason": "pending_proposal_mismatch"
+                }
+
+            if monotonic() >= pending.expires_at:
+
+                self._pending = None
+
+                return {
+                    "status": "expired",
+                    "reason": "proposal_expired"
+                }
+
+            return {
+                "status": "active",
+                "reason": None
+            }
+
+        finally:
+
+            self._lock.release()
+
     def propose(self, question):
 
         request = compile_tool_request(question)

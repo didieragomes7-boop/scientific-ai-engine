@@ -453,6 +453,89 @@ class ScientificIntentEngine:
 
         self._quarantined = False
 
+    def _refresh_review_locked(self):
+
+        if self._quarantined:
+
+            return {
+                "status": "error",
+                "reason": "session_quarantined"
+            }
+
+        if self._candidate is None:
+
+            return {
+                "status": "unavailable",
+                "reason": "no_reviewable_proposal"
+            }
+
+        try:
+
+            proposal_id, digest = self._candidate
+
+            report = self._session.review_status(
+                proposal_id, digest
+            )
+
+            if (
+                type(report) is not dict
+                or set(report) != {"status", "reason"}
+                or report["status"] not in (
+                    "active",
+                    "expired",
+                    "unavailable",
+                    "blocked",
+                    "mismatch"
+                )
+            ):
+
+                raise RuntimeError(
+                    "Invalid proposal review status"
+                )
+
+        except Exception:
+
+            self._quarantined = True
+
+            return {
+                "status": "error",
+                "reason": "review_state_unverified"
+            }
+
+        if report["status"] == "mismatch":
+
+            self._quarantined = True
+
+            return {
+                "status": "error",
+                "reason": "pending_proposal_mismatch"
+            }
+
+        if report["status"] in (
+            "expired", "unavailable"
+        ):
+
+            self._candidate = None
+
+        return report
+
+    def refresh_review(self):
+
+        if not self._lock.acquire(blocking=False):
+
+            return {
+                "status": "blocked",
+                "reason": "intent_engine_busy"
+            }
+
+        try:
+
+            return self._refresh_review_locked()
+
+        finally:
+
+            self._lock.release()
+
     def _discard_request(self, proposal_id):
 
         return compile_session_request({
@@ -502,9 +585,22 @@ class ScientificIntentEngine:
 
             if self._candidate is not None:
 
+                review = self._refresh_review_locked()
+
+                report["review_refresh"] = review
+
                 report["reason"] = (
                     "pending_review_required"
+                    if review["status"] == "active"
+                    else review["reason"]
                 )
+
+                if review["status"] == "error":
+
+                    report["status"] = "error"
+
+                # Even after expiry, the current request
+                # is not automatically retried.
 
                 return report
 
