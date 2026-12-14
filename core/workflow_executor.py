@@ -189,3 +189,33 @@ def execute_workflow(engine, specification):
     # returned to the caller, not yet stored separately.
 
     return report
+
+
+
+def execute_archived_workflow(engine, specification):
+
+    from memory.workflow_memory import WorkflowMemory
+
+    report = execute_workflow(
+        engine,
+        specification
+    )
+
+    try:
+
+        archive = WorkflowMemory(
+            engine.memory.db_path
+        )
+
+        receipt = archive.save(report)
+
+    except Exception as error:
+
+        receipt = {
+            "status": "error",
+            "message": f"{type(error).__name__}: {error}"
+        }
+
+    report["workflow_persistence"] = receipt
+
+    return report
