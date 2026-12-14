@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.5.0 — Intégration de l'intelligence locale**
+**Version 1.0.0 — Moteur scientifique stable et semi-autonome**
 
 Auteur : Didier Alves Gomes
 
@@ -402,35 +402,28 @@ ne sont pas appliquees automatiquement.
 
 ## Validation de la version
 
+La V1.0.0 intègre les sessions scientifiques unifiées, la décision hybride, l'orchestration séquentielle et la gestion contrôlée des défaillances. Chaque calcul piloté par le LLM exige une autorisation distincte.
+
 | Indicateur | Résultat |
 |---|---:|
-| Tests logiciels permanents | 554/554 |
-| Nouveaux tests depuis V0.4.0 | 119 |
-| Modules enregistrés | 5 |
-| Tâches enregistrées | 15 |
-| Tâches orchestrables | 9 |
-| Instruments scientifiques | 4 |
-| Tâches pilotables par le LLM | 6 |
-| Documents scientifiques | 5 |
-| Inférences réelles de la RC | 15/15 |
-| Exécutions scientifiques de la RC | 10/10 |
-| Archives scientifiques vérifiées | 10/10 |
-| Mesures quantiques simulées | 12288 |
-| Capacité GHZ maximale qualifiée | 26 qubits |
-| Préservation des mémoires | PASS |
-| Préservation des preuves | PASS |
+| Tests permanents | 692 |
+| Protocoles | 4 |
+| Inférences réelles | 72 |
+| Calculs scientifiques | 21 |
+| Archives vérifiées | 20 |
+| Mesures simulées | 28672 |
+| Instruments | 4 |
+| Tâches contrôlées | 6 |
+| Étapes du plan | 8 |
+| Qubits GHZ | 26 |
 
-[Documentation V0.5.0](docs/RELEASE_V0.5.0_FR.md)
+[V1.0.0](docs/RELEASE_V1.0.0_FR.md)
 
-[Rapport de validation V0.5.0](results/release_v0.5.0_validation.json)
+[EXP 040](docs/EXP_040_GLOBAL_QUALIFICATION_FR.md)
 
-[Rapport historique V0.4.0](results/release_v0.4.0_validation.json)
+[Report](results/exp_040_operational_validation.json)
 
-La qualification utilise une archive Git propre
-et l'environnement Python existant.
-
-Une installation neuve et une qualification
-multiplateforme indépendante restent à effectuer.
+Prototype expérimental qualifié sur la configuration de référence. Aucune certification industrielle, autonomie sans restriction, reprise persistante, exécution concurrente, qualification multiplateforme indépendante ou exécution sur QPU physique.
 
 ## Tests automatises
 

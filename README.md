@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.5.0 — Local Intelligence Integration**
+**Version 1.0.0 — Stable Semi-Autonomous Scientific Engine**
 
 Author: Didier Alves Gomes
 
@@ -402,35 +402,28 @@ Parameter corrections are not applied automatically.
 
 ## Release validation
 
-| Indicator | Result |
+V1.0.0 integrates unified scientific sessions, hybrid intent routing, sequential orchestration and controlled failure handling. Every LLM-controlled calculation requires separate explicit authorization.
+
+| Metric | Result |
 |---|---:|
-| Permanent software tests | 554/554 |
-| Additional tests since V0.4.0 | 119 |
-| Registered modules | 5 |
-| Registered tasks | 15 |
-| Workflow-compatible tasks | 9 |
-| Scientific instruments | 4 |
-| LLM-controlled tasks | 6 |
-| Scientific documents | 5 |
-| Real model inferences in RC | 15/15 |
-| Scientific executions in RC | 10/10 |
-| Verified scientific archives | 10/10 |
-| Simulated quantum shots | 12288 |
-| Maximum qualified GHZ qubits | 26 |
-| Production memory preservation | PASS |
-| Previous experimental evidence | PASS |
+| Permanent tests | 692 |
+| Protocols | 4 |
+| Real inferences | 72 |
+| Scientific executions | 21 |
+| Verified archives | 20 |
+| Simulated shots | 28672 |
+| Instruments | 4 |
+| Controlled tools | 6 |
+| Plan steps | 8 |
+| GHZ qubits | 26 |
 
-[Release V0.5.0 documentation](docs/RELEASE_V0.5.0.md)
+[V1.0.0](docs/RELEASE_V1.0.0.md)
 
-[Release V0.5.0 validation report](results/release_v0.5.0_validation.json)
+[EXP 040](docs/EXP_040_GLOBAL_QUALIFICATION.md)
 
-[Historical V0.4.0 validation report](results/release_v0.4.0_validation.json)
+[Report](results/exp_040_operational_validation.json)
 
-The release candidate was qualified from a clean Git
-source archive using the existing Python environment.
-
-Fresh installation and independent cross-platform
-qualification remain outstanding.
+Experimental prototype qualified on the reference configuration. No industrial certification, unrestricted autonomy, persistent resume, concurrent execution, independent cross-platform qualification or physical QPU execution.
 
 ## Automated tests
 
