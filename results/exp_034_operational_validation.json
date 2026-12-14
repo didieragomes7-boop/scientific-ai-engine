@@ -1,0 +1,2213 @@
+{
+    "experiment": "EXP 034-C",
+    "timestamp": "2026-12-14T10:14:58.979042+00:00",
+    "permanent_tests_passed": 550,
+    "new_tool_contract_tests": 16,
+    "new_tool_execution_tests": 26,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "runtime_version": "0.17.7",
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "initial_resources": {
+        "gpu_name": "NVIDIA GeForce RTX 3060 Ti",
+        "gpu_total_mib": 8192,
+        "gpu_free_mib": 7200,
+        "host_available_mib": 6418,
+        "runtime_version": "0.17.7",
+        "loaded_models": []
+    },
+    "final_resources": {
+        "gpu_name": "NVIDIA GeForce RTX 3060 Ti",
+        "gpu_total_mib": 8192,
+        "gpu_free_mib": 7059,
+        "host_available_mib": 6302,
+        "runtime_version": "0.17.7",
+        "loaded_models": []
+    },
+    "tool_catalog": {
+        "schema_version": 1,
+        "contract_method": "controlled_scientific_tool_proposal_v1",
+        "tool_count": 6,
+        "tools": [
+            {
+                "task": "bell_state",
+                "module": "quantum",
+                "instrument": "Qiskit Aer",
+                "argument_names": [
+                    "qubits",
+                    "shots",
+                    "device"
+                ],
+                "description": "Simulate a two-qubit Bell state."
+            },
+            {
+                "task": "ghz",
+                "module": "quantum",
+                "instrument": "Qiskit Aer",
+                "argument_names": [
+                    "qubits",
+                    "shots",
+                    "device"
+                ],
+                "description": "Simulate a GHZ quantum state."
+            },
+            {
+                "task": "matrix_multiply",
+                "module": "mathematics",
+                "instrument": "NumPy",
+                "argument_names": [
+                    "a",
+                    "b"
+                ],
+                "description": "Multiply compatible real matrices."
+            },
+            {
+                "task": "linear_regression",
+                "module": "data_analysis",
+                "instrument": "SciPy",
+                "argument_names": [
+                    "x",
+                    "y"
+                ],
+                "description": "Fit paired observations by linear regression."
+            },
+            {
+                "task": "symbolic_differentiate",
+                "module": "mathematics",
+                "instrument": "SymPy",
+                "argument_names": [
+                    "coefficients"
+                ],
+                "description": "Differentiate a polynomial exactly."
+            },
+            {
+                "task": "symbolic_integrate",
+                "module": "mathematics",
+                "instrument": "SymPy",
+                "argument_names": [
+                    "coefficients"
+                ],
+                "description": "Compute an exact polynomial primitive."
+            }
+        ],
+        "limits": {
+            "matrix_dimension": 8,
+            "regression_samples": 32,
+            "polynomial_coefficients": 17,
+            "numeric_magnitude": 1000000,
+            "minimum_shots": 1024,
+            "maximum_shots": 4096,
+            "base_max_qubits": 20,
+            "extended_ghz_qubits": [
+                22,
+                24,
+                26
+            ],
+            "extended_ghz_shots": 4096,
+            "extended_ghz_device": "GPU",
+            "quantum_precision": "double"
+        },
+        "execution_authorized": false
+    },
+    "qualified_instruments": 4,
+    "qualified_tools": 6,
+    "real_model_inferences": 7,
+    "validated_tool_proposals": 6,
+    "scientific_executions": [
+        {
+            "case": {
+                "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                "task": "matrix_multiply",
+                "instrument": "NumPy",
+                "arguments": {
+                    "a": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            3,
+                            4
+                        ]
+                    ],
+                    "b": [
+                        [
+                            5,
+                            6
+                        ],
+                        [
+                            7,
+                            8
+                        ]
+                    ]
+                }
+            },
+            "proposal_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "proposed",
+                "reason": null,
+                "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7200,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6418,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "status": "proposed",
+                            "proposal": {
+                                "task": "matrix_multiply",
+                                "arguments": {
+                                    "a": [
+                                        [
+                                            1,
+                                            2
+                                        ],
+                                        [
+                                            3,
+                                            4
+                                        ]
+                                    ],
+                                    "b": [
+                                        [
+                                            5,
+                                            6
+                                        ],
+                                        [
+                                            7,
+                                            8
+                                        ]
+                                    ]
+                                }
+                            }
+                        },
+                        "generated_tokens": 40,
+                        "generation_duration_ns": 413683352,
+                        "generation_tokens_per_second": 96.69231262659079,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "NumPy",
+                    "proposal": {
+                        "task": "matrix_multiply",
+                        "arguments": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "9f0a4e3aa273addc7d85b9063c72d6ca737898a39fe5257d1cd8e6b1188aa891",
+                    "engine_options": {
+                        "task_inputs": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "proposal_id": "598dde8ce265491e808feb6b21193ca5",
+                "proposal_sha256": "9f0a4e3aa273addc7d85b9063c72d6ca737898a39fe5257d1cd8e6b1188aa891",
+                "approval_ttl_seconds": 300,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "user_intent_verified": false
+            },
+            "execution_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "success",
+                "reason": null,
+                "proposal_id": "598dde8ce265491e808feb6b21193ca5",
+                "proposal_sha256": "9f0a4e3aa273addc7d85b9063c72d6ca737898a39fe5257d1cd8e6b1188aa891",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "NumPy",
+                    "proposal": {
+                        "task": "matrix_multiply",
+                        "arguments": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "9f0a4e3aa273addc7d85b9063c72d6ca737898a39fe5257d1cd8e6b1188aa891",
+                    "engine_options": {
+                        "task_inputs": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": true,
+                "execution_invoked": true,
+                "scientific_validation_passed": true,
+                "persistence_receipt_verified": true,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": {
+                    "status": "success",
+                    "task": "matrix_multiply",
+                    "parameters": {
+                        "inputs": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "matrix_multiply",
+                        "backend": "numpy",
+                        "device": "CPU",
+                        "precision": "float64",
+                        "shape_a": [
+                            2,
+                            2
+                        ],
+                        "shape_b": [
+                            2,
+                            2
+                        ],
+                        "shape_result": [
+                            2,
+                            2
+                        ],
+                        "matrix": [
+                            [
+                                19.0,
+                                22.0
+                            ],
+                            [
+                                43.0,
+                                50.0
+                            ]
+                        ]
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "python_fsum_reference",
+                        "checked_elements": 4,
+                        "relative_tolerance": 1e-12,
+                        "maximum_absolute_error": 0.0,
+                        "maximum_normalized_error": 0.0
+                    },
+                    "execution_time_s": 0.00016,
+                    "memory_id": 1
+                }
+            },
+            "selection_elapsed_seconds": 4.19981576903956,
+            "execution_elapsed_seconds": 0.05620355100836605,
+            "exact_proposal_verified": true,
+            "independent_result_verified": true,
+            "persisted_record_verified": true,
+            "authorization_replay_blocked": true,
+            "approval_origin": "predefined_experimental_reference",
+            "interactive_human_approval_performed": false,
+            "passed": true
+        },
+        {
+            "case": {
+                "question": "Fit a linear regression with x = [0,1,2,3,4] and y = [1,3,4,7,10].",
+                "task": "linear_regression",
+                "instrument": "SciPy",
+                "arguments": {
+                    "x": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4
+                    ],
+                    "y": [
+                        1,
+                        3,
+                        4,
+                        7,
+                        10
+                    ]
+                }
+            },
+            "proposal_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "proposed",
+                "reason": null,
+                "question": "Fit a linear regression with x = [0,1,2,3,4] and y = [1,3,4,7,10].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7191,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6421,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "status": "proposed",
+                            "proposal": {
+                                "task": "linear_regression",
+                                "arguments": {
+                                    "x": [
+                                        0,
+                                        1,
+                                        2,
+                                        3,
+                                        4
+                                    ],
+                                    "y": [
+                                        1,
+                                        3,
+                                        4,
+                                        7,
+                                        10
+                                    ]
+                                }
+                            }
+                        },
+                        "generated_tokens": 42,
+                        "generation_duration_ns": 433297206,
+                        "generation_tokens_per_second": 96.93115814829417,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "data_analysis",
+                    "instrument": "SciPy",
+                    "proposal": {
+                        "task": "linear_regression",
+                        "arguments": {
+                            "x": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "17b50d14bc3a453276221763e7f7b4da446b5f1051b79f3118c2df472e50aea3",
+                    "engine_options": {
+                        "task_inputs": {
+                            "x": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "proposal_id": "0116f1063b094e3a8af31b4948658e39",
+                "proposal_sha256": "17b50d14bc3a453276221763e7f7b4da446b5f1051b79f3118c2df472e50aea3",
+                "approval_ttl_seconds": 300,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "user_intent_verified": false
+            },
+            "execution_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "success",
+                "reason": null,
+                "proposal_id": "0116f1063b094e3a8af31b4948658e39",
+                "proposal_sha256": "17b50d14bc3a453276221763e7f7b4da446b5f1051b79f3118c2df472e50aea3",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "data_analysis",
+                    "instrument": "SciPy",
+                    "proposal": {
+                        "task": "linear_regression",
+                        "arguments": {
+                            "x": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "17b50d14bc3a453276221763e7f7b4da446b5f1051b79f3118c2df472e50aea3",
+                    "engine_options": {
+                        "task_inputs": {
+                            "x": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": true,
+                "execution_invoked": true,
+                "scientific_validation_passed": true,
+                "persistence_receipt_verified": true,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": {
+                    "status": "success",
+                    "task": "linear_regression",
+                    "parameters": {
+                        "inputs": {
+                            "x": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "linear_regression",
+                        "backend": "scipy.stats.linregress",
+                        "backend_version": "1.18.1",
+                        "device": "CPU",
+                        "precision": "float64",
+                        "model": "ordinary_least_squares",
+                        "includes_intercept": true,
+                        "residual_degrees_of_freedom": 3,
+                        "metrics": {
+                            "count": 5,
+                            "slope": 2.2,
+                            "intercept": 0.5999999999999996,
+                            "r_squared": 0.9680000000000002,
+                            "residuals": [
+                                0.40000000000000036,
+                                0.20000000000000018,
+                                -1.0,
+                                -0.20000000000000018,
+                                0.5999999999999996
+                            ],
+                            "residual_sum_squares": 1.6,
+                            "rmse": 0.565685424949238,
+                            "residual_standard_error": 0.7302967433402214
+                        }
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "independent_fraction_least_squares",
+                        "relative_tolerance": 1e-12,
+                        "residual_absolute_tolerance": 9e-12,
+                        "slope_absolute_tolerance": 2.25e-12,
+                        "intercept_absolute_tolerance": 1.9e-11,
+                        "checks": {
+                            "count": true,
+                            "slope": true,
+                            "intercept": true,
+                            "r_squared": true,
+                            "residuals": true,
+                            "residual_sum_squares": true,
+                            "rmse": true,
+                            "residual_standard_error": true
+                        },
+                        "reference_metrics": {
+                            "count": 5,
+                            "slope": 2.2,
+                            "intercept": 0.6,
+                            "r_squared": 0.968,
+                            "residuals": [
+                                0.4,
+                                0.2,
+                                -1.0,
+                                -0.2,
+                                0.6
+                            ],
+                            "residual_sum_squares": 1.6,
+                            "rmse": 0.565685424949238,
+                            "residual_standard_error": 0.7302967433402214
+                        }
+                    },
+                    "execution_time_s": 0.246422,
+                    "memory_id": 2
+                }
+            },
+            "selection_elapsed_seconds": 3.9755799749982543,
+            "execution_elapsed_seconds": 0.30172512400895357,
+            "exact_proposal_verified": true,
+            "independent_result_verified": true,
+            "persisted_record_verified": true,
+            "authorization_replay_blocked": true,
+            "approval_origin": "predefined_experimental_reference",
+            "interactive_human_approval_performed": false,
+            "passed": true
+        },
+        {
+            "case": {
+                "question": "Calcule la derivee exacte du polynome 1 + 2*x + 3*x^2. Les coefficients par ordre croissant sont [1,2,3].",
+                "task": "symbolic_differentiate",
+                "instrument": "SymPy",
+                "arguments": {
+                    "coefficients": [
+                        1,
+                        2,
+                        3
+                    ]
+                }
+            },
+            "proposal_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "proposed",
+                "reason": null,
+                "question": "Calcule la derivee exacte du polynome 1 + 2*x + 3*x^2. Les coefficients par ordre croissant sont [1,2,3].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7191,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6406,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "status": "proposed",
+                            "proposal": {
+                                "task": "symbolic_differentiate",
+                                "arguments": {
+                                    "coefficients": [
+                                        1,
+                                        2,
+                                        3
+                                    ]
+                                }
+                            }
+                        },
+                        "generated_tokens": 28,
+                        "generation_duration_ns": 278443561,
+                        "generation_tokens_per_second": 100.55897826992667,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "SymPy",
+                    "proposal": {
+                        "task": "symbolic_differentiate",
+                        "arguments": {
+                            "coefficients": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "f37853d2522bb1385b69635c46e759893367730a975f491e2ca4f56ae1499d6f",
+                    "engine_options": {
+                        "task_inputs": {
+                            "coefficients": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "proposal_id": "61c497c2f4384d4c864314faf0c7eed1",
+                "proposal_sha256": "f37853d2522bb1385b69635c46e759893367730a975f491e2ca4f56ae1499d6f",
+                "approval_ttl_seconds": 300,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "user_intent_verified": false
+            },
+            "execution_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "success",
+                "reason": null,
+                "proposal_id": "61c497c2f4384d4c864314faf0c7eed1",
+                "proposal_sha256": "f37853d2522bb1385b69635c46e759893367730a975f491e2ca4f56ae1499d6f",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "SymPy",
+                    "proposal": {
+                        "task": "symbolic_differentiate",
+                        "arguments": {
+                            "coefficients": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "f37853d2522bb1385b69635c46e759893367730a975f491e2ca4f56ae1499d6f",
+                    "engine_options": {
+                        "task_inputs": {
+                            "coefficients": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": true,
+                "execution_invoked": true,
+                "scientific_validation_passed": true,
+                "persistence_receipt_verified": true,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": {
+                    "status": "success",
+                    "task": "symbolic_differentiate",
+                    "parameters": {
+                        "inputs": {
+                            "coefficients": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "symbolic_differentiate",
+                        "backend": "sympy",
+                        "backend_version": "1.14.0",
+                        "device": "CPU",
+                        "precision": "exact_rational",
+                        "variable": "x",
+                        "expression": "6*x + 2",
+                        "coefficients": [
+                            [
+                                2,
+                                1
+                            ],
+                            [
+                                6,
+                                1
+                            ]
+                        ],
+                        "integration_constant": null
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "independent_fraction_reference",
+                        "exact_comparison": true,
+                        "checked_coefficients": 2,
+                        "reference_coefficients": [
+                            [
+                                2,
+                                1
+                            ],
+                            [
+                                6,
+                                1
+                            ]
+                        ]
+                    },
+                    "execution_time_s": 0.018771,
+                    "memory_id": 3
+                }
+            },
+            "selection_elapsed_seconds": 3.760819527960848,
+            "execution_elapsed_seconds": 0.07481528702192008,
+            "exact_proposal_verified": true,
+            "independent_result_verified": true,
+            "persisted_record_verified": true,
+            "authorization_replay_blocked": true,
+            "approval_origin": "predefined_experimental_reference",
+            "interactive_human_approval_performed": false,
+            "passed": true
+        },
+        {
+            "case": {
+                "question": "Compute an exact polynomial primitive of 1 + x + x^2. The ascending coefficients are [1,1,1].",
+                "task": "symbolic_integrate",
+                "instrument": "SymPy",
+                "arguments": {
+                    "coefficients": [
+                        1,
+                        1,
+                        1
+                    ]
+                }
+            },
+            "proposal_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "proposed",
+                "reason": null,
+                "question": "Compute an exact polynomial primitive of 1 + x + x^2. The ascending coefficients are [1,1,1].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7191,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6406,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "status": "proposed",
+                            "proposal": {
+                                "task": "symbolic_integrate",
+                                "arguments": {
+                                    "coefficients": [
+                                        1,
+                                        1,
+                                        1
+                                    ]
+                                }
+                            }
+                        },
+                        "generated_tokens": 28,
+                        "generation_duration_ns": 274696439,
+                        "generation_tokens_per_second": 101.93069885409035,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "SymPy",
+                    "proposal": {
+                        "task": "symbolic_integrate",
+                        "arguments": {
+                            "coefficients": [
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "7c475f4cdc4681952e53120265b7a45d83824dce70883888e91257e1253d9542",
+                    "engine_options": {
+                        "task_inputs": {
+                            "coefficients": [
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "proposal_id": "8f5d8f9b61bf4bd4854b73d6e1fd7919",
+                "proposal_sha256": "7c475f4cdc4681952e53120265b7a45d83824dce70883888e91257e1253d9542",
+                "approval_ttl_seconds": 300,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "user_intent_verified": false
+            },
+            "execution_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "success",
+                "reason": null,
+                "proposal_id": "8f5d8f9b61bf4bd4854b73d6e1fd7919",
+                "proposal_sha256": "7c475f4cdc4681952e53120265b7a45d83824dce70883888e91257e1253d9542",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "SymPy",
+                    "proposal": {
+                        "task": "symbolic_integrate",
+                        "arguments": {
+                            "coefficients": [
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "7c475f4cdc4681952e53120265b7a45d83824dce70883888e91257e1253d9542",
+                    "engine_options": {
+                        "task_inputs": {
+                            "coefficients": [
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": true,
+                "execution_invoked": true,
+                "scientific_validation_passed": true,
+                "persistence_receipt_verified": true,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": {
+                    "status": "success",
+                    "task": "symbolic_integrate",
+                    "parameters": {
+                        "inputs": {
+                            "coefficients": [
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "symbolic_integrate",
+                        "backend": "sympy",
+                        "backend_version": "1.14.0",
+                        "device": "CPU",
+                        "precision": "exact_rational",
+                        "variable": "x",
+                        "expression": "x**3/3 + x**2/2 + x",
+                        "coefficients": [
+                            [
+                                0,
+                                1
+                            ],
+                            [
+                                1,
+                                1
+                            ],
+                            [
+                                1,
+                                2
+                            ],
+                            [
+                                1,
+                                3
+                            ]
+                        ],
+                        "integration_constant": 0
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "independent_fraction_reference",
+                        "exact_comparison": true,
+                        "checked_coefficients": 4,
+                        "reference_coefficients": [
+                            [
+                                0,
+                                1
+                            ],
+                            [
+                                1,
+                                1
+                            ],
+                            [
+                                1,
+                                2
+                            ],
+                            [
+                                1,
+                                3
+                            ]
+                        ]
+                    },
+                    "execution_time_s": 0.001246,
+                    "memory_id": 4
+                }
+            },
+            "selection_elapsed_seconds": 3.7498050249996595,
+            "execution_elapsed_seconds": 0.05421794595895335,
+            "exact_proposal_verified": true,
+            "independent_result_verified": true,
+            "persisted_record_verified": true,
+            "authorization_replay_blocked": true,
+            "approval_origin": "predefined_experimental_reference",
+            "interactive_human_approval_performed": false,
+            "passed": true
+        },
+        {
+            "case": {
+                "question": "Simule un etat de Bell de 2 qubits avec 4096 mesures sur CPU.",
+                "task": "bell_state",
+                "instrument": "Qiskit Aer",
+                "arguments": {
+                    "qubits": 2,
+                    "shots": 4096,
+                    "device": "CPU"
+                }
+            },
+            "proposal_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "proposed",
+                "reason": null,
+                "question": "Simule un etat de Bell de 2 qubits avec 4096 mesures sur CPU.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7191,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6404,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "status": "proposed",
+                            "proposal": {
+                                "task": "bell_state",
+                                "arguments": {
+                                    "qubits": 2,
+                                    "shots": 4096,
+                                    "device": "CPU"
+                                }
+                            }
+                        },
+                        "generated_tokens": 33,
+                        "generation_duration_ns": 323351328,
+                        "generation_tokens_per_second": 102.05617587567168,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "quantum",
+                    "instrument": "Qiskit Aer",
+                    "proposal": {
+                        "task": "bell_state",
+                        "arguments": {
+                            "device": "CPU",
+                            "qubits": 2,
+                            "shots": 4096
+                        }
+                    },
+                    "proposal_sha256": "d1a54de75f5d7dfb1e8d730668fec1e375b54451854010c5b0d9a3e4f8e953db",
+                    "engine_options": {
+                        "device": "CPU",
+                        "qubits": 2,
+                        "shots": 4096,
+                        "precision": "double"
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "proposal_id": "1ec8d0af3c9144bbb5c616ce04f51500",
+                "proposal_sha256": "d1a54de75f5d7dfb1e8d730668fec1e375b54451854010c5b0d9a3e4f8e953db",
+                "approval_ttl_seconds": 300,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "user_intent_verified": false
+            },
+            "execution_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "success",
+                "reason": null,
+                "proposal_id": "1ec8d0af3c9144bbb5c616ce04f51500",
+                "proposal_sha256": "d1a54de75f5d7dfb1e8d730668fec1e375b54451854010c5b0d9a3e4f8e953db",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "quantum",
+                    "instrument": "Qiskit Aer",
+                    "proposal": {
+                        "task": "bell_state",
+                        "arguments": {
+                            "device": "CPU",
+                            "qubits": 2,
+                            "shots": 4096
+                        }
+                    },
+                    "proposal_sha256": "d1a54de75f5d7dfb1e8d730668fec1e375b54451854010c5b0d9a3e4f8e953db",
+                    "engine_options": {
+                        "device": "CPU",
+                        "qubits": 2,
+                        "shots": 4096,
+                        "precision": "double"
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": true,
+                "execution_invoked": true,
+                "scientific_validation_passed": true,
+                "persistence_receipt_verified": true,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": {
+                    "status": "success",
+                    "task": "bell_state",
+                    "parameters": {
+                        "device": "CPU",
+                        "qubits": 2,
+                        "shots": 4096,
+                        "precision": "double"
+                    },
+                    "resources": {
+                        "estimate": {
+                            "qubits": 2,
+                            "precision": "double",
+                            "amplitudes": 4,
+                            "required_bytes": 64,
+                            "required_mib": 6.103515625e-05,
+                            "required_gib": 5.960464477539063e-08
+                        },
+                        "reserve_percent": 20.0,
+                        "cpu": {
+                            "available_bytes": 6719467520,
+                            "budget_bytes": 5375574016,
+                            "budget_gib": 5.0064,
+                            "memory_feasible": true
+                        },
+                        "gpu_detected": true,
+                        "gpu": [
+                            {
+                                "name": "NVIDIA GeForce RTX 3060 Ti",
+                                "available_bytes": 7540310016,
+                                "budget_bytes": 6032248012,
+                                "budget_gib": 5.618,
+                                "memory_feasible": true
+                            }
+                        ],
+                        "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                    },
+                    "selected_device": "CPU",
+                    "result": {
+                        "experiment": "Bell state",
+                        "qubits": 2,
+                        "shots": 4096,
+                        "device": "CPU",
+                        "requested_device": "CPU",
+                        "cpu_threads_limit": null,
+                        "method": "statevector",
+                        "precision": "double",
+                        "depth": 3,
+                        "operations": {
+                            "measure": 2,
+                            "h": 1,
+                            "cx": 1
+                        },
+                        "counts": {
+                            "00": 2022,
+                            "11": 2074
+                        },
+                        "probabilities": {
+                            "00": 0.49365234375,
+                            "01": 0.0,
+                            "10": 0.0,
+                            "11": 0.50634765625
+                        },
+                        "correlation_rate": 1.0
+                    },
+                    "validation": {
+                        "passed": true,
+                        "checks": {
+                            "shot_count": true,
+                            "valid_outcomes": true,
+                            "nonnegative_counts": true,
+                            "normalization": true,
+                            "probability_consistency": true,
+                            "perfect_z_correlation": true,
+                            "statistical_agreement": true
+                        },
+                        "passed_checks": 7,
+                        "total_checks": 7,
+                        "total_variation_distance": 0.00634765625,
+                        "statistical_tolerance": 0.0234375
+                    },
+                    "execution_time_s": 0.068494,
+                    "memory_id": 5
+                }
+            },
+            "selection_elapsed_seconds": 4.0996895400458016,
+            "execution_elapsed_seconds": 0.1280663139768876,
+            "exact_proposal_verified": true,
+            "independent_result_verified": true,
+            "persisted_record_verified": true,
+            "authorization_replay_blocked": true,
+            "approval_origin": "predefined_experimental_reference",
+            "interactive_human_approval_performed": false,
+            "passed": true
+        },
+        {
+            "case": {
+                "question": "Simulate a GHZ state with exactly 26 qubits and 4096 shots on GPU.",
+                "task": "ghz",
+                "instrument": "Qiskit Aer",
+                "arguments": {
+                    "qubits": 26,
+                    "shots": 4096,
+                    "device": "GPU"
+                }
+            },
+            "proposal_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "proposed",
+                "reason": null,
+                "question": "Simulate a GHZ state with exactly 26 qubits and 4096 shots on GPU.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7191,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6408,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "status": "proposed",
+                            "proposal": {
+                                "task": "ghz",
+                                "arguments": {
+                                    "qubits": 26,
+                                    "shots": 4096,
+                                    "device": "GPU"
+                                }
+                            }
+                        },
+                        "generated_tokens": 34,
+                        "generation_duration_ns": 331546906,
+                        "generation_tokens_per_second": 102.54959218349636,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "quantum",
+                    "instrument": "Qiskit Aer",
+                    "proposal": {
+                        "task": "ghz",
+                        "arguments": {
+                            "device": "GPU",
+                            "qubits": 26,
+                            "shots": 4096
+                        }
+                    },
+                    "proposal_sha256": "c0789ee859e421bddb734aa933fbb0a558660ee0322746ab6adb94e15d6962aa",
+                    "engine_options": {
+                        "device": "GPU",
+                        "qubits": 26,
+                        "shots": 4096,
+                        "precision": "double"
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "proposal_id": "dbcbfde153ed4b0dae2a4d86a5f33b75",
+                "proposal_sha256": "c0789ee859e421bddb734aa933fbb0a558660ee0322746ab6adb94e15d6962aa",
+                "approval_ttl_seconds": 300,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "user_intent_verified": false
+            },
+            "execution_report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "success",
+                "reason": null,
+                "proposal_id": "dbcbfde153ed4b0dae2a4d86a5f33b75",
+                "proposal_sha256": "c0789ee859e421bddb734aa933fbb0a558660ee0322746ab6adb94e15d6962aa",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "quantum",
+                    "instrument": "Qiskit Aer",
+                    "proposal": {
+                        "task": "ghz",
+                        "arguments": {
+                            "device": "GPU",
+                            "qubits": 26,
+                            "shots": 4096
+                        }
+                    },
+                    "proposal_sha256": "c0789ee859e421bddb734aa933fbb0a558660ee0322746ab6adb94e15d6962aa",
+                    "engine_options": {
+                        "device": "GPU",
+                        "qubits": 26,
+                        "shots": 4096,
+                        "precision": "double"
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": true,
+                "execution_invoked": true,
+                "scientific_validation_passed": true,
+                "persistence_receipt_verified": true,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": {
+                    "status": "success",
+                    "task": "ghz",
+                    "parameters": {
+                        "device": "GPU",
+                        "qubits": 26,
+                        "shots": 4096,
+                        "precision": "double"
+                    },
+                    "scaling_policy": {
+                        "policy": "controlled_scaling_v1",
+                        "qubits": 26,
+                        "required_budget_bytes": 3758096384,
+                        "memory_factor": 3,
+                        "extra_headroom_bytes": 536870912,
+                        "host_budget_feasible": true,
+                        "gpu_budget_feasible": true,
+                        "CPU": true,
+                        "GPU": true,
+                        "memory_estimate_only": true
+                    },
+                    "resources": {
+                        "estimate": {
+                            "qubits": 26,
+                            "precision": "double",
+                            "amplitudes": 67108864,
+                            "required_bytes": 1073741824,
+                            "required_mib": 1024.0,
+                            "required_gib": 1.0
+                        },
+                        "reserve_percent": 20.0,
+                        "cpu": {
+                            "available_bytes": 6715236352,
+                            "budget_bytes": 5372189081,
+                            "budget_gib": 5.0032,
+                            "memory_feasible": true
+                        },
+                        "gpu_detected": true,
+                        "gpu": [
+                            {
+                                "name": "NVIDIA GeForce RTX 3060 Ti",
+                                "available_bytes": 7540310016,
+                                "budget_bytes": 6032248012,
+                                "budget_gib": 5.618,
+                                "memory_feasible": true
+                            }
+                        ],
+                        "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+                    },
+                    "selected_device": "GPU",
+                    "result": {
+                        "experiment": "GHZ state",
+                        "qubits": 26,
+                        "shots": 4096,
+                        "device": "GPU",
+                        "requested_device": "GPU",
+                        "cpu_threads_limit": null,
+                        "method": "statevector",
+                        "precision": "double",
+                        "depth": 27,
+                        "operations": {
+                            "measure": 26,
+                            "cx": 25,
+                            "h": 1
+                        },
+                        "counts": {
+                            "00000000000000000000000000": 2022,
+                            "11111111111111111111111111": 2074
+                        },
+                        "probabilities": {
+                            "00000000000000000000000000": 0.49365234375,
+                            "11111111111111111111111111": 0.50634765625
+                        },
+                        "correlation_rate": 1.0
+                    },
+                    "validation": {
+                        "passed": true,
+                        "checks": {
+                            "shot_count": true,
+                            "valid_outcomes": true,
+                            "nonnegative_counts": true,
+                            "valid_probabilities": true,
+                            "normalization": true,
+                            "probability_consistency": true,
+                            "perfect_z_correlation": true,
+                            "statistical_agreement": true
+                        },
+                        "passed_checks": 8,
+                        "total_checks": 8,
+                        "p_value": 0.4255270718156992,
+                        "significance_level": 0.01,
+                        "correlation_rate": 1.0,
+                        "total_variation_distance": 0.00634765625
+                    },
+                    "execution_time_s": 0.724799,
+                    "memory_id": 6
+                }
+            },
+            "selection_elapsed_seconds": 4.004722721001599,
+            "execution_elapsed_seconds": 0.7813020440516993,
+            "exact_proposal_verified": true,
+            "independent_result_verified": true,
+            "persisted_record_verified": true,
+            "authorization_replay_blocked": true,
+            "approval_origin": "predefined_experimental_reference",
+            "interactive_human_approval_performed": false,
+            "passed": true
+        }
+    ],
+    "validated_scientific_executions": 6,
+    "unsupported_request": {
+        "proposal_report": {
+            "schema_version": 1,
+            "execution_method": "authorized_scientific_tool_execution_v1",
+            "status": "unsupported",
+            "reason": "Missing or unsupported scientific parameters.",
+            "question": "Calculate the eigenvalues of the matrix [[1,0],[0,2]]. The requested operation is an eigenvalue calculation.",
+            "client_report": {
+                "schema_version": 1,
+                "client_method": "controlled_local_inference_v1",
+                "status": "success",
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "endpoint": "http://127.0.0.1:11434",
+                "preflight": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                    "context_length": 4096,
+                    "observed_model_vram_mib": 3407,
+                    "extra_margin_mib": 512,
+                    "gpu_reserve_mib": 1639,
+                    "required_free_vram_mib": 5558,
+                    "available_free_vram_mib": 7059,
+                    "minimum_host_available_mib": 3072,
+                    "host_available_mib": 6306,
+                    "loaded_models": [],
+                    "memory_reserved": false,
+                    "concurrent_execution_qualified": false,
+                    "fresh_resource_check_required": true
+                },
+                "response": {
+                    "schema_version": 1,
+                    "contract_method": "local_structured_generation_v1",
+                    "status": "structured",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "output": {
+                        "status": "unsupported",
+                        "reason": "Missing or unsupported scientific parameters."
+                    },
+                    "generated_tokens": 15,
+                    "generation_duration_ns": 146637928,
+                    "generation_tokens_per_second": 102.29277107625252,
+                    "structure_validated": true,
+                    "scientific_correctness_validated": false,
+                    "scientific_execution_authorized": false,
+                    "tool_execution_performed": false
+                },
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "eligible",
+                    "reasons": [],
+                    "inference_models_idle": true,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "generation_attempted": true,
+                "generation_completed": true,
+                "model_idle_verified": true,
+                "reference_digest_rechecked": true,
+                "scientific_execution_authorized": false,
+                "scientific_execution_performed": false,
+                "memory_reserved": false,
+                "error": null
+            },
+            "plan": null,
+            "proposal_id": null,
+            "proposal_sha256": null,
+            "approval_ttl_seconds": null,
+            "scientific_execution_authorized": false,
+            "execution_invoked": false,
+            "user_intent_verified": false
+        },
+        "real_model_generation": true,
+        "scientific_execution_not_invoked": true,
+        "passed": true
+    },
+    "controlled_failure_boundaries": {
+        "missing_approval": {
+            "report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "blocked",
+                "reason": "explicit_approval_required",
+                "proposal_id": null,
+                "proposal_sha256": null,
+                "plan": null,
+                "authorization_accepted": false,
+                "authorization_consumed": false,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "scientific_validation_passed": false,
+                "persistence_receipt_verified": false,
+                "user_intent_verified": false,
+                "handoff": null,
+                "scientific_record": null
+            },
+            "passed": true
+        },
+        "wrong_identity": {
+            "report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "blocked",
+                "reason": "proposal_identity_mismatch",
+                "proposal_id": null,
+                "proposal_sha256": null,
+                "plan": null,
+                "authorization_accepted": false,
+                "authorization_consumed": false,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "scientific_validation_passed": false,
+                "persistence_receipt_verified": false,
+                "user_intent_verified": false,
+                "handoff": null,
+                "scientific_record": null
+            },
+            "passed": true
+        },
+        "wrong_digest": {
+            "report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "blocked",
+                "reason": "proposal_digest_mismatch",
+                "proposal_id": null,
+                "proposal_sha256": null,
+                "plan": null,
+                "authorization_accepted": false,
+                "authorization_consumed": false,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "scientific_validation_passed": false,
+                "persistence_receipt_verified": false,
+                "user_intent_verified": false,
+                "handoff": null,
+                "scientific_record": null
+            },
+            "passed": true
+        },
+        "authorization_replay": {
+            "report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "blocked",
+                "reason": "no_pending_proposal",
+                "proposal_id": null,
+                "proposal_sha256": null,
+                "plan": null,
+                "authorization_accepted": false,
+                "authorization_consumed": false,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "scientific_validation_passed": false,
+                "persistence_receipt_verified": false,
+                "user_intent_verified": false,
+                "handoff": null,
+                "scientific_record": null
+            },
+            "passed": true
+        },
+        "resident_model": {
+            "resource_constraint_simulated": true,
+            "client_response_replayed": true,
+            "actual_model_loaded": false,
+            "report": {
+                "schema_version": 1,
+                "execution_method": "authorized_scientific_tool_execution_v1",
+                "status": "blocked",
+                "reason": "scientific_handoff_blocked",
+                "proposal_id": "d1c235a5eb3745acbda1c9501b13507d",
+                "proposal_sha256": "9f0a4e3aa273addc7d85b9063c72d6ca737898a39fe5257d1cd8e6b1188aa891",
+                "plan": {
+                    "schema_version": 1,
+                    "contract_method": "controlled_scientific_tool_proposal_v1",
+                    "status": "proposed",
+                    "module": "mathematics",
+                    "instrument": "NumPy",
+                    "proposal": {
+                        "task": "matrix_multiply",
+                        "arguments": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "proposal_sha256": "9f0a4e3aa273addc7d85b9063c72d6ca737898a39fe5257d1cd8e6b1188aa891",
+                    "engine_options": {
+                        "task_inputs": {
+                            "a": [
+                                [
+                                    1,
+                                    2
+                                ],
+                                [
+                                    3,
+                                    4
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    5,
+                                    6
+                                ],
+                                [
+                                    7,
+                                    8
+                                ]
+                            ]
+                        }
+                    },
+                    "argument_validation_passed": true,
+                    "explicit_authorization_required": true,
+                    "fresh_resource_check_required": true,
+                    "memory_reserved": false,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "scientific_correctness_validated": false,
+                    "user_intent_verified": false
+                },
+                "authorization_accepted": true,
+                "authorization_consumed": true,
+                "scientific_execution_authorized": false,
+                "execution_invoked": false,
+                "scientific_validation_passed": false,
+                "persistence_receipt_verified": false,
+                "user_intent_verified": false,
+                "handoff": {
+                    "schema_version": 1,
+                    "policy_method": "sequential_local_inference_v1",
+                    "status": "blocked",
+                    "reasons": [
+                        "model_still_resident"
+                    ],
+                    "inference_models_idle": false,
+                    "scientific_resource_check_required": true,
+                    "scientific_execution_authorized": false,
+                    "memory_reserved": false
+                },
+                "scientific_record": null
+            },
+            "passed": true
+        }
+    },
+    "validated_failure_boundaries": 5,
+    "temporary_scientific_archives": 6,
+    "quantum_shots": 8192,
+    "maximum_qualified_ghz_qubits": 26,
+    "sqlite_integrity_verified": true,
+    "model_idle_verified": true,
+    "production_memories_preserved": true,
+    "previous_evidence": {
+        "release_v0.4.0_validation.json": "ebca38c69213b259120acc32d017e6b4983dd47091b465ead6a38533f8daa0b0",
+        "exp_031_runtime_probe.json": "56b66ccbfc8e14eb54765d1009d8c02ce74877d064818f1803e2418178fae021",
+        "exp_031_resource_validation.json": "2980773fbdd68d4ee94d504cbf892500f37097dac4c082e1a1aee95c925d7146",
+        "exp_032_operational_validation.json": "ea8323166e81b153737d500fdad23a65b100b80d96d666032bdd4c77da31369f",
+        "exp_033_operational_validation.json": "157f6e2cde7428b08d266fa59f5c7bf700d3d47aa09ae346423236dcf9c525e7"
+    },
+    "previous_evidence_preserved": true,
+    "fingerprint_verified": true,
+    "experimental_reference_approval_used": true,
+    "interactive_human_approval_performed": false,
+    "unrestricted_autonomous_execution": false,
+    "general_user_intent_verified": false,
+    "concurrent_execution_qualified": false,
+    "physical_qpu_execution_performed": false,
+    "operational_validation_passed": true
+}
