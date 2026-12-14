@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.4.0 — Système de connaissances scientifiques**
+**Version 0.5.0 — Intégration de l'intelligence locale**
 
 Auteur : Didier Alves Gomes
 
@@ -17,9 +17,10 @@ scientifiques, le raisonnement mathematique, la gestion
 des ressources et l'intelligence artificielle dans une
 architecture unifiee.
 
-La version actuelle est un moteur scientifique deterministe.
-Elle ne dispose pas encore d'un modele de langage integre
-ni d'une autonomie scientifique.
+La version actuelle associe un moteur scientifique déterministe
+à un modèle de langage local qualifié, un RAG scientifique
+et un pilotage des instruments sous autorisation explicite.
+Elle ne fournit pas une autonomie scientifique sans restriction.
 
 ## Capacites actuelles
 
@@ -93,6 +94,25 @@ les empreintes déterministes et l'archivage SQLite.
 | Knowledge Importer | Importations documentaires atomiques |
 | Scientific Context | Association des tâches aux références |
 | Contextual Scientific Engine | Calculs avec contexte documentaire |
+
+## Architecture de l'intelligence locale
+
+| Composant | Fonction |
+|---|---|
+| Inference Policy | Qualification des ressources du modèle |
+| Local LLM Interface | Génération structurée et bornée |
+| Scientific RAG | Recherche documentaire et références |
+| Tool Proposal Contract | Propositions scientifiques immuables |
+| Controlled Scientific Tools | Autorisation explicite à usage unique |
+
+Runtime de référence : Ollama 0.17.7.
+
+Modèle : qwen3:4b-instruct-2507-q4_K_M.
+
+Six tâches scientifiques peuvent être proposées par le LLM.
+L'interface computationnelle directe est conservée.
+
+Consulter la [documentation V0.5.0](docs/RELEASE_V0.5.0_FR.md).
 
 ## Installation
 
@@ -384,55 +404,31 @@ ne sont pas appliquees automatiquement.
 
 | Indicateur | Résultat |
 |---|---:|
-| Tests logiciels permanents | 435/435 |
-| Nouveaux tests depuis V0.3.0 | 108 |
+| Tests logiciels permanents | 554/554 |
+| Nouveaux tests depuis V0.4.0 | 119 |
 | Modules enregistrés | 5 |
 | Tâches enregistrées | 15 |
 | Tâches orchestrables | 9 |
-| Tâches scientifiques contextualisées | 6 |
-| Instruments scientifiques intégrés | 4 |
-| Mémoires SQLite indépendantes | 3 |
-| Profils de performance reconstruits | 3 |
-| Entrées de performance reconstruites | 28 |
-| Documents scientifiques reconstruits | 5 |
-| Recherches qualifiées, EXP 029 | 10/10 |
-| Calculs scientifiques contextualisés | 6/6 |
-| Archives scientifiques vérifiées | 7/7 |
-| Situations d'échec contrôlées | 3/3 |
+| Instruments scientifiques | 4 |
+| Tâches pilotables par le LLM | 6 |
+| Documents scientifiques | 5 |
+| Inférences réelles de la RC | 15/15 |
+| Exécutions scientifiques de la RC | 10/10 |
+| Archives scientifiques vérifiées | 10/10 |
+| Mesures quantiques simulées | 12288 |
 | Capacité GHZ maximale qualifiée | 26 qubits |
-| Mesures quantiques simulées en qualification RC | 8192 |
-| Bases habituelles créées par les tests | 0 |
-| Empreintes des rapports EXP 027-030 | 4/4 |
+| Préservation des mémoires | PASS |
+| Préservation des preuves | PASS |
 
-La version candidate a été qualifiée depuis une
-archive Git propre sans bases préexistantes.
+[Documentation V0.5.0](docs/RELEASE_V0.5.0_FR.md)
 
-Les trois mémoires SQLite ont été reconstruites.
+[Rapport de validation V0.5.0](results/release_v0.5.0_validation.json)
 
-RC Hotfix 001 isole le test de refus mémoire
-quantique de la base scientifique habituelle.
-Aucun algorithme scientifique n'a été modifié.
+[Rapport historique V0.4.0](results/release_v0.4.0_validation.json)
 
-Commit source qualifié :
+La qualification utilise une archive Git propre
+et l'environnement Python existant.
 
-    75b21d2b3371610ab247aed06b4336f8edc9acdf
-
-Arbre source qualifié :
-
-    62579c4ef49bd9dd916f86a0882a7fa12d1613ab
-
-Qualification de la version :
-
-[Rapport de validation V0.4.0](results/release_v0.4.0_validation.json)
-
-Empreinte SHA-256 du rapport :
-
-    ebca38c69213b259120acc32d017e6b4983dd47091b465ead6a38533f8daa0b0
-
-Le commit final ajoute la documentation et les
-preuves de qualification à l'arbre source qualifié.
-
-L'environnement Python validé existant a été réutilisé.
 Une installation neuve et une qualification
 multiplateforme indépendante restent à effectuer.
 
@@ -463,10 +459,19 @@ Experiences recentes :
 - [EXP 029 : Acquisition des sources](docs/EXP_029_SOURCE_ACQUISITION_FR.md).
 - [EXP 030 : Intégration des connaissances](docs/EXP_030_KNOWLEDGE_INTEGRATION_FR.md).
 
+- EXP 031 : Fondations de l'inférence locale.
+- [EXP 032 : Interface LLM](docs/EXP_032_LOCAL_LLM_INTERFACE_FR.md).
+- [EXP 033 : RAG scientifique](docs/EXP_033_SCIENTIFIC_RAG_FR.md).
+- [EXP 034 : Pilotage scientifique](docs/EXP_034_SCIENTIFIC_TOOL_CALLING_FR.md).
+- [EXP 035 : Qualification intégrée](docs/EXP_035_LOCAL_INTELLIGENCE_QUALIFICATION_FR.md).
+
 ## Limites
 
 - Logiciel de recherche experimental.
-- Aucun modele de langage integre.
+- LLM local qualifié sur les demandes de référence testées.
+- Intentions générales et fidélité sémantique non certifiées.
+- Autorisation explicite nécessaire pour le pilotage LLM.
+- Exécution simultanée LLM et GPU non qualifiée.
 - Aucune decouverte scientifique autonome.
 - Aucun ordinateur quantique physique valide.
 - Performances dependantes du materiel.

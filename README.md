@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.4.0 — Scientific Knowledge System**
+**Version 0.5.0 — Local Intelligence Integration**
 
 Author: Didier Alves Gomes
 
@@ -16,9 +16,10 @@ Its long-term objective is to combine scientific instruments,
 mathematical reasoning, resource management and artificial
 intelligence within a unified architecture.
 
-The current version is a deterministic scientific engine.
-It does not yet integrate a language model or autonomous
-scientific reasoning.
+The current version combines a deterministic scientific
+engine with a qualified local language model, scientific
+RAG and explicitly authorized scientific tool calling.
+It does not provide unrestricted scientific autonomy.
 
 ## Current capabilities
 
@@ -92,6 +93,25 @@ deterministic plan fingerprints and SQLite archival.
 | Knowledge Importer | Atomic document imports |
 | Scientific Context | Task-to-reference association |
 | Contextual Scientific Engine | Calculations with background references |
+
+## Local intelligence architecture
+
+| Component | Function |
+|---|---|
+| Inference Policy | Local model resource qualification |
+| Local LLM Interface | Bounded structured generation |
+| Scientific RAG | Documentary retrieval and citation control |
+| Tool Proposal Contract | Immutable scientific proposals |
+| Controlled Scientific Tools | Explicit single-use authorization |
+
+Reference runtime: Ollama 0.17.7.
+
+Reference model: qwen3:4b-instruct-2507-q4_K_M.
+
+Six scientific tasks can be proposed through the LLM.
+The existing direct computational interface is preserved.
+
+See [V0.5.0 release documentation](docs/RELEASE_V0.5.0.md).
 
 ## Installation
 
@@ -384,55 +404,31 @@ Parameter corrections are not applied automatically.
 
 | Indicator | Result |
 |---|---:|
-| Permanent software tests | 435/435 |
-| New tests since V0.3.0 | 108 |
+| Permanent software tests | 554/554 |
+| Additional tests since V0.4.0 | 119 |
 | Registered modules | 5 |
 | Registered tasks | 15 |
 | Workflow-compatible tasks | 9 |
-| Contextualized scientific tasks | 6 |
-| Integrated scientific instruments | 4 |
-| Independent SQLite memories | 3 |
-| Reconstructed performance profiles | 3 |
-| Reconstructed performance entries | 28 |
-| Reconstructed scientific documents | 5 |
-| Qualified retrieval cases, EXP 029 | 10/10 |
-| Contextual scientific calculations | 6/6 |
-| Verified scientific archives | 7/7 |
-| Controlled failure boundaries | 3/3 |
-| Qualified extended GHZ qubits | 26 |
-| Simulated quantum shots in RC qualification | 8192 |
-| Default databases created by tests | 0 |
-| EXP 027-030 report hash checks | 4/4 |
+| Scientific instruments | 4 |
+| LLM-controlled tasks | 6 |
+| Scientific documents | 5 |
+| Real model inferences in RC | 15/15 |
+| Scientific executions in RC | 10/10 |
+| Verified scientific archives | 10/10 |
+| Simulated quantum shots | 12288 |
+| Maximum qualified GHZ qubits | 26 |
+| Production memory preservation | PASS |
+| Previous experimental evidence | PASS |
 
-The release candidate was qualified from a clean
-Git source archive without pre-existing databases.
+[Release V0.5.0 documentation](docs/RELEASE_V0.5.0.md)
 
-All three SQLite memories were reconstructed.
+[Release V0.5.0 validation report](results/release_v0.5.0_validation.json)
 
-RC Hotfix 001 isolates the parameterized quantum
-memory-refusal test from the default scientific
-database. No scientific execution algorithm changed.
+[Historical V0.4.0 validation report](results/release_v0.4.0_validation.json)
 
-Qualified source commit:
+The release candidate was qualified from a clean Git
+source archive using the existing Python environment.
 
-    75b21d2b3371610ab247aed06b4336f8edc9acdf
-
-Qualified source tree:
-
-    62579c4ef49bd9dd916f86a0882a7fa12d1613ab
-
-Release qualification:
-
-[Release V0.4.0 validation report](results/release_v0.4.0_validation.json)
-
-Report SHA-256:
-
-    ebca38c69213b259120acc32d017e6b4983dd47091b465ead6a38533f8daa0b0
-
-The final release commit adds documentation and
-qualification evidence to the qualified source tree.
-
-The existing validated Python environment was reused.
 Fresh installation and independent cross-platform
 qualification remain outstanding.
 
@@ -463,10 +459,19 @@ Recent experiments:
 - [EXP 029: Source acquisition](docs/EXP_029_SOURCE_ACQUISITION.md).
 - [EXP 030: Knowledge integration](docs/EXP_030_KNOWLEDGE_INTEGRATION.md).
 
+- EXP 031: Local inference foundation.
+- [EXP 032: Local LLM interface](docs/EXP_032_LOCAL_LLM_INTERFACE.md).
+- [EXP 033: Scientific RAG](docs/EXP_033_SCIENTIFIC_RAG.md).
+- [EXP 034: Scientific tool calling](docs/EXP_034_SCIENTIFIC_TOOL_CALLING.md).
+- [EXP 035: Integrated qualification](docs/EXP_035_LOCAL_INTELLIGENCE_QUALIFICATION.md).
+
 ## Limitations
 
 - Experimental research software.
-- No integrated language model.
+- Local LLM qualified only for tested reference requests.
+- General intent and semantic grounding are not certified.
+- Explicit authorization is required for LLM tool execution.
+- No concurrent inference and scientific GPU qualification.
 - No autonomous scientific discovery.
 - No validated physical quantum computer integration.
 - Hardware-specific performance measurements.
