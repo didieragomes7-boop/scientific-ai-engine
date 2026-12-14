@@ -1,0 +1,6286 @@
+{
+  "experiment": "EXP 043-C",
+  "timestamp": "2026-12-14T22:58:11.034560+00:00",
+  "madgraph_generated_events": 300,
+  "pythia_regression_events": 10,
+  "verified_archives": 4,
+  "reference_cross_section_reproduced": true,
+  "historical_event_summaries_match": true,
+  "same_seed_event_reproduction_passed": true,
+  "alternative_seed_difference_verified": true,
+  "lhe_readback_verified": true,
+  "pythia_regression_passed": true,
+  "sqlite_integrity_passed": true,
+  "combined_catalog_modules": 6,
+  "combined_catalog_tasks": 17,
+  "pipeline_interconnection_performed": false,
+  "llm_execution_performed": false,
+  "source_sha256": {
+    "modules/particle_physics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modules/particle_physics/integration.py": "0f295d1d3debad6409f1d357ac66f08132dc885b8e7f5b2fdc6b7276e1d73a0e",
+    "modules/particle_physics/madgraph_adapter.py": "43d7bc02324b0dcda46c20fbf455fca6d5811480537d017e5b80807054ed6441",
+    "modules/particle_physics/madgraph_integration.py": "3e16d77ac21ab34fd44a0245cb69bab643fe03c1141835f5ede1146228c8e363",
+    "modules/particle_physics/madgraph_lhe.py": "8c41b617d2138b23b23ccac7f8e0028390639f7fcab25e7ede103d89195c9328",
+    "modules/particle_physics/pythia_adapter.py": "6533b60951e16ee588b089b0d4a0c597d1b51ba01e3bd80fcb3471b1f080bc7a",
+    "modules/particle_physics/pythia_contract.py": "ea92f53d55fb693ecca7a5bcae37f57dd2bdaafdc378fcc5b97bb8496dba5e1a",
+    "modules/particle_physics/pythia_worker.py": "53ffaedd2900a0ef7ef924da4379c4dd85be12d27cabdd2d7e54362c47416b97",
+    "tests/test_madgraph_integration.py": "2554510f23cabef7bfed6ed453f9c7e26e04bab700a54354daebe74be279594c",
+    "benchmarks/exp_043_madgraph_qualification.py": "3062d45afec2ec581e8d7c7e06ad909ee4c828622e9dce2fac0b55cd12d34b48"
+  },
+  "records": {
+    "madgraph_reference": {
+      "status": "success",
+      "task": "madgraph_ee_collision",
+      "parameters": {
+        "inputs": {
+          "events": 100,
+          "energy_gev": 100,
+          "seed": 42
+        }
+      },
+      "result": {
+        "instrument": "MadGraph5_aMC@NLO",
+        "instrument_commit": "a5b17913ef0b6e1c872016f94d0fb610207dab47",
+        "process": "ee_to_mumu",
+        "request": {
+          "events": 100,
+          "energy_gev": 100,
+          "seed": 42
+        },
+        "lhe_path": "/home/utilisateurdidier/scientific-lab/logs/madgraph-a794ifdp/process/Events/run_01/unweighted_events.lhe.gz",
+        "cross_section_pb": 51.2417,
+        "subprocesses": [
+          {
+            "cross_section_pb": 51.2417,
+            "integration_error_pb": 0.1913412
+          }
+        ],
+        "event_count": 100,
+        "events": [
+          {
+            "event_id": 1,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.332907485,
+                "py": -34.05770786,
+                "pz": -4.4712827034,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.332907485,
+                "py": 34.05770786,
+                "pz": 4.4712827034,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 2,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -5.0695552388,
+                "py": 48.391270703,
+                "pz": -11.514535571,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 5.0695552388,
+                "py": -48.391270703,
+                "pz": 11.514535571,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 3,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -11.05921405,
+                "py": -2.0281180512,
+                "pz": 48.719406008,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 11.05921405,
+                "py": 2.0281180512,
+                "pz": -48.719406008,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 4,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 24.978824025,
+                "py": -41.131188405,
+                "pz": -13.575112917,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -24.978824025,
+                "py": 41.131188405,
+                "pz": 13.575112917,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 5,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.145080961,
+                "py": 6.7869111468,
+                "pz": 48.487268116,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.145080961,
+                "py": -6.7869111468,
+                "pz": -48.487268116,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 6,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -46.635784689,
+                "py": 11.753123306,
+                "pz": -13.673612507,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 46.635784689,
+                "py": -11.753123306,
+                "pz": 13.673612507,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 7,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.540342608,
+                "py": -34.127713626,
+                "pz": -0.32019483369,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.540342608,
+                "py": 34.127713626,
+                "pz": 0.32019483369,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 8,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -11.407819985,
+                "py": -36.397600263,
+                "pz": 32.327640468,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 11.407819985,
+                "py": 36.397600263,
+                "pz": -32.327640468,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 9,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -39.094347408,
+                "py": 17.165747652,
+                "pz": 26.018630024,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 39.094347408,
+                "py": -17.165747652,
+                "pz": -26.018630024,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 10,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -12.980014348,
+                "py": 37.38008906,
+                "pz": 30.565473485,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 12.980014348,
+                "py": -37.38008906,
+                "pz": -30.565473485,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 11,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -49.486311848,
+                "py": -2.1093960738,
+                "pz": -6.8304749392,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 49.486311848,
+                "py": 2.1093960738,
+                "pz": 6.8304749392,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 12,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -10.547153227,
+                "py": 32.231586884,
+                "pz": 36.740745308,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 10.547153227,
+                "py": -32.231586884,
+                "pz": -36.740745308,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 13,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -14.644316398,
+                "py": -36.23940833,
+                "pz": 31.180912128,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 14.644316398,
+                "py": 36.23940833,
+                "pz": -31.180912128,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 14,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 23.24274861,
+                "py": 38.389342858,
+                "pz": 22.046155945,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -23.24274861,
+                "py": -38.389342858,
+                "pz": -22.046155945,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 15,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 47.018154286,
+                "py": -3.424893359,
+                "pz": 16.66023028,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -47.018154286,
+                "py": 3.424893359,
+                "pz": -16.66023028,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 16,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -45.474069707,
+                "py": 1.2105874212,
+                "pz": 20.751950809,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 45.474069707,
+                "py": -1.2105874212,
+                "pz": -20.751950809,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 17,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 1.0695011435,
+                "py": 29.289808233,
+                "pz": 40.508805228,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -1.0695011435,
+                "py": -29.289808233,
+                "pz": -40.508805228,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 18,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 5.2593204514,
+                "py": 44.579521512,
+                "pz": 22.022847457,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -5.2593204514,
+                "py": -44.579521512,
+                "pz": -22.022847457,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 19,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 21.190516873,
+                "py": -37.049171702,
+                "pz": 26.04459389,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -21.190516873,
+                "py": 37.049171702,
+                "pz": -26.04459389,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 20,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -16.419138228,
+                "py": 14.99317665,
+                "pz": 44.784110506,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 16.419138228,
+                "py": -14.99317665,
+                "pz": -44.784110506,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 21,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 30.653387823,
+                "py": 29.947718691,
+                "pz": -25.758570616,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -30.653387823,
+                "py": -29.947718691,
+                "pz": 25.758570616,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 22,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 39.363625331,
+                "py": -28.742853612,
+                "pz": 11.151384087,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -39.363625331,
+                "py": 28.742853612,
+                "pz": -11.151384087,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 23,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.001296842,
+                "py": 49.766851376,
+                "pz": 2.692606119,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.001296842,
+                "py": -49.766851376,
+                "pz": -2.692606119,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 24,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.081659729,
+                "py": 23.818797527,
+                "pz": 25.11530839,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.081659729,
+                "py": -23.818797527,
+                "pz": -25.11530839,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 25,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 43.56244161,
+                "py": 19.482666719,
+                "pz": 14.924455717,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -43.56244161,
+                "py": -19.482666719,
+                "pz": -14.924455717,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 26,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.6229993641,
+                "py": 49.012009681,
+                "pz": -8.7436138903,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.6229993641,
+                "py": -49.012009681,
+                "pz": 8.7436138903,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 27,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -47.791491998,
+                "py": 0.73480328902,
+                "pz": 14.677648201,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 47.791491998,
+                "py": -0.73480328902,
+                "pz": -14.677648201,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 28,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 25.236491651,
+                "py": -30.517610226,
+                "pz": 30.525316628,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -25.236491651,
+                "py": 30.517610226,
+                "pz": -30.525316628,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 29,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 42.707080926,
+                "py": 7.8417997502,
+                "pz": 24.791357677,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -42.707080926,
+                "py": -7.8417997502,
+                "pz": -24.791357677,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 30,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.625012459,
+                "py": -24.466336817,
+                "pz": 25.144718135,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.625012459,
+                "py": 24.466336817,
+                "pz": -25.144718135,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 31,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 24.027058911,
+                "py": -40.537536375,
+                "pz": -16.715519278,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -24.027058911,
+                "py": 40.537536375,
+                "pz": 16.715519278,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 32,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.159312875,
+                "py": 26.82177087,
+                "pz": -18.012757933,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.159312875,
+                "py": -26.82177087,
+                "pz": 18.012757933,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 33,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 29.656495979,
+                "py": -7.8799488203,
+                "pz": 39.47655827,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -29.656495979,
+                "py": 7.8799488203,
+                "pz": -39.47655827,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 34,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -13.13180233,
+                "py": 43.827969971,
+                "pz": -20.165932058,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 13.13180233,
+                "py": -43.827969971,
+                "pz": 20.165932058,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 35,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 8.0028021537,
+                "py": 47.562730197,
+                "pz": 13.181117323,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -8.0028021537,
+                "py": -47.562730197,
+                "pz": -13.181117323,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 36,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.229399332,
+                "py": 26.415453782,
+                "pz": -18.459058162,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.229399332,
+                "py": -26.415453782,
+                "pz": 18.459058162,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 37,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 37.189223135,
+                "py": -23.153794309,
+                "pz": 24.101109762,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -37.189223135,
+                "py": 23.153794309,
+                "pz": -24.101109762,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 38,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 45.845000002,
+                "py": -15.819902171,
+                "pz": -12.164155135,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -45.845000002,
+                "py": 15.819902171,
+                "pz": 12.164155135,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 39,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.99542223,
+                "py": -15.689138427,
+                "pz": 46.183889241,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.99542223,
+                "py": 15.689138427,
+                "pz": -46.183889241,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 40,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -32.446544586,
+                "py": -32.554760716,
+                "pz": 19.682715746,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 32.446544586,
+                "py": 32.554760716,
+                "pz": -19.682715746,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 41,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.587239593,
+                "py": 18.80652773,
+                "pz": -25.638632088,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.587239593,
+                "py": -18.80652773,
+                "pz": 25.638632088,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 42,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 31.095330151,
+                "py": -0.023902540194,
+                "pz": -39.154563865,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -31.095330151,
+                "py": 0.023902540194,
+                "pz": 39.154563865,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 43,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -13.615303688,
+                "py": -16.42188186,
+                "pz": 45.221071434,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 13.615303688,
+                "py": 16.42188186,
+                "pz": -45.221071434,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 44,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 34.910758245,
+                "py": -15.468732071,
+                "pz": 32.279363173,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -34.910758245,
+                "py": 15.468732071,
+                "pz": -32.279363173,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 45,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -44.204820828,
+                "py": 17.708478567,
+                "pz": 15.242821341,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 44.204820828,
+                "py": -17.708478567,
+                "pz": -15.242821341,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 46,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 16.618221816,
+                "py": 24.055225064,
+                "pz": 40.56082902,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -16.618221816,
+                "py": -24.055225064,
+                "pz": -40.56082902,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 47,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 9.6384037542,
+                "py": -43.407822726,
+                "pz": 22.866178064,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -9.6384037542,
+                "py": 43.407822726,
+                "pz": -22.866178064,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 48,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -21.903307138,
+                "py": -17.139199718,
+                "pz": 41.551088668,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 21.903307138,
+                "py": 17.139199718,
+                "pz": -41.551088668,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 49,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 7.9910727799,
+                "py": -47.655082412,
+                "pz": 12.850520461,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -7.9910727799,
+                "py": 47.655082412,
+                "pz": -12.850520461,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 50,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 8.4399014893,
+                "py": 32.000226754,
+                "pz": 37.48004203,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -8.4399014893,
+                "py": -32.000226754,
+                "pz": -37.48004203,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 51,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -35.885587325,
+                "py": -25.188350086,
+                "pz": 24.036880876,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 35.885587325,
+                "py": 25.188350086,
+                "pz": -24.036880876,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 52,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.183350219,
+                "py": 24.074897324,
+                "pz": -21.504210865,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.183350219,
+                "py": -24.074897324,
+                "pz": 21.504210865,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 53,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 6.2714442437,
+                "py": 9.3309781391,
+                "pz": 48.719624732,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -6.2714442437,
+                "py": -9.3309781391,
+                "pz": -48.719624732,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 54,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -26.000550618,
+                "py": -40.756435051,
+                "pz": -12.76261609,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 26.000550618,
+                "py": 40.756435051,
+                "pz": 12.76261609,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 55,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 2.4070904838,
+                "py": 42.630831047,
+                "pz": 26.015729082,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -2.4070904838,
+                "py": -42.630831047,
+                "pz": -26.015729082,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 56,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -25.632674008,
+                "py": -30.065730052,
+                "pz": 30.643398956,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 25.632674008,
+                "py": 30.065730052,
+                "pz": -30.643398956,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 57,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -30.094836694,
+                "py": 5.2562545865,
+                "pz": 39.581215142,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 30.094836694,
+                "py": -5.2562545865,
+                "pz": -39.581215142,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 58,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 20.786299307,
+                "py": 42.226844687,
+                "pz": 16.876710251,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -20.786299307,
+                "py": -42.226844687,
+                "pz": -16.876710251,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 59,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.610820686,
+                "py": -28.067988805,
+                "pz": -35.880106955,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.610820686,
+                "py": 28.067988805,
+                "pz": 35.880106955,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 60,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -31.627916734,
+                "py": -38.722965385,
+                "pz": 0.45479097747,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 31.627916734,
+                "py": 38.722965385,
+                "pz": -0.45479097747,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 61,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 37.713532558,
+                "py": -26.717116807,
+                "pz": 19.075773419,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -37.713532558,
+                "py": 26.717116807,
+                "pz": -19.075773419,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 62,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -6.1260563975,
+                "py": 12.839288729,
+                "pz": 47.933538342,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 6.1260563975,
+                "py": -12.839288729,
+                "pz": -47.933538342,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 63,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -5.6253026908,
+                "py": -48.52767256,
+                "pz": -10.64992796,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 5.6253026908,
+                "py": 48.52767256,
+                "pz": 10.64992796,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 64,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 34.199063619,
+                "py": 8.9469008097,
+                "pz": 35.360670433,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -34.199063619,
+                "py": -8.9469008097,
+                "pz": -35.360670433,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 65,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -33.132916839,
+                "py": -27.740958904,
+                "pz": 25.152515199,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 33.132916839,
+                "py": 27.740958904,
+                "pz": -25.152515199,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 66,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -19.253857702,
+                "py": 42.199242696,
+                "pz": 18.668499658,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 19.253857702,
+                "py": -42.199242696,
+                "pz": -18.668499658,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 67,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -14.090951509,
+                "py": 9.0066893114,
+                "pz": -47.12032081,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 14.090951509,
+                "py": -9.0066893114,
+                "pz": 47.12032081,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 68,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -32.684218599,
+                "py": 25.810596519,
+                "pz": 27.668663898,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 32.684218599,
+                "py": -25.810596519,
+                "pz": -27.668663898,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 69,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -8.1589180398,
+                "py": -7.0011796146,
+                "pz": 48.830477577,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 8.1589180398,
+                "py": 7.0011796146,
+                "pz": -48.830477577,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 70,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -4.9925500535,
+                "py": -40.450584781,
+                "pz": 28.962469419,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 4.9925500535,
+                "py": 40.450584781,
+                "pz": -28.962469419,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 71,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 13.021133848,
+                "py": -14.439226674,
+                "pz": 46.0647241,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -13.021133848,
+                "py": 14.439226674,
+                "pz": -46.0647241,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 72,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -16.715870398,
+                "py": -16.769962247,
+                "pz": 44.038029509,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 16.715870398,
+                "py": 16.769962247,
+                "pz": -44.038029509,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 73,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 25.10150959,
+                "py": 30.190311787,
+                "pz": 30.958993693,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -25.10150959,
+                "py": -30.190311787,
+                "pz": -30.958993693,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 74,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -3.9520156413,
+                "py": 14.502733038,
+                "pz": 47.687024512,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 3.9520156413,
+                "py": -14.502733038,
+                "pz": -47.687024512,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 75,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 32.33000015,
+                "py": -35.347776803,
+                "pz": -14.328494875,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -32.33000015,
+                "py": 35.347776803,
+                "pz": 14.328494875,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 76,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -15.881078365,
+                "py": 30.177623207,
+                "pz": -36.566410919,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 15.881078365,
+                "py": -30.177623207,
+                "pz": 36.566410919,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 77,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 17.897209036,
+                "py": -7.1815085481,
+                "pz": 46.131505977,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -17.897209036,
+                "py": 7.1815085481,
+                "pz": -46.131505977,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 78,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -17.675166711,
+                "py": 7.1551216074,
+                "pz": 46.221128464,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 17.675166711,
+                "py": -7.1551216074,
+                "pz": -46.221128464,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 79,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 24.726877764,
+                "py": 42.322949717,
+                "pz": -9.8665821489,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -24.726877764,
+                "py": -42.322949717,
+                "pz": 9.8665821489,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 80,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 6.9886970369,
+                "py": 23.146006393,
+                "pz": 43.765517269,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -6.9886970369,
+                "py": -23.146006393,
+                "pz": -43.765517269,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 81,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 31.548675193,
+                "py": -38.779253887,
+                "pz": -0.92225891749,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -31.548675193,
+                "py": 38.779253887,
+                "pz": 0.92225891749,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 82,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.277473128,
+                "py": 4.7773092138,
+                "pz": 45.453288112,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.277473128,
+                "py": -4.7773092138,
+                "pz": -45.453288112,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 83,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -40.535402235,
+                "py": 6.7577597601,
+                "pz": -28.481816105,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 40.535402235,
+                "py": -6.7577597601,
+                "pz": 28.481816105,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 84,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.3674408052,
+                "py": -20.496616541,
+                "pz": 45.396191153,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.3674408052,
+                "py": 20.496616541,
+                "pz": -45.396191153,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 85,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 36.956947187,
+                "py": 29.308263857,
+                "pz": 16.589446172,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -36.956947187,
+                "py": -29.308263857,
+                "pz": -16.589446172,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 86,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.148899445,
+                "py": -48.768751968,
+                "pz": 4.3137769424,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.148899445,
+                "py": 48.768751968,
+                "pz": -4.3137769424,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 87,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -23.471711465,
+                "py": 43.474589437,
+                "pz": 7.6836732208,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 23.471711465,
+                "py": -43.474589437,
+                "pz": -7.6836732208,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 88,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -0.25807092252,
+                "py": -42.232704331,
+                "pz": 26.764380887,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 0.25807092252,
+                "py": 42.232704331,
+                "pz": -26.764380887,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 89,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 23.734644967,
+                "py": -9.783252969,
+                "pz": 42.906346729,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -23.734644967,
+                "py": 9.783252969,
+                "pz": -42.906346729,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 90,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -48.96290029,
+                "py": -7.0450882947,
+                "pz": 7.2801872299,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 48.96290029,
+                "py": 7.0450882947,
+                "pz": -7.2801872299,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 91,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 48.341997513,
+                "py": -1.8343468707,
+                "pz": 12.636710332,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -48.341997513,
+                "py": 1.8343468707,
+                "pz": -12.636710332,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 92,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -4.6797394328,
+                "py": 49.682321369,
+                "pz": -3.1252171435,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 4.6797394328,
+                "py": -49.682321369,
+                "pz": 3.1252171435,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 93,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -44.060984577,
+                "py": -22.830975777,
+                "pz": -6.1136063957,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 44.060984577,
+                "py": 22.830975777,
+                "pz": 6.1136063957,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 94,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -39.696430398,
+                "py": 3.733676555,
+                "pz": -30.170400612,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 39.696430398,
+                "py": -3.733676555,
+                "pz": 30.170400612,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 95,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 0.098579497134,
+                "py": -45.866233454,
+                "pz": 19.906755407,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -0.098579497134,
+                "py": 45.866233454,
+                "pz": -19.906755407,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 96,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 12.404055409,
+                "py": -31.41918323,
+                "pz": 36.864269077,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -12.404055409,
+                "py": 31.41918323,
+                "pz": -36.864269077,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 97,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -13.329987806,
+                "py": -18.80591115,
+                "pz": 44.369461693,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 13.329987806,
+                "py": 18.80591115,
+                "pz": -44.369461693,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 98,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 36.486859657,
+                "py": -34.184681297,
+                "pz": 0.34152157868,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -36.486859657,
+                "py": 34.184681297,
+                "pz": -0.34152157868,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 99,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -44.957340242,
+                "py": -7.0887302286,
+                "pz": 20.702354023,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 44.957340242,
+                "py": 7.0887302286,
+                "pz": -20.702354023,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 100,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 3.6218392152,
+                "py": -46.563717019,
+                "pz": 17.852241822,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -3.6218392152,
+                "py": 46.563717019,
+                "pz": -17.852241822,
+                "energy": 50.0
+              }
+            ]
+          }
+        ],
+        "max_four_momentum_residual": 0.0,
+        "lhe_sha256": "d995c86454886302ce78e5fe7adac42b61a00ba76f33bbc01d9f0524b7c335ff"
+      },
+      "validation": {
+        "method": "madgraph_lhe_readback_v1",
+        "passed": true,
+        "events_checked": 100,
+        "cross_section_pb": 51.2417,
+        "max_four_momentum_residual": 0.0,
+        "lhe_sha256_verified": true
+      },
+      "execution_time_s": 7.130805,
+      "memory_id": 1
+    },
+    "madgraph_repeat": {
+      "status": "success",
+      "task": "madgraph_ee_collision",
+      "parameters": {
+        "inputs": {
+          "events": 100,
+          "energy_gev": 100,
+          "seed": 42
+        }
+      },
+      "result": {
+        "instrument": "MadGraph5_aMC@NLO",
+        "instrument_commit": "a5b17913ef0b6e1c872016f94d0fb610207dab47",
+        "process": "ee_to_mumu",
+        "request": {
+          "events": 100,
+          "energy_gev": 100,
+          "seed": 42
+        },
+        "lhe_path": "/home/utilisateurdidier/scientific-lab/logs/madgraph-q5hbxfiy/process/Events/run_01/unweighted_events.lhe.gz",
+        "cross_section_pb": 51.2417,
+        "subprocesses": [
+          {
+            "cross_section_pb": 51.2417,
+            "integration_error_pb": 0.1913412
+          }
+        ],
+        "event_count": 100,
+        "events": [
+          {
+            "event_id": 1,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.332907485,
+                "py": -34.05770786,
+                "pz": -4.4712827034,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.332907485,
+                "py": 34.05770786,
+                "pz": 4.4712827034,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 2,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -5.0695552388,
+                "py": 48.391270703,
+                "pz": -11.514535571,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 5.0695552388,
+                "py": -48.391270703,
+                "pz": 11.514535571,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 3,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -11.05921405,
+                "py": -2.0281180512,
+                "pz": 48.719406008,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 11.05921405,
+                "py": 2.0281180512,
+                "pz": -48.719406008,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 4,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 24.978824025,
+                "py": -41.131188405,
+                "pz": -13.575112917,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -24.978824025,
+                "py": 41.131188405,
+                "pz": 13.575112917,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 5,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.145080961,
+                "py": 6.7869111468,
+                "pz": 48.487268116,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.145080961,
+                "py": -6.7869111468,
+                "pz": -48.487268116,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 6,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -46.635784689,
+                "py": 11.753123306,
+                "pz": -13.673612507,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 46.635784689,
+                "py": -11.753123306,
+                "pz": 13.673612507,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 7,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.540342608,
+                "py": -34.127713626,
+                "pz": -0.32019483369,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.540342608,
+                "py": 34.127713626,
+                "pz": 0.32019483369,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 8,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -11.407819985,
+                "py": -36.397600263,
+                "pz": 32.327640468,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 11.407819985,
+                "py": 36.397600263,
+                "pz": -32.327640468,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 9,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -39.094347408,
+                "py": 17.165747652,
+                "pz": 26.018630024,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 39.094347408,
+                "py": -17.165747652,
+                "pz": -26.018630024,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 10,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -12.980014348,
+                "py": 37.38008906,
+                "pz": 30.565473485,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 12.980014348,
+                "py": -37.38008906,
+                "pz": -30.565473485,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 11,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -49.486311848,
+                "py": -2.1093960738,
+                "pz": -6.8304749392,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 49.486311848,
+                "py": 2.1093960738,
+                "pz": 6.8304749392,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 12,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -10.547153227,
+                "py": 32.231586884,
+                "pz": 36.740745308,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 10.547153227,
+                "py": -32.231586884,
+                "pz": -36.740745308,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 13,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -14.644316398,
+                "py": -36.23940833,
+                "pz": 31.180912128,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 14.644316398,
+                "py": 36.23940833,
+                "pz": -31.180912128,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 14,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 23.24274861,
+                "py": 38.389342858,
+                "pz": 22.046155945,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -23.24274861,
+                "py": -38.389342858,
+                "pz": -22.046155945,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 15,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 47.018154286,
+                "py": -3.424893359,
+                "pz": 16.66023028,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -47.018154286,
+                "py": 3.424893359,
+                "pz": -16.66023028,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 16,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -45.474069707,
+                "py": 1.2105874212,
+                "pz": 20.751950809,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 45.474069707,
+                "py": -1.2105874212,
+                "pz": -20.751950809,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 17,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 1.0695011435,
+                "py": 29.289808233,
+                "pz": 40.508805228,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -1.0695011435,
+                "py": -29.289808233,
+                "pz": -40.508805228,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 18,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 5.2593204514,
+                "py": 44.579521512,
+                "pz": 22.022847457,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -5.2593204514,
+                "py": -44.579521512,
+                "pz": -22.022847457,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 19,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 21.190516873,
+                "py": -37.049171702,
+                "pz": 26.04459389,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -21.190516873,
+                "py": 37.049171702,
+                "pz": -26.04459389,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 20,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -16.419138228,
+                "py": 14.99317665,
+                "pz": 44.784110506,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 16.419138228,
+                "py": -14.99317665,
+                "pz": -44.784110506,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 21,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 30.653387823,
+                "py": 29.947718691,
+                "pz": -25.758570616,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -30.653387823,
+                "py": -29.947718691,
+                "pz": 25.758570616,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 22,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 39.363625331,
+                "py": -28.742853612,
+                "pz": 11.151384087,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -39.363625331,
+                "py": 28.742853612,
+                "pz": -11.151384087,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 23,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.001296842,
+                "py": 49.766851376,
+                "pz": 2.692606119,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.001296842,
+                "py": -49.766851376,
+                "pz": -2.692606119,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 24,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.081659729,
+                "py": 23.818797527,
+                "pz": 25.11530839,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.081659729,
+                "py": -23.818797527,
+                "pz": -25.11530839,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 25,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 43.56244161,
+                "py": 19.482666719,
+                "pz": 14.924455717,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -43.56244161,
+                "py": -19.482666719,
+                "pz": -14.924455717,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 26,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.6229993641,
+                "py": 49.012009681,
+                "pz": -8.7436138903,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.6229993641,
+                "py": -49.012009681,
+                "pz": 8.7436138903,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 27,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -47.791491998,
+                "py": 0.73480328902,
+                "pz": 14.677648201,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 47.791491998,
+                "py": -0.73480328902,
+                "pz": -14.677648201,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 28,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 25.236491651,
+                "py": -30.517610226,
+                "pz": 30.525316628,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -25.236491651,
+                "py": 30.517610226,
+                "pz": -30.525316628,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 29,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 42.707080926,
+                "py": 7.8417997502,
+                "pz": 24.791357677,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -42.707080926,
+                "py": -7.8417997502,
+                "pz": -24.791357677,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 30,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.625012459,
+                "py": -24.466336817,
+                "pz": 25.144718135,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.625012459,
+                "py": 24.466336817,
+                "pz": -25.144718135,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 31,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 24.027058911,
+                "py": -40.537536375,
+                "pz": -16.715519278,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -24.027058911,
+                "py": 40.537536375,
+                "pz": 16.715519278,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 32,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.159312875,
+                "py": 26.82177087,
+                "pz": -18.012757933,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.159312875,
+                "py": -26.82177087,
+                "pz": 18.012757933,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 33,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 29.656495979,
+                "py": -7.8799488203,
+                "pz": 39.47655827,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -29.656495979,
+                "py": 7.8799488203,
+                "pz": -39.47655827,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 34,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -13.13180233,
+                "py": 43.827969971,
+                "pz": -20.165932058,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 13.13180233,
+                "py": -43.827969971,
+                "pz": 20.165932058,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 35,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 8.0028021537,
+                "py": 47.562730197,
+                "pz": 13.181117323,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -8.0028021537,
+                "py": -47.562730197,
+                "pz": -13.181117323,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 36,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.229399332,
+                "py": 26.415453782,
+                "pz": -18.459058162,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.229399332,
+                "py": -26.415453782,
+                "pz": 18.459058162,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 37,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 37.189223135,
+                "py": -23.153794309,
+                "pz": 24.101109762,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -37.189223135,
+                "py": 23.153794309,
+                "pz": -24.101109762,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 38,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 45.845000002,
+                "py": -15.819902171,
+                "pz": -12.164155135,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -45.845000002,
+                "py": 15.819902171,
+                "pz": 12.164155135,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 39,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.99542223,
+                "py": -15.689138427,
+                "pz": 46.183889241,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.99542223,
+                "py": 15.689138427,
+                "pz": -46.183889241,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 40,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -32.446544586,
+                "py": -32.554760716,
+                "pz": 19.682715746,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 32.446544586,
+                "py": 32.554760716,
+                "pz": -19.682715746,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 41,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.587239593,
+                "py": 18.80652773,
+                "pz": -25.638632088,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.587239593,
+                "py": -18.80652773,
+                "pz": 25.638632088,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 42,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 31.095330151,
+                "py": -0.023902540194,
+                "pz": -39.154563865,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -31.095330151,
+                "py": 0.023902540194,
+                "pz": 39.154563865,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 43,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -13.615303688,
+                "py": -16.42188186,
+                "pz": 45.221071434,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 13.615303688,
+                "py": 16.42188186,
+                "pz": -45.221071434,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 44,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 34.910758245,
+                "py": -15.468732071,
+                "pz": 32.279363173,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -34.910758245,
+                "py": 15.468732071,
+                "pz": -32.279363173,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 45,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -44.204820828,
+                "py": 17.708478567,
+                "pz": 15.242821341,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 44.204820828,
+                "py": -17.708478567,
+                "pz": -15.242821341,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 46,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 16.618221816,
+                "py": 24.055225064,
+                "pz": 40.56082902,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -16.618221816,
+                "py": -24.055225064,
+                "pz": -40.56082902,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 47,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 9.6384037542,
+                "py": -43.407822726,
+                "pz": 22.866178064,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -9.6384037542,
+                "py": 43.407822726,
+                "pz": -22.866178064,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 48,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -21.903307138,
+                "py": -17.139199718,
+                "pz": 41.551088668,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 21.903307138,
+                "py": 17.139199718,
+                "pz": -41.551088668,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 49,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 7.9910727799,
+                "py": -47.655082412,
+                "pz": 12.850520461,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -7.9910727799,
+                "py": 47.655082412,
+                "pz": -12.850520461,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 50,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 8.4399014893,
+                "py": 32.000226754,
+                "pz": 37.48004203,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -8.4399014893,
+                "py": -32.000226754,
+                "pz": -37.48004203,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 51,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -35.885587325,
+                "py": -25.188350086,
+                "pz": 24.036880876,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 35.885587325,
+                "py": 25.188350086,
+                "pz": -24.036880876,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 52,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -38.183350219,
+                "py": 24.074897324,
+                "pz": -21.504210865,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 38.183350219,
+                "py": -24.074897324,
+                "pz": 21.504210865,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 53,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 6.2714442437,
+                "py": 9.3309781391,
+                "pz": 48.719624732,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -6.2714442437,
+                "py": -9.3309781391,
+                "pz": -48.719624732,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 54,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -26.000550618,
+                "py": -40.756435051,
+                "pz": -12.76261609,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 26.000550618,
+                "py": 40.756435051,
+                "pz": 12.76261609,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 55,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 2.4070904838,
+                "py": 42.630831047,
+                "pz": 26.015729082,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -2.4070904838,
+                "py": -42.630831047,
+                "pz": -26.015729082,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 56,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -25.632674008,
+                "py": -30.065730052,
+                "pz": 30.643398956,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 25.632674008,
+                "py": 30.065730052,
+                "pz": -30.643398956,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 57,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -30.094836694,
+                "py": 5.2562545865,
+                "pz": 39.581215142,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 30.094836694,
+                "py": -5.2562545865,
+                "pz": -39.581215142,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 58,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 20.786299307,
+                "py": 42.226844687,
+                "pz": 16.876710251,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -20.786299307,
+                "py": -42.226844687,
+                "pz": -16.876710251,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 59,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.610820686,
+                "py": -28.067988805,
+                "pz": -35.880106955,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.610820686,
+                "py": 28.067988805,
+                "pz": 35.880106955,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 60,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -31.627916734,
+                "py": -38.722965385,
+                "pz": 0.45479097747,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 31.627916734,
+                "py": 38.722965385,
+                "pz": -0.45479097747,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 61,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 37.713532558,
+                "py": -26.717116807,
+                "pz": 19.075773419,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -37.713532558,
+                "py": 26.717116807,
+                "pz": -19.075773419,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 62,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -6.1260563975,
+                "py": 12.839288729,
+                "pz": 47.933538342,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 6.1260563975,
+                "py": -12.839288729,
+                "pz": -47.933538342,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 63,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -5.6253026908,
+                "py": -48.52767256,
+                "pz": -10.64992796,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 5.6253026908,
+                "py": 48.52767256,
+                "pz": 10.64992796,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 64,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 34.199063619,
+                "py": 8.9469008097,
+                "pz": 35.360670433,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -34.199063619,
+                "py": -8.9469008097,
+                "pz": -35.360670433,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 65,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -33.132916839,
+                "py": -27.740958904,
+                "pz": 25.152515199,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 33.132916839,
+                "py": 27.740958904,
+                "pz": -25.152515199,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 66,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -19.253857702,
+                "py": 42.199242696,
+                "pz": 18.668499658,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 19.253857702,
+                "py": -42.199242696,
+                "pz": -18.668499658,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 67,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -14.090951509,
+                "py": 9.0066893114,
+                "pz": -47.12032081,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 14.090951509,
+                "py": -9.0066893114,
+                "pz": 47.12032081,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 68,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -32.684218599,
+                "py": 25.810596519,
+                "pz": 27.668663898,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 32.684218599,
+                "py": -25.810596519,
+                "pz": -27.668663898,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 69,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -8.1589180398,
+                "py": -7.0011796146,
+                "pz": 48.830477577,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 8.1589180398,
+                "py": 7.0011796146,
+                "pz": -48.830477577,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 70,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -4.9925500535,
+                "py": -40.450584781,
+                "pz": 28.962469419,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 4.9925500535,
+                "py": 40.450584781,
+                "pz": -28.962469419,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 71,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 13.021133848,
+                "py": -14.439226674,
+                "pz": 46.0647241,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -13.021133848,
+                "py": 14.439226674,
+                "pz": -46.0647241,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 72,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -16.715870398,
+                "py": -16.769962247,
+                "pz": 44.038029509,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 16.715870398,
+                "py": 16.769962247,
+                "pz": -44.038029509,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 73,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 25.10150959,
+                "py": 30.190311787,
+                "pz": 30.958993693,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -25.10150959,
+                "py": -30.190311787,
+                "pz": -30.958993693,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 74,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -3.9520156413,
+                "py": 14.502733038,
+                "pz": 47.687024512,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 3.9520156413,
+                "py": -14.502733038,
+                "pz": -47.687024512,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 75,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 32.33000015,
+                "py": -35.347776803,
+                "pz": -14.328494875,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -32.33000015,
+                "py": 35.347776803,
+                "pz": 14.328494875,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 76,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -15.881078365,
+                "py": 30.177623207,
+                "pz": -36.566410919,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 15.881078365,
+                "py": -30.177623207,
+                "pz": 36.566410919,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 77,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 17.897209036,
+                "py": -7.1815085481,
+                "pz": 46.131505977,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -17.897209036,
+                "py": 7.1815085481,
+                "pz": -46.131505977,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 78,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -17.675166711,
+                "py": 7.1551216074,
+                "pz": 46.221128464,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 17.675166711,
+                "py": -7.1551216074,
+                "pz": -46.221128464,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 79,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 24.726877764,
+                "py": 42.322949717,
+                "pz": -9.8665821489,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -24.726877764,
+                "py": -42.322949717,
+                "pz": 9.8665821489,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 80,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 6.9886970369,
+                "py": 23.146006393,
+                "pz": 43.765517269,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -6.9886970369,
+                "py": -23.146006393,
+                "pz": -43.765517269,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 81,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 31.548675193,
+                "py": -38.779253887,
+                "pz": -0.92225891749,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -31.548675193,
+                "py": 38.779253887,
+                "pz": 0.92225891749,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 82,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.277473128,
+                "py": 4.7773092138,
+                "pz": 45.453288112,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.277473128,
+                "py": -4.7773092138,
+                "pz": -45.453288112,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 83,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -40.535402235,
+                "py": 6.7577597601,
+                "pz": -28.481816105,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 40.535402235,
+                "py": -6.7577597601,
+                "pz": 28.481816105,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 84,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.3674408052,
+                "py": -20.496616541,
+                "pz": 45.396191153,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.3674408052,
+                "py": 20.496616541,
+                "pz": -45.396191153,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 85,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 36.956947187,
+                "py": 29.308263857,
+                "pz": 16.589446172,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -36.956947187,
+                "py": -29.308263857,
+                "pz": -16.589446172,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 86,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.148899445,
+                "py": -48.768751968,
+                "pz": 4.3137769424,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.148899445,
+                "py": 48.768751968,
+                "pz": -4.3137769424,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 87,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -23.471711465,
+                "py": 43.474589437,
+                "pz": 7.6836732208,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 23.471711465,
+                "py": -43.474589437,
+                "pz": -7.6836732208,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 88,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -0.25807092252,
+                "py": -42.232704331,
+                "pz": 26.764380887,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 0.25807092252,
+                "py": 42.232704331,
+                "pz": -26.764380887,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 89,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 23.734644967,
+                "py": -9.783252969,
+                "pz": 42.906346729,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -23.734644967,
+                "py": 9.783252969,
+                "pz": -42.906346729,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 90,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -48.96290029,
+                "py": -7.0450882947,
+                "pz": 7.2801872299,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 48.96290029,
+                "py": 7.0450882947,
+                "pz": -7.2801872299,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 91,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 48.341997513,
+                "py": -1.8343468707,
+                "pz": 12.636710332,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -48.341997513,
+                "py": 1.8343468707,
+                "pz": -12.636710332,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 92,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -4.6797394328,
+                "py": 49.682321369,
+                "pz": -3.1252171435,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 4.6797394328,
+                "py": -49.682321369,
+                "pz": 3.1252171435,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 93,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -44.060984577,
+                "py": -22.830975777,
+                "pz": -6.1136063957,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 44.060984577,
+                "py": 22.830975777,
+                "pz": 6.1136063957,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 94,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -39.696430398,
+                "py": 3.733676555,
+                "pz": -30.170400612,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 39.696430398,
+                "py": -3.733676555,
+                "pz": 30.170400612,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 95,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 0.098579497134,
+                "py": -45.866233454,
+                "pz": 19.906755407,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -0.098579497134,
+                "py": 45.866233454,
+                "pz": -19.906755407,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 96,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 12.404055409,
+                "py": -31.41918323,
+                "pz": 36.864269077,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -12.404055409,
+                "py": 31.41918323,
+                "pz": -36.864269077,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 97,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -13.329987806,
+                "py": -18.80591115,
+                "pz": 44.369461693,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 13.329987806,
+                "py": 18.80591115,
+                "pz": -44.369461693,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 98,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 36.486859657,
+                "py": -34.184681297,
+                "pz": 0.34152157868,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -36.486859657,
+                "py": 34.184681297,
+                "pz": -0.34152157868,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 99,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -44.957340242,
+                "py": -7.0887302286,
+                "pz": 20.702354023,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 44.957340242,
+                "py": 7.0887302286,
+                "pz": -20.702354023,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 100,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 3.6218392152,
+                "py": -46.563717019,
+                "pz": 17.852241822,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -3.6218392152,
+                "py": 46.563717019,
+                "pz": -17.852241822,
+                "energy": 50.0
+              }
+            ]
+          }
+        ],
+        "max_four_momentum_residual": 0.0,
+        "lhe_sha256": "b51597901f853257a2da8824326583ffc2132abf4a7d382fe94aa487dfd325c8"
+      },
+      "validation": {
+        "method": "madgraph_lhe_readback_v1",
+        "passed": true,
+        "events_checked": 100,
+        "cross_section_pb": 51.2417,
+        "max_four_momentum_residual": 0.0,
+        "lhe_sha256_verified": true
+      },
+      "execution_time_s": 6.835212,
+      "memory_id": 2
+    },
+    "madgraph_alternative": {
+      "status": "success",
+      "task": "madgraph_ee_collision",
+      "parameters": {
+        "inputs": {
+          "events": 100,
+          "energy_gev": 100,
+          "seed": 43
+        }
+      },
+      "result": {
+        "instrument": "MadGraph5_aMC@NLO",
+        "instrument_commit": "a5b17913ef0b6e1c872016f94d0fb610207dab47",
+        "process": "ee_to_mumu",
+        "request": {
+          "events": 100,
+          "energy_gev": 100,
+          "seed": 43
+        },
+        "lhe_path": "/home/utilisateurdidier/scientific-lab/logs/madgraph-tbr8zgu1/process/Events/run_01/unweighted_events.lhe.gz",
+        "cross_section_pb": 51.3983,
+        "subprocesses": [
+          {
+            "cross_section_pb": 51.3983,
+            "integration_error_pb": 0.1972256
+          }
+        ],
+        "event_count": 100,
+        "events": [
+          {
+            "event_id": 1,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 10.077566665,
+                "py": 35.183173838,
+                "pz": -34.067388054,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -10.077566665,
+                "py": -35.183173838,
+                "pz": 34.067388054,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 2,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 39.742856268,
+                "py": 5.1820815622,
+                "pz": 29.894002849,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -39.742856268,
+                "py": -5.1820815622,
+                "pz": -29.894002849,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 3,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 20.306462936,
+                "py": -13.641476066,
+                "pz": -43.606853747,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -20.306462936,
+                "py": 13.641476066,
+                "pz": 43.606853747,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 4,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -34.083401089,
+                "py": 2.6291312207,
+                "pz": 36.488483652,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 34.083401089,
+                "py": -2.6291312207,
+                "pz": -36.488483652,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 5,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.061499869,
+                "py": -22.594858335,
+                "pz": -27.571064611,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.061499869,
+                "py": 22.594858335,
+                "pz": 27.571064611,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 6,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 41.242872111,
+                "py": -13.954079607,
+                "pz": 24.58270047,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -41.242872111,
+                "py": 13.954079607,
+                "pz": -24.58270047,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 7,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -37.58661127,
+                "py": 14.824094092,
+                "pz": -29.453232209,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 37.58661127,
+                "py": -14.824094092,
+                "pz": 29.453232209,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 8,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -28.275939427,
+                "py": -39.780566626,
+                "pz": 10.861757153,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 28.275939427,
+                "py": 39.780566626,
+                "pz": -10.861757153,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 9,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 1.4780259255,
+                "py": -34.951983112,
+                "pz": 35.72358207,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -1.4780259255,
+                "py": 34.951983112,
+                "pz": -35.72358207,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 10,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -12.945537234,
+                "py": -46.008793791,
+                "pz": -14.683458707,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 12.945537234,
+                "py": 46.008793791,
+                "pz": 14.683458707,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 11,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 7.0399953924,
+                "py": 11.405661372,
+                "pz": 48.170004708,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -7.0399953924,
+                "py": -11.405661372,
+                "pz": -48.170004708,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 12,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -15.287685615,
+                "py": 29.967327656,
+                "pz": 36.98980862,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 15.287685615,
+                "py": -29.967327656,
+                "pz": -36.98980862,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 13,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 46.668620554,
+                "py": -17.799369472,
+                "pz": 2.2852356624,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -46.668620554,
+                "py": 17.799369472,
+                "pz": -2.2852356624,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 14,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -40.156093776,
+                "py": -2.1143486278,
+                "pz": -29.715613111,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 40.156093776,
+                "py": 2.1143486278,
+                "pz": 29.715613111,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 15,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 21.79621248,
+                "py": 34.764948457,
+                "pz": 28.571375191,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -21.79621248,
+                "py": -34.764948457,
+                "pz": -28.571375191,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 16,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -37.302609327,
+                "py": 5.2555497271,
+                "pz": 32.876960541,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 37.302609327,
+                "py": -5.2555497271,
+                "pz": -32.876960541,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 17,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 26.776098637,
+                "py": -16.662153233,
+                "pz": 38.799654527,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -26.776098637,
+                "py": 16.662153233,
+                "pz": -38.799654527,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 18,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 42.94227034,
+                "py": 18.912879176,
+                "pz": 17.270333502,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -42.94227034,
+                "py": -18.912879176,
+                "pz": -17.270333502,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 19,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -10.674302314,
+                "py": 2.1239684063,
+                "pz": 48.801106835,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 10.674302314,
+                "py": -2.1239684063,
+                "pz": -48.801106835,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 20,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 3.0382248393,
+                "py": -49.651832329,
+                "pz": 5.0462596249,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -3.0382248393,
+                "py": 49.651832329,
+                "pz": -5.0462596249,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 21,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 5.9062930419,
+                "py": 49.011218381,
+                "pz": 7.9382728162,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -5.9062930419,
+                "py": -49.011218381,
+                "pz": -7.9382728162,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 22,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -12.846838255,
+                "py": 46.885782171,
+                "pz": -11.691115305,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 12.846838255,
+                "py": -46.885782171,
+                "pz": 11.691115305,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 23,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -10.122001001,
+                "py": 32.541059936,
+                "pz": 36.587217904,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 10.122001001,
+                "py": -32.541059936,
+                "pz": -36.587217904,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 24,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -25.563056589,
+                "py": 1.5218572095,
+                "pz": 42.944313808,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 25.563056589,
+                "py": -1.5218572095,
+                "pz": -42.944313808,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 25,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -10.656180215,
+                "py": -32.514754187,
+                "pz": 36.458696951,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 10.656180215,
+                "py": 32.514754187,
+                "pz": -36.458696951,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 26,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.887224468,
+                "py": -7.1607680344,
+                "pz": 34.07096302,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.887224468,
+                "py": 7.1607680344,
+                "pz": -34.07096302,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 27,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 21.721552129,
+                "py": -24.961452394,
+                "pz": 37.484664431,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -21.721552129,
+                "py": 24.961452394,
+                "pz": -37.484664431,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 28,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.089365264,
+                "py": 21.637941564,
+                "pz": 27.006613999,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.089365264,
+                "py": -21.637941564,
+                "pz": -27.006613999,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 29,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -47.985293095,
+                "py": -12.071015982,
+                "pz": 7.1904255609,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 47.985293095,
+                "py": 12.071015982,
+                "pz": -7.1904255609,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 30,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.673826497,
+                "py": -4.3318218697,
+                "pz": 33.70854149,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.673826497,
+                "py": 4.3318218697,
+                "pz": -33.70854149,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 31,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -31.202741237,
+                "py": 9.4899813959,
+                "pz": 37.898933922,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 31.202741237,
+                "py": -9.4899813959,
+                "pz": -37.898933922,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 32,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 25.463172189,
+                "py": 9.9282288785,
+                "pz": 41.869525116,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -25.463172189,
+                "py": -9.9282288785,
+                "pz": -41.869525116,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 33,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -41.587586035,
+                "py": -25.068171538,
+                "pz": 11.918870059,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 41.587586035,
+                "py": 25.068171538,
+                "pz": -11.918870059,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 34,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -29.64079574,
+                "py": -32.839311664,
+                "pz": 23.302421276,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 29.64079574,
+                "py": 32.839311664,
+                "pz": -23.302421276,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 35,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 45.149849045,
+                "py": 15.539476856,
+                "pz": 14.832929254,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -45.149849045,
+                "py": -15.539476856,
+                "pz": -14.832929254,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 36,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.966080767,
+                "py": 10.147710702,
+                "pz": 32.101913343,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.966080767,
+                "py": -10.147710702,
+                "pz": -32.101913343,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 37,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -18.205594177,
+                "py": -39.574942001,
+                "pz": 24.543437133,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 18.205594177,
+                "py": 39.574942001,
+                "pz": -24.543437133,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 38,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 34.409761045,
+                "py": -21.240824461,
+                "pz": 29.407409288,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -34.409761045,
+                "py": 21.240824461,
+                "pz": -29.407409288,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 39,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 14.446778602,
+                "py": -47.793876846,
+                "pz": 2.6525316333,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -14.446778602,
+                "py": 47.793876846,
+                "pz": -2.6525316333,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 40,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -29.248684611,
+                "py": -27.786970797,
+                "pz": -29.536396233,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 29.248684611,
+                "py": 27.786970797,
+                "pz": 29.536396233,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 41,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 11.312262648,
+                "py": 42.371864314,
+                "pz": 24.013700847,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -11.312262648,
+                "py": -42.371864314,
+                "pz": -24.013700847,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 42,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -15.693517475,
+                "py": 44.109686532,
+                "pz": 17.551326541,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 15.693517475,
+                "py": -44.109686532,
+                "pz": -17.551326541,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 43,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -0.16563550075,
+                "py": 49.961287696,
+                "pz": -1.9601777002,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 0.16563550075,
+                "py": -49.961287696,
+                "pz": 1.9601777002,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 44,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 2.725002336,
+                "py": 33.128654045,
+                "pz": 37.350590938,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -2.725002336,
+                "py": -33.128654045,
+                "pz": -37.350590938,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 45,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -41.864638843,
+                "py": -27.224283873,
+                "pz": 2.4880478606,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 41.864638843,
+                "py": 27.224283873,
+                "pz": -2.4880478606,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 46,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -6.6811617132,
+                "py": -22.055752819,
+                "pz": -44.372354521,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 6.6811617132,
+                "py": 22.055752819,
+                "pz": 44.372354521,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 47,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 7.6509296632,
+                "py": -7.2589124329,
+                "pz": 48.87505975,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -7.6509296632,
+                "py": 7.2589124329,
+                "pz": -48.87505975,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 48,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -10.646590749,
+                "py": 30.877477796,
+                "pz": 37.858043668,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 10.646590749,
+                "py": -30.877477796,
+                "pz": -37.858043668,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 49,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -17.791986994,
+                "py": -0.32018455303,
+                "pz": 46.726252585,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 17.791986994,
+                "py": 0.32018455303,
+                "pz": -46.726252585,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 50,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.669665377,
+                "py": 21.29277123,
+                "pz": 40.241555966,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.669665377,
+                "py": -21.29277123,
+                "pz": -40.241555966,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 51,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -36.627697736,
+                "py": -1.9685637948,
+                "pz": 33.978471348,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 36.627697736,
+                "py": 1.9685637948,
+                "pz": -33.978471348,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 52,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.374817729,
+                "py": -21.843645791,
+                "pz": -27.77548216,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.374817729,
+                "py": 21.843645791,
+                "pz": 27.77548216,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 53,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 6.2343943507,
+                "py": 33.368337784,
+                "pz": 36.710847996,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -6.2343943507,
+                "py": -33.368337784,
+                "pz": -36.710847996,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 54,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.62438954,
+                "py": 4.4109771498,
+                "pz": 34.805835006,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.62438954,
+                "py": -4.4109771498,
+                "pz": -34.805835006,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 55,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -4.6243491947,
+                "py": -44.265390358,
+                "pz": 22.785754563,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 4.6243491947,
+                "py": 44.265390358,
+                "pz": -22.785754563,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 56,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -43.844299216,
+                "py": -23.682937459,
+                "pz": -4.0982800736,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 43.844299216,
+                "py": 23.682937459,
+                "pz": 4.0982800736,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 57,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 29.956447171,
+                "py": -28.29268715,
+                "pz": 28.321990162,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -29.956447171,
+                "py": 28.29268715,
+                "pz": -28.321990162,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 58,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 26.521379363,
+                "py": 12.155922363,
+                "pz": 40.606033889,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -26.521379363,
+                "py": -12.155922363,
+                "pz": -40.606033889,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 59,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.280774323,
+                "py": 0.089671798837,
+                "pz": 45.702102269,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.280774323,
+                "py": -0.089671798837,
+                "pz": -45.702102269,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 60,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -35.617553597,
+                "py": -25.72186596,
+                "pz": -23.869970409,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 35.617553597,
+                "py": 25.72186596,
+                "pz": 23.869970409,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 61,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 39.423005613,
+                "py": -27.781921248,
+                "pz": -13.190583011,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -39.423005613,
+                "py": 27.781921248,
+                "pz": 13.190583011,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 62,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -25.903167431,
+                "py": -32.492622412,
+                "pz": 27.807470324,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 25.903167431,
+                "py": 32.492622412,
+                "pz": -27.807470324,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 63,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 12.157860246,
+                "py": 45.648435307,
+                "pz": 16.383125108,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -12.157860246,
+                "py": -45.648435307,
+                "pz": -16.383125108,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 64,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -23.59941517,
+                "py": -39.200429798,
+                "pz": 20.159213955,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 23.59941517,
+                "py": 39.200429798,
+                "pz": -20.159213955,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 65,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -17.121750987,
+                "py": -46.942697104,
+                "pz": 1.7968950428,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 17.121750987,
+                "py": 46.942697104,
+                "pz": -1.7968950428,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 66,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -47.496080191,
+                "py": 6.047546494,
+                "pz": -14.406580019,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 47.496080191,
+                "py": -6.047546494,
+                "pz": 14.406580019,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 67,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 21.776126767,
+                "py": -25.217466857,
+                "pz": 37.281089957,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -21.776126767,
+                "py": 25.217466857,
+                "pz": -37.281089957,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 68,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -46.52268279,
+                "py": 17.954754234,
+                "pz": -3.6423600051,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 46.52268279,
+                "py": -17.954754234,
+                "pz": 3.6423600051,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 69,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 27.466206319,
+                "py": -41.538572838,
+                "pz": -4.4893737954,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -27.466206319,
+                "py": 41.538572838,
+                "pz": 4.4893737954,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 70,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 32.547991012,
+                "py": -33.699833637,
+                "pz": 17.462803151,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -32.547991012,
+                "py": 33.699833637,
+                "pz": -17.462803151,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 71,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 35.438613746,
+                "py": 5.4066939974,
+                "pz": 34.855018516,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -35.438613746,
+                "py": -5.4066939974,
+                "pz": -34.855018516,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 72,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 29.4802315,
+                "py": -7.6532786557,
+                "pz": -39.652783969,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -29.4802315,
+                "py": 7.6532786557,
+                "pz": 39.652783969,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 73,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -21.377742596,
+                "py": 6.4787529676,
+                "pz": 44.732738363,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 21.377742596,
+                "py": -6.4787529676,
+                "pz": -44.732738363,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 74,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 16.52779767,
+                "py": 0.11743709917,
+                "pz": 47.189173681,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -16.52779767,
+                "py": -0.11743709917,
+                "pz": -47.189173681,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 75,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 37.234894878,
+                "py": 1.619439214,
+                "pz": -33.330766869,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -37.234894878,
+                "py": -1.619439214,
+                "pz": 33.330766869,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 76,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -21.037475052,
+                "py": 42.32693747,
+                "pz": 16.305060805,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 21.037475052,
+                "py": -42.32693747,
+                "pz": -16.305060805,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 77,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -19.449698081,
+                "py": 8.9495870406,
+                "pz": 45.184224419,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 19.449698081,
+                "py": -8.9495870406,
+                "pz": -45.184224419,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 78,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -19.905788977,
+                "py": -43.087112165,
+                "pz": 15.724513679,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 19.905788977,
+                "py": 43.087112165,
+                "pz": -15.724513679,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 79,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 29.144238219,
+                "py": -22.680156379,
+                "pz": 33.707920216,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -29.144238219,
+                "py": 22.680156379,
+                "pz": -33.707920216,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 80,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 45.847013401,
+                "py": -1.7332897155,
+                "pz": 19.875791028,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -45.847013401,
+                "py": 1.7332897155,
+                "pz": -19.875791028,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 81,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -24.068229687,
+                "py": 4.8148823356,
+                "pz": 43.560730341,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 24.068229687,
+                "py": -4.8148823356,
+                "pz": -43.560730341,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 82,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -20.449547905,
+                "py": 5.5458672183,
+                "pz": 45.288622713,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 20.449547905,
+                "py": -5.5458672183,
+                "pz": -45.288622713,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 83,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 11.621782777,
+                "py": -17.845664758,
+                "pz": 45.237886936,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -11.621782777,
+                "py": 17.845664758,
+                "pz": -45.237886936,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 84,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -5.2164477337,
+                "py": -12.3756684,
+                "pz": -48.16255293,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 5.2164477337,
+                "py": 12.3756684,
+                "pz": 48.16255293,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 85,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 45.765504128,
+                "py": -17.787549405,
+                "pz": 9.4404299727,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -45.765504128,
+                "py": 17.787549405,
+                "pz": -9.4404299727,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 86,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -0.36706772876,
+                "py": 27.226620971,
+                "pz": 41.935383291,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 0.36706772876,
+                "py": -27.226620971,
+                "pz": -41.935383291,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 87,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -14.997959532,
+                "py": 30.830311811,
+                "pz": 36.394410058,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 14.997959532,
+                "py": -30.830311811,
+                "pz": -36.394410058,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 88,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 38.84722731,
+                "py": -2.2080515439,
+                "pz": 31.400914616,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -38.84722731,
+                "py": 2.2080515439,
+                "pz": -31.400914616,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 89,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -45.591836534,
+                "py": 7.1272441827,
+                "pz": 19.250631985,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 45.591836534,
+                "py": -7.1272441827,
+                "pz": -19.250631985,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 90,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 13.835004916,
+                "py": -43.757147147,
+                "pz": 19.847032839,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -13.835004916,
+                "py": 43.757147147,
+                "pz": -19.847032839,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 91,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 47.315498585,
+                "py": 7.7975798603,
+                "pz": 14.157730821,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -47.315498585,
+                "py": -7.7975798603,
+                "pz": -14.157730821,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 92,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 25.695592749,
+                "py": 40.825846117,
+                "pz": -13.152444719,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -25.695592749,
+                "py": -40.825846117,
+                "pz": 13.152444719,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 93,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 34.927744523,
+                "py": 2.1550657844,
+                "pz": -35.712859785,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -34.927744523,
+                "py": -2.1550657844,
+                "pz": 35.712859785,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 94,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -35.254209904,
+                "py": 18.947284218,
+                "pz": 29.969002399,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 35.254209904,
+                "py": -18.947284218,
+                "pz": -29.969002399,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 95,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 23.735741749,
+                "py": -43.495379507,
+                "pz": 6.690779114,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -23.735741749,
+                "py": 43.495379507,
+                "pz": -6.690779114,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 96,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -0.93046293892,
+                "py": -30.94935265,
+                "pz": 39.259034747,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 0.93046293892,
+                "py": 30.94935265,
+                "pz": -39.259034747,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 97,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -8.5662633774,
+                "py": -42.984720627,
+                "pz": -24.061025007,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 8.5662633774,
+                "py": 42.984720627,
+                "pz": 24.061025007,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 98,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 42.300557353,
+                "py": 17.798328329,
+                "pz": 19.846469619,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -42.300557353,
+                "py": -17.798328329,
+                "pz": -19.846469619,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 99,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": -49.152540844,
+                "py": 0.43317813836,
+                "pz": -9.1564231698,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": 49.152540844,
+                "py": -0.43317813836,
+                "pz": 9.1564231698,
+                "energy": 50.0
+              }
+            ]
+          },
+          {
+            "event_id": 100,
+            "max_four_momentum_residual": 0.0,
+            "muons": [
+              {
+                "pdg_id": -13,
+                "px": 4.5010124526,
+                "py": 44.150198817,
+                "pz": 23.03260366,
+                "energy": 50.0
+              },
+              {
+                "pdg_id": 13,
+                "px": -4.5010124526,
+                "py": -44.150198817,
+                "pz": -23.03260366,
+                "energy": 50.0
+              }
+            ]
+          }
+        ],
+        "max_four_momentum_residual": 0.0,
+        "lhe_sha256": "6c29bdfe6f6cad494ee5a3d1b02f386c21737cee58e86cb8f570a9fb608b12f9"
+      },
+      "validation": {
+        "method": "madgraph_lhe_readback_v1",
+        "passed": true,
+        "events_checked": 100,
+        "cross_section_pb": 51.3983,
+        "max_four_momentum_residual": 0.0,
+        "lhe_sha256_verified": true
+      },
+      "execution_time_s": 6.802846,
+      "memory_id": 3
+    },
+    "pythia_regression": {
+      "status": "success",
+      "task": "pythia_pp_collision",
+      "parameters": {
+        "inputs": {
+          "events": 10,
+          "energy_gev": 7000,
+          "seed": 42
+        }
+      },
+      "result": {
+        "instrument": "PYTHIA 8",
+        "process": "pp_non_diffractive",
+        "request": {
+          "events": 10,
+          "energy_gev": 7000,
+          "seed": 42
+        },
+        "event_summaries": [
+          {
+            "event_id": 1,
+            "multiplicity": 79,
+            "energy": 7000.000000564925,
+            "px": -6.340578409536057e-11,
+            "py": -6.085413423173591e-12,
+            "pz": 5.64926972670271e-07,
+            "charge": 2.0
+          },
+          {
+            "event_id": 2,
+            "multiplicity": 83,
+            "energy": 6999.999999962837,
+            "px": -2.7129609322940063e-12,
+            "py": -5.3962325059775385e-12,
+            "pz": 3.7162875683033336e-08,
+            "charge": 2.0
+          },
+          {
+            "event_id": 3,
+            "multiplicity": 98,
+            "energy": 6999.999999999999,
+            "px": 2.9177962129756096e-13,
+            "py": -1.3779775931421767e-14,
+            "pz": -2.1641716196896255e-12,
+            "charge": 2.0
+          },
+          {
+            "event_id": 4,
+            "multiplicity": 169,
+            "energy": 7000.000000002542,
+            "px": 1.3585205876909257e-11,
+            "py": 1.0787711002269162e-11,
+            "pz": 3.304178451679629e-09,
+            "charge": 2.0
+          },
+          {
+            "event_id": 5,
+            "multiplicity": 115,
+            "energy": 6999.999999999997,
+            "px": -4.002371351008449e-13,
+            "py": 2.671925181108037e-13,
+            "pz": 2.8339067204008472e-12,
+            "charge": 2.0
+          },
+          {
+            "event_id": 6,
+            "multiplicity": 61,
+            "energy": 7000.000000211556,
+            "px": -8.000339846679638e-08,
+            "py": 7.42890900913562e-08,
+            "pz": 2.0664750513543773e-07,
+            "charge": 2.0
+          },
+          {
+            "event_id": 7,
+            "multiplicity": 169,
+            "energy": 6999.999999994663,
+            "px": -3.835985999331437e-12,
+            "py": -9.937655733038842e-12,
+            "pz": -5.3183358619812715e-09,
+            "charge": 2.0
+          },
+          {
+            "event_id": 8,
+            "multiplicity": 94,
+            "energy": 6999.999999999992,
+            "px": 3.147520221888356e-13,
+            "py": 4.702089412278454e-13,
+            "pz": 7.281439340367513e-12,
+            "charge": 2.0
+          },
+          {
+            "event_id": 9,
+            "multiplicity": 129,
+            "energy": 6999.99999999667,
+            "px": -2.5574816570061998e-11,
+            "py": -1.598098736677045e-11,
+            "pz": -3.3336771902009454e-09,
+            "charge": 2.0
+          },
+          {
+            "event_id": 10,
+            "multiplicity": 161,
+            "energy": 6999.99999999999,
+            "px": 2.7370608383925354e-11,
+            "py": 1.0704805097905279e-12,
+            "pz": 3.516304782069657e-10,
+            "charge": 2.0
+          }
+        ]
+      },
+      "validation": {
+        "method": "pp_final_state_conservation_v1",
+        "passed": true,
+        "events_checked": 10,
+        "max_energy_residual_gev": 5.649253580486402e-07,
+        "max_momentum_residual_gev_c": 5.649269762612889e-07,
+        "max_charge_residual_e": 0.0
+      },
+      "execution_time_s": 0.676142,
+      "memory_id": 4
+    }
+  }
+}
