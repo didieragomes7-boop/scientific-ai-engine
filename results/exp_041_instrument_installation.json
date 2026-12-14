@@ -1,0 +1,49 @@
+{
+  "experiment": "EXP 041",
+  "timestamp": "2026-12-14T22:21:47.689328+00:00",
+  "baseline_release": "v1.0.0",
+  "installed_instruments": {
+    "pythia8": "8.318",
+    "root": "6.40.04",
+    "geant4": "11.4.3",
+    "madgraph": "version = 3.8.1\ndate = 2026-10-09",
+    "cernopendata_client": "1.0.2",
+    "qiskit_ibm_runtime": "0.52.1"
+  },
+  "madgraph_commit": "a5b17913ef0b6e1c872016f94d0fb610207dab47",
+  "initial_checks": {
+    "evidence_type": "transcribed_terminal_observations",
+    "pythia_successful_events": 10,
+    "pythia_energy_gev": 7000,
+    "pythia_seed": 42,
+    "pythia_final_multiplicities": [
+      79,
+      83,
+      98,
+      169,
+      115,
+      61,
+      169,
+      94,
+      129,
+      161
+    ],
+    "root_histogram_entries": 5,
+    "root_histogram_mean": 30,
+    "geant4_datasets_present": 12,
+    "madgraph_generated_diagrams": 2,
+    "ibm_runtime_import_passed": true,
+    "cern_http_status_codes": [
+      502,
+      502,
+      502,
+      502,
+      502
+    ],
+    "cern_dataset_downloaded": false
+  },
+  "instrument_installation_complete": true,
+  "initial_qualification_complete": false,
+  "engine_integration_complete": false,
+  "physical_qpu_execution_performed": false
+}
