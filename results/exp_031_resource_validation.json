@@ -1,0 +1,283 @@
+{
+    "experiment": "EXP 031-C",
+    "timestamp": "2026-12-14T09:34:27.287112+00:00",
+    "runtime_probe_sha256": "56b66ccbfc8e14eb54765d1009d8c02ce74877d064818f1803e2418178fae021",
+    "permanent_tests_passed": 447,
+    "live_resources": {
+        "gpu_name": "NVIDIA GeForce RTX 3060 Ti",
+        "gpu_total_mib": 8192,
+        "gpu_free_mib": 7207,
+        "host_available_mib": 7251,
+        "runtime_version": "0.17.7",
+        "loaded_models": []
+    },
+    "live_inference_preflight": {
+        "schema_version": 1,
+        "policy_method": "sequential_local_inference_v1",
+        "status": "eligible",
+        "reasons": [],
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "context_length": 4096,
+        "observed_model_vram_mib": 3407,
+        "extra_margin_mib": 512,
+        "gpu_reserve_mib": 1639,
+        "required_free_vram_mib": 5558,
+        "available_free_vram_mib": 7207,
+        "minimum_host_available_mib": 3072,
+        "host_available_mib": 7251,
+        "loaded_models": [],
+        "memory_reserved": false,
+        "concurrent_execution_qualified": false,
+        "fresh_resource_check_required": true
+    },
+    "controlled_cases": [
+        {
+            "case": "reference_resources",
+            "expected_status": "eligible",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "eligible",
+                "reasons": [],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 7326,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "exact_vram_boundary",
+            "expected_status": "eligible",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "eligible",
+                "reasons": [],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 5558,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "insufficient_vram",
+            "expected_status": "blocked",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "blocked",
+                "reasons": [
+                    "insufficient_free_vram"
+                ],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 5557,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "insufficient_host_ram",
+            "expected_status": "blocked",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "blocked",
+                "reasons": [
+                    "insufficient_available_host_ram"
+                ],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 7326,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 3071,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "resident_model",
+            "expected_status": "blocked",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "blocked",
+                "reasons": [
+                    "model_already_resident"
+                ],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 7326,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [
+                    "qwen2.5:7b"
+                ],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "unqualified_context",
+            "expected_status": "blocked",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "blocked",
+                "reasons": [
+                    "unqualified_context_length"
+                ],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 8192,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 7326,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "unqualified_digest",
+            "expected_status": "blocked",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "blocked",
+                "reasons": [
+                    "unqualified_model_digest"
+                ],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 7326,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        },
+        {
+            "case": "unqualified_runtime",
+            "expected_status": "blocked",
+            "decision": {
+                "schema_version": 1,
+                "policy_method": "sequential_local_inference_v1",
+                "status": "blocked",
+                "reasons": [
+                    "unqualified_runtime"
+                ],
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                "context_length": 4096,
+                "observed_model_vram_mib": 3407,
+                "extra_margin_mib": 512,
+                "gpu_reserve_mib": 1639,
+                "required_free_vram_mib": 5558,
+                "available_free_vram_mib": 7326,
+                "minimum_host_available_mib": 3072,
+                "host_available_mib": 7000,
+                "loaded_models": [],
+                "memory_reserved": false,
+                "concurrent_execution_qualified": false,
+                "fresh_resource_check_required": true
+            },
+            "passed": true
+        }
+    ],
+    "validated_resource_cases": 8,
+    "scientific_handoff": {
+        "idle": {
+            "schema_version": 1,
+            "policy_method": "sequential_local_inference_v1",
+            "status": "eligible",
+            "reasons": [],
+            "inference_models_idle": true,
+            "scientific_resource_check_required": true,
+            "scientific_execution_authorized": false,
+            "memory_reserved": false
+        },
+        "resident_model": {
+            "schema_version": 1,
+            "policy_method": "sequential_local_inference_v1",
+            "status": "blocked",
+            "reasons": [
+                "model_still_resident"
+            ],
+            "inference_models_idle": false,
+            "scientific_resource_check_required": true,
+            "scientific_execution_authorized": false,
+            "memory_reserved": false
+        }
+    },
+    "scientific_handoff_cases": 2,
+    "inference_executed": false,
+    "scientific_calculation_executed": false,
+    "memory_reserved": false,
+    "concurrent_execution_qualified": false,
+    "production_memories_preserved": true,
+    "reference_probe_preserved": true,
+    "resource_validation_passed": true
+}

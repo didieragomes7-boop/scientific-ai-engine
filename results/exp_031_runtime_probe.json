@@ -1,0 +1,114 @@
+{
+    "experiment": "EXP 031-B",
+    "timestamp": "2026-12-14T09:30:30.521030+00:00",
+    "runtime": "ollama",
+    "runtime_version": "0.17.7",
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_size_bytes": 2497293803,
+    "model_details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+            "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+    },
+    "context_length_requested": 4096,
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "gpu_before": {
+        "name": "NVIDIA GeForce RTX 3060 Ti",
+        "total_mib": 8192,
+        "used_mib": 699,
+        "free_mib": 7326
+    },
+    "gpu_loaded": {
+        "name": "NVIDIA GeForce RTX 3060 Ti",
+        "total_mib": 8192,
+        "used_mib": 3994,
+        "free_mib": 4031
+    },
+    "gpu_after_unload": {
+        "name": "NVIDIA GeForce RTX 3060 Ti",
+        "total_mib": 8192,
+        "used_mib": 726,
+        "free_mib": 7299
+    },
+    "model_memory_bytes": 3571659904,
+    "model_vram_bytes": 3571659904,
+    "inference_cases": [
+        {
+            "case": "english_arithmetic",
+            "prompt": "Calculate 7 times 8. Return only a JSON object with the integer field answer.",
+            "expected_answer": 56,
+            "response": {
+                "answer": 56
+            },
+            "elapsed_seconds": 48.20335662201978,
+            "generated_tokens": 8,
+            "generation_tokens_per_second": 31.612268696191176,
+            "load_duration_ns": 47757399000,
+            "passed": true
+        },
+        {
+            "case": "french_linear_algebra",
+            "prompt": "Calcule le produit scalaire des vecteurs (2, 1) et (3, 4). Retourne uniquement un objet JSON avec le champ entier answer.",
+            "expected_answer": 10,
+            "response": {
+                "answer": 10
+            },
+            "elapsed_seconds": 0.3832462299615145,
+            "generated_tokens": 8,
+            "generation_tokens_per_second": 106.57672443737947,
+            "load_duration_ns": 132478953,
+            "passed": true
+        }
+    ],
+    "validated_cases": 2,
+    "model_unloaded": true,
+    "scientific_gpu_smoke_test": {
+        "task": "bell_state",
+        "device": "GPU",
+        "qubits": 2,
+        "shots": 1024,
+        "counts": {
+            "00": 526,
+            "11": 498
+        },
+        "passed": true
+    },
+    "production_memories_preserved": true,
+    "fingerprint_verified": true,
+    "runtime_probe_passed": true
+}
