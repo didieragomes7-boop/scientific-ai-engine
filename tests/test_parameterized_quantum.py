@@ -1,7 +1,11 @@
 import math
 import unittest
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
+from memory.scientific_memory import ScientificMemory
 from core.engine import ScientificEngine
 from modules.quantum.circuit_factory import CircuitFactory
 from validation.scientific_validator import ScientificValidator
@@ -136,7 +140,22 @@ class TestParameterizedQuantum(unittest.TestCase):
 
     def test_memory_refusal(self):
 
-        engine = ScientificEngine()
+        directory = self.enterContext(
+            TemporaryDirectory()
+        )
+
+        memory = ScientificMemory(
+            db_path=Path(directory) / "scientific_memory.db"
+        )
+
+        with patch(
+            "core.engine.ScientificMemory",
+            return_value=memory
+        ):
+
+            engine = ScientificEngine()
+
+        self.assertIs(engine.memory, memory)
 
         with patch.object(
             engine.resource_manager,
