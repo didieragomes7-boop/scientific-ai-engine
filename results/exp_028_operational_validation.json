@@ -1,0 +1,460 @@
+{
+    "experiment": "EXP 028-C",
+    "timestamp": "2026-12-14T07:43:43.010929+00:00",
+    "data_origin": "synthetic_test_fixtures",
+    "source_verified": false,
+    "network_accessed": false,
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "ranking_method": "lexical_coverage_weighted_v1",
+    "cases": [
+        {
+            "case": "all_terms",
+            "query": {
+                "text": "Quantum Entanglement",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ],
+                [
+                    "quantum_simulation",
+                    11
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ],
+                [
+                    "quantum_simulation",
+                    11
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 1.1837479542009532,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "any_terms",
+            "query": {
+                "text": "quantum entanglement",
+                "match_mode": "any",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ],
+                [
+                    "quantum_simulation",
+                    11
+                ],
+                [
+                    "quantum_basics",
+                    8
+                ],
+                [
+                    "qcd_reference",
+                    5
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ],
+                [
+                    "quantum_simulation",
+                    11
+                ],
+                [
+                    "quantum_basics",
+                    8
+                ],
+                [
+                    "qcd_reference",
+                    5
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 0.761695031542331,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "source_filter",
+            "query": {
+                "text": "quantum entanglement",
+                "match_mode": "all",
+                "source_type": "research_paper",
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 0.6115830037742853,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "result_limit",
+            "query": {
+                "text": "quantum entanglement",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 1
+            },
+            "expected_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ],
+                [
+                    "quantum_simulation",
+                    11
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "quantum_entanglement",
+                    16
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 0.5,
+            "elapsed_ms": 0.7280459976755083,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "unicode",
+            "query": {
+                "text": "ÉNERGIE λ",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "optical_reference",
+                    6
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "optical_reference",
+                    6
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 0.8328630356118083,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "mathematics",
+            "query": {
+                "text": "linear regression",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "linear_regression",
+                    10
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "linear_regression",
+                    10
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 0.710311986040324,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "deterministic_tie",
+            "query": {
+                "text": "photon",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "photon_reference_a",
+                    5
+                ],
+                [
+                    "photon_reference_b",
+                    5
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "photon_reference_a",
+                    5
+                ],
+                [
+                    "photon_reference_b",
+                    5
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 0.7113239844329655,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "whole_token_boundary",
+            "query": {
+                "text": "photonic",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [],
+            "observed_matches": [],
+            "precision_at_returned": null,
+            "recall_at_returned": null,
+            "elapsed_ms": 0.6874799728393555,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "no_match",
+            "query": {
+                "text": "cosmology",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [],
+            "observed_matches": [],
+            "precision_at_returned": null,
+            "recall_at_returned": null,
+            "elapsed_ms": 0.6671369774267077,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        },
+        {
+            "case": "particle_physics",
+            "query": {
+                "text": "quark gluon plasma",
+                "match_mode": "all",
+                "source_type": null,
+                "limit": 5
+            },
+            "expected_matches": [
+                [
+                    "qcd_reference",
+                    9
+                ]
+            ],
+            "observed_matches": [
+                [
+                    "qcd_reference",
+                    9
+                ]
+            ],
+            "precision_at_returned": 1.0,
+            "recall_at_returned": 1.0,
+            "elapsed_ms": 0.7295590476132929,
+            "deterministic": true,
+            "provenance_verified": true,
+            "passed": true
+        }
+    ],
+    "reference_corpus": [
+        {
+            "schema_version": 1,
+            "document_id": "quantum_entanglement",
+            "title": "Quantum Entanglement",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/quantum_entanglement",
+            "source_type": "research_paper",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic quantum entanglement states."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "quantum_simulation",
+            "title": "Quantum Simulation",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/quantum_simulation",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic quantum simulation and entanglement."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "quantum_basics",
+            "title": "Quantum Basics",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/quantum_basics",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic quantum states."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "qcd_reference",
+            "title": "Quantum Chromodynamics",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/qcd_reference",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic quark gluon plasma."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "optical_reference",
+            "title": "Optical Systems",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/optical_reference",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic énergie λ."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "linear_regression",
+            "title": "Linear Regression",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/linear_regression",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic residual variance."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "photon_reference_b",
+            "title": "Photon",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/photon_reference_b",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic optical reference."
+        },
+        {
+            "schema_version": 1,
+            "document_id": "photon_reference_a",
+            "title": "Photon",
+            "publisher": "Synthetic test institution",
+            "source_url": "https://science.example/photon_reference_a",
+            "source_type": "documentation",
+            "published_on": null,
+            "retrieved_on": "2026-12-14",
+            "content_kind": "summary",
+            "content": "Synthetic optical reference."
+        }
+    ],
+    "reference_database_read_only": true,
+    "reference_database_integrity": "ok",
+    "corruption_check": {
+        "detected": true,
+        "corrupted_document": "optical_reference",
+        "outside_requested_source_type": true,
+        "reason": "Knowledge document checksum mismatch"
+    },
+    "capacity": {
+        "tested_documents": 1024,
+        "matched_documents": 1024,
+        "returned_documents": 20,
+        "import_time_s": 3.7327159579726867,
+        "search_time_ms": 73.00219195894897,
+        "database_size_bytes": 561152,
+        "document_size_class": "short_synthetic_documents",
+        "deterministic": true,
+        "read_only_verified": true,
+        "overflow_documents": 1025,
+        "overflow_rejected": true,
+        "overflow_reason": "Knowledge corpus exceeds search capacity",
+        "sqlite_integrity": "ok"
+    },
+    "production_memories_unchanged": true,
+    "fingerprint_verified": true,
+    "previous_evidence_unchanged": true,
+    "validated_cases": 10,
+    "exact_ranking_accuracy": 1.0,
+    "operational_validation_passed": true
+}
