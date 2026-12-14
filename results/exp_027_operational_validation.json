@@ -1,0 +1,789 @@
+{
+    "experiment": "EXP 027-C",
+    "timestamp": "2026-12-14T00:24:09.835706+00:00",
+    "data_origin": "synthetic_test_fixtures",
+    "source_verified": false,
+    "source_authenticity_claimed": false,
+    "network_accessed": false,
+    "system_fingerprint": {
+        "configuration": {
+            "schema_version": "1.0",
+            "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+            "architecture": "x86_64",
+            "cpu": {
+                "model": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+                "physical_cores": 6,
+                "logical_cores": 12
+            },
+            "ram_total_bytes": 8240975872,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "memory_mib": 8192,
+                    "driver": "610.88"
+                }
+            ],
+            "software": {
+                "python": "3.12.3",
+                "qiskit": "2.6.3",
+                "qiskit_aer": null,
+                "qiskit_aer_gpu": "0.18.4",
+                "numpy": "2.5.5",
+                "scipy": "1.18.1"
+            }
+        },
+        "sha256": "0bc3ef493bc71bf75ccd55380bcef6245f18279b41815ab166a53a351a135fe9"
+    },
+    "documents": [
+        {
+            "document": {
+                "schema_version": 1,
+                "document_id": "synthetic_reference",
+                "title": "Synthetic scientific reference",
+                "publisher": "Synthetic test fixture",
+                "source_url": "https://science.example/reference",
+                "source_type": "documentation",
+                "published_on": null,
+                "retrieved_on": "2026-12-14",
+                "content_kind": "summary",
+                "content": "Synthetic document for knowledge contract testing. No authentic scientific source is claimed."
+            },
+            "receipt": {
+                "status": "stored",
+                "document_id": "synthetic_reference",
+                "document_sha256": "5482f9c61e44be78bebc19744f6cc368e7f1f3ad3b2cf70254ae3555dc5fc7dc",
+                "content_sha256": "746f3509cd541f79d3546a9a52219b78809306f6a9058f64044e794d3893b94e"
+            }
+        },
+        {
+            "document": {
+                "schema_version": 1,
+                "document_id": "synthetic_second_source",
+                "title": "Synthetic scientific reference",
+                "publisher": "Second synthetic institution",
+                "source_url": "https://other.example/reference",
+                "source_type": "institutional_reference",
+                "published_on": null,
+                "retrieved_on": "2026-12-14",
+                "content_kind": "summary",
+                "content": "Synthetic document for knowledge contract testing. No authentic scientific source is claimed."
+            },
+            "receipt": {
+                "status": "stored",
+                "document_id": "synthetic_second_source",
+                "document_sha256": "dd6d91886e86c1618d278b9a3de940b8ce49336cd394474671ecba38b70b22dc",
+                "content_sha256": "746f3509cd541f79d3546a9a52219b78809306f6a9058f64044e794d3893b94e"
+            }
+        },
+        {
+            "document": {
+                "schema_version": 1,
+                "document_id": "synthetic_unicode",
+                "title": "Référence scientifique synthétique",
+                "publisher": "Synthetic test fixture",
+                "source_url": "https://science.example/reference",
+                "source_type": "research_paper",
+                "published_on": "2026-01-01",
+                "retrieved_on": "2026-12-14",
+                "content_kind": "summary",
+                "content": "Document fictif de validation logicielle.\nSymboles : λ, μ, ψ, Δ, ∫ et ℏ.\nAucune publication réelle n'est revendiquée."
+            },
+            "receipt": {
+                "status": "stored",
+                "document_id": "synthetic_unicode",
+                "document_sha256": "a6a45421036ed75e4c39b219524ed340dc173a23d8a9bea946893e1f6d870317",
+                "content_sha256": "030bf3730e5b9f5ba0d726cac1eb2b147996788938d155cf4709ce047f7de13e"
+            }
+        },
+        {
+            "document": {
+                "schema_version": 1,
+                "document_id": "synthetic_reference_v2",
+                "title": "Synthetic scientific reference",
+                "publisher": "Synthetic test fixture",
+                "source_url": "https://science.example/reference",
+                "source_type": "documentation",
+                "published_on": null,
+                "retrieved_on": "2026-12-14",
+                "content_kind": "summary",
+                "content": "Revised synthetic document. The original document must remain unchanged."
+            },
+            "receipt": {
+                "status": "stored",
+                "document_id": "synthetic_reference_v2",
+                "document_sha256": "54d32fa2019657dcf338781a61aca3608686521219cf911e796208bc4ba2755e",
+                "content_sha256": "3248ad44d7215e6161e0d68df63f32ef7bad6c5e587d648a6b2daff106c0bb4c"
+            }
+        }
+    ],
+    "corruption_checks": [
+        {
+            "field": "payload",
+            "detected": true,
+            "reason": "Knowledge document checksum mismatch"
+        },
+        {
+            "field": "content_sha256",
+            "detected": true,
+            "reason": "Knowledge content checksum mismatch"
+        }
+    ],
+    "idempotent_imports": 4,
+    "retrieved_documents": 4,
+    "distinct_provenance_preserved": true,
+    "unicode_preserved": true,
+    "separate_revision_preserved": true,
+    "read_only_retrieval": true,
+    "original_fingerprint_preserved": true,
+    "identifier_conflict_rejected": true,
+    "knowledge_integrity": {
+        "integrity": "ok",
+        "foreign_key_errors": 0
+    },
+    "performance_memory": {
+        "schema_version": 1,
+        "profiles": 3,
+        "entries": 28,
+        "integrity": "ok",
+        "foreign_key_errors": 0
+    },
+    "catalog": {
+        "schema_version": 2,
+        "module_count": 5,
+        "task_count": 15,
+        "modules": [
+            {
+                "name": "data_analysis",
+                "description": "Scientific measurement and data analysis",
+                "tasks": [
+                    {
+                        "name": "descriptive_statistics",
+                        "description": "Compute descriptive sample statistics",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "values"
+                        ]
+                    },
+                    {
+                        "name": "linear_regression",
+                        "description": "Fit and validate a linear regression model",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "x",
+                            "y"
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "infrastructure",
+                "description": "Computational resource assessment",
+                "tasks": [
+                    {
+                        "name": "resource_scan",
+                        "description": "Inspect available hardware resources",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": []
+                    }
+                ]
+            },
+            {
+                "name": "mathematics",
+                "description": "Scientific numerical and symbolic computation",
+                "tasks": [
+                    {
+                        "name": "matrix_multiply",
+                        "description": "Multiply two real matrices",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "name": "linear_solve",
+                        "description": "Solve a real linear system",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "name": "polynomial_integrate",
+                        "description": "Numerically integrate a real polynomial",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients",
+                            "lower",
+                            "upper"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_differentiate",
+                        "description": "Differentiate a polynomial exactly",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_integrate",
+                        "description": "Compute an exact polynomial primitive",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_simplify",
+                        "description": "Collect polynomial terms exactly",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "terms"
+                        ]
+                    },
+                    {
+                        "name": "symbolic_solve",
+                        "description": "Solve linear and quadratic real equations",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": [
+                            "coefficients"
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "memory",
+                "description": "Scientific experiment history",
+                "tasks": [
+                    {
+                        "name": "history",
+                        "description": "Retrieve stored scientific experiments",
+                        "supports_planning": false,
+                        "default_qubits": null,
+                        "input_names": []
+                    }
+                ]
+            },
+            {
+                "name": "quantum",
+                "description": "Quantum circuit simulation with Qiskit Aer",
+                "tasks": [
+                    {
+                        "name": "bell_state",
+                        "description": "Bell state simulation",
+                        "supports_planning": true,
+                        "default_qubits": 2,
+                        "input_names": []
+                    },
+                    {
+                        "name": "superposition",
+                        "description": "Uniform quantum superposition",
+                        "supports_planning": true,
+                        "default_qubits": 1,
+                        "input_names": []
+                    },
+                    {
+                        "name": "ghz",
+                        "description": "GHZ state simulation",
+                        "supports_planning": true,
+                        "default_qubits": 3,
+                        "input_names": []
+                    },
+                    {
+                        "name": "rotation",
+                        "description": "Single-qubit Ry rotation",
+                        "supports_planning": true,
+                        "default_qubits": 1,
+                        "input_names": []
+                    }
+                ]
+            }
+        ]
+    },
+    "workflow_regression": {
+        "schema_version": 1,
+        "run_id": "b4920ac2026a432897ca828d412f2613",
+        "workflow_id": "scientific_dataflow",
+        "workflow_fingerprint": "7eb6ece80b7b46966cc0111ef74c271aede5ee2f0bd456c3381ee822f92c29c0",
+        "workflow": {
+            "schema_version": 1,
+            "workflow_id": "scientific_dataflow",
+            "steps": [
+                {
+                    "id": "matrix",
+                    "task": "matrix_multiply",
+                    "inputs": {
+                        "a": [
+                            [
+                                1
+                            ]
+                        ],
+                        "b": [
+                            [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "id": "regression",
+                    "task": "linear_regression",
+                    "inputs": {
+                        "x": {
+                            "$ref": {
+                                "path": [
+                                    "matrix",
+                                    0
+                                ],
+                                "step": "matrix"
+                            }
+                        },
+                        "y": [
+                            1,
+                            3,
+                            4,
+                            7,
+                            10
+                        ]
+                    }
+                },
+                {
+                    "id": "residual_analysis",
+                    "task": "descriptive_statistics",
+                    "inputs": {
+                        "values": {
+                            "$ref": {
+                                "path": [
+                                    "metrics",
+                                    "residuals"
+                                ],
+                                "step": "regression"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "started_at": "2026-12-14T00:24:09.911905+00:00",
+        "status": "success",
+        "total_steps": 3,
+        "attempted_steps": 3,
+        "completed_steps": 3,
+        "skipped_steps": 0,
+        "steps": [
+            {
+                "step_id": "matrix",
+                "module": "mathematics",
+                "task": "matrix_multiply",
+                "resolved_inputs": {
+                    "a": [
+                        [
+                            1
+                        ]
+                    ],
+                    "b": [
+                        [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4
+                        ]
+                    ]
+                },
+                "record": {
+                    "status": "success",
+                    "task": "matrix_multiply",
+                    "parameters": {
+                        "inputs": {
+                            "a": [
+                                [
+                                    1
+                                ]
+                            ],
+                            "b": [
+                                [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "matrix_multiply",
+                        "backend": "numpy",
+                        "device": "CPU",
+                        "precision": "float64",
+                        "shape_a": [
+                            1,
+                            1
+                        ],
+                        "shape_b": [
+                            1,
+                            5
+                        ],
+                        "shape_result": [
+                            1,
+                            5
+                        ],
+                        "matrix": [
+                            [
+                                0.0,
+                                1.0,
+                                2.0,
+                                3.0,
+                                4.0
+                            ]
+                        ]
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "python_fsum_reference",
+                        "checked_elements": 5,
+                        "relative_tolerance": 1e-12,
+                        "maximum_absolute_error": 0.0,
+                        "maximum_normalized_error": 0.0
+                    },
+                    "execution_time_s": 0.000113,
+                    "memory_id": 1
+                },
+                "status": "success"
+            },
+            {
+                "step_id": "regression",
+                "module": "data_analysis",
+                "task": "linear_regression",
+                "resolved_inputs": {
+                    "x": [
+                        0.0,
+                        1.0,
+                        2.0,
+                        3.0,
+                        4.0
+                    ],
+                    "y": [
+                        1,
+                        3,
+                        4,
+                        7,
+                        10
+                    ]
+                },
+                "record": {
+                    "status": "success",
+                    "task": "linear_regression",
+                    "parameters": {
+                        "inputs": {
+                            "x": [
+                                0.0,
+                                1.0,
+                                2.0,
+                                3.0,
+                                4.0
+                            ],
+                            "y": [
+                                1,
+                                3,
+                                4,
+                                7,
+                                10
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "linear_regression",
+                        "backend": "scipy.stats.linregress",
+                        "backend_version": "1.18.1",
+                        "device": "CPU",
+                        "precision": "float64",
+                        "model": "ordinary_least_squares",
+                        "includes_intercept": true,
+                        "residual_degrees_of_freedom": 3,
+                        "metrics": {
+                            "count": 5,
+                            "slope": 2.2,
+                            "intercept": 0.5999999999999996,
+                            "r_squared": 0.9680000000000002,
+                            "residuals": [
+                                0.40000000000000036,
+                                0.20000000000000018,
+                                -1.0,
+                                -0.20000000000000018,
+                                0.5999999999999996
+                            ],
+                            "residual_sum_squares": 1.6,
+                            "rmse": 0.565685424949238,
+                            "residual_standard_error": 0.7302967433402214
+                        }
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "independent_fraction_least_squares",
+                        "relative_tolerance": 1e-12,
+                        "residual_absolute_tolerance": 9e-12,
+                        "slope_absolute_tolerance": 2.25e-12,
+                        "intercept_absolute_tolerance": 1.9e-11,
+                        "checks": {
+                            "count": true,
+                            "slope": true,
+                            "intercept": true,
+                            "r_squared": true,
+                            "residuals": true,
+                            "residual_sum_squares": true,
+                            "rmse": true,
+                            "residual_standard_error": true
+                        },
+                        "reference_metrics": {
+                            "count": 5,
+                            "slope": 2.2,
+                            "intercept": 0.6,
+                            "r_squared": 0.968,
+                            "residuals": [
+                                0.4,
+                                0.2,
+                                -1.0,
+                                -0.2,
+                                0.6
+                            ],
+                            "residual_sum_squares": 1.6,
+                            "rmse": 0.565685424949238,
+                            "residual_standard_error": 0.7302967433402214
+                        }
+                    },
+                    "execution_time_s": 0.350366,
+                    "memory_id": 2
+                },
+                "status": "success"
+            },
+            {
+                "step_id": "residual_analysis",
+                "module": "data_analysis",
+                "task": "descriptive_statistics",
+                "resolved_inputs": {
+                    "values": [
+                        0.40000000000000036,
+                        0.20000000000000018,
+                        -1.0,
+                        -0.20000000000000018,
+                        0.5999999999999996
+                    ]
+                },
+                "record": {
+                    "status": "success",
+                    "task": "descriptive_statistics",
+                    "parameters": {
+                        "inputs": {
+                            "values": [
+                                0.40000000000000036,
+                                0.20000000000000018,
+                                -1.0,
+                                -0.20000000000000018,
+                                0.5999999999999996
+                            ]
+                        }
+                    },
+                    "result": {
+                        "operation": "descriptive_statistics",
+                        "backend": "numpy",
+                        "backend_version": "2.5.5",
+                        "device": "CPU",
+                        "precision": "float64",
+                        "population_ddof": 0,
+                        "sample_ddof": 1,
+                        "standard_error_assumption": "independent_identically_distributed_samples",
+                        "statistics": {
+                            "count": 5,
+                            "minimum": -1.0,
+                            "maximum": 0.5999999999999996,
+                            "mean": 0.0,
+                            "median": 0.20000000000000018,
+                            "population_variance": 0.32,
+                            "sample_variance": 0.4,
+                            "population_std": 0.565685424949238,
+                            "sample_std": 0.6324555320336759,
+                            "standard_error_mean": 0.282842712474619
+                        }
+                    },
+                    "validation": {
+                        "passed": true,
+                        "method": "independent_fraction_statistics",
+                        "relative_tolerance": 1e-12,
+                        "mean_absolute_tolerance": 1.7763568394002505e-15,
+                        "checked_statistics": 10,
+                        "checks": {
+                            "count": true,
+                            "minimum": true,
+                            "maximum": true,
+                            "mean": true,
+                            "median": true,
+                            "population_variance": true,
+                            "sample_variance": true,
+                            "population_std": true,
+                            "sample_std": true,
+                            "standard_error_mean": true
+                        },
+                        "reference_statistics": {
+                            "count": 5,
+                            "minimum": -1.0,
+                            "maximum": 0.5999999999999996,
+                            "mean": 0.0,
+                            "median": 0.20000000000000018,
+                            "population_variance": 0.32,
+                            "sample_variance": 0.4,
+                            "population_std": 0.565685424949238,
+                            "sample_std": 0.6324555320336759,
+                            "standard_error_mean": 0.282842712474619
+                        }
+                    },
+                    "execution_time_s": 0.000793,
+                    "memory_id": 3
+                },
+                "status": "success"
+            }
+        ],
+        "failure": null,
+        "finished_at": "2026-12-14T00:24:10.276122+00:00",
+        "workflow_persistence": {
+            "status": "saved",
+            "run_id": "b4920ac2026a432897ca828d412f2613",
+            "payload_sha256": "74c2ac971ca05455520e2586bf14fc1676b8b273c472c0b1e3925ae23a1af08f",
+            "linked_experiments": 3
+        }
+    },
+    "quantum_regression": {
+        "status": "success",
+        "task": "ghz",
+        "parameters": {
+            "device": "GPU",
+            "qubits": 26,
+            "shots": 4096,
+            "precision": "double"
+        },
+        "scaling_policy": {
+            "policy": "controlled_scaling_v1",
+            "qubits": 26,
+            "required_budget_bytes": 3758096384,
+            "memory_factor": 3,
+            "extra_headroom_bytes": 536870912,
+            "host_budget_feasible": true,
+            "gpu_budget_feasible": true,
+            "CPU": true,
+            "GPU": true,
+            "memory_estimate_only": true
+        },
+        "resources": {
+            "estimate": {
+                "qubits": 26,
+                "precision": "double",
+                "amplitudes": 67108864,
+                "required_bytes": 1073741824,
+                "required_mib": 1024.0,
+                "required_gib": 1.0
+            },
+            "reserve_percent": 20.0,
+            "cpu": {
+                "available_bytes": 7419060224,
+                "budget_bytes": 5935248179,
+                "budget_gib": 5.5276,
+                "memory_feasible": true
+            },
+            "gpu_detected": true,
+            "gpu": [
+                {
+                    "name": "NVIDIA GeForce RTX 3060 Ti",
+                    "available_bytes": 7627341824,
+                    "budget_bytes": 6101873459,
+                    "budget_gib": 5.6828,
+                    "memory_feasible": true
+                }
+            ],
+            "limitation": "Memory estimate only. Simulator overhead and GPU backend compatibility are not verified."
+        },
+        "selected_device": "GPU",
+        "result": {
+            "experiment": "GHZ state",
+            "qubits": 26,
+            "shots": 4096,
+            "device": "GPU",
+            "requested_device": "GPU",
+            "cpu_threads_limit": null,
+            "method": "statevector",
+            "precision": "double",
+            "depth": 27,
+            "operations": {
+                "measure": 26,
+                "cx": 25,
+                "h": 1
+            },
+            "counts": {
+                "00000000000000000000000000": 2022,
+                "11111111111111111111111111": 2074
+            },
+            "probabilities": {
+                "00000000000000000000000000": 0.49365234375,
+                "11111111111111111111111111": 0.50634765625
+            },
+            "correlation_rate": 1.0
+        },
+        "validation": {
+            "passed": true,
+            "checks": {
+                "shot_count": true,
+                "valid_outcomes": true,
+                "nonnegative_counts": true,
+                "valid_probabilities": true,
+                "normalization": true,
+                "probability_consistency": true,
+                "perfect_z_correlation": true,
+                "statistical_agreement": true
+            },
+            "passed_checks": 8,
+            "total_checks": 8,
+            "p_value": 0.4255270718156992,
+            "significance_level": 0.01,
+            "correlation_rate": 1.0,
+            "total_variation_distance": 0.00634765625
+        },
+        "execution_time_s": 0.812608,
+        "memory_id": 4
+    },
+    "scientific_memory_integrity": {
+        "integrity": "ok",
+        "foreign_key_errors": 0
+    },
+    "performance_memory_integrity": {
+        "integrity": "ok",
+        "foreign_key_errors": 0
+    },
+    "memory_isolation_verified": true,
+    "temporary_records": {
+        "knowledge_documents": 4,
+        "performance_profiles": 3,
+        "performance_entries": 28,
+        "scientific_experiments": 4,
+        "archived_workflows": 1
+    },
+    "production_memories_unchanged": true,
+    "fingerprint_verified": true,
+    "previous_evidence_unchanged": true,
+    "operational_validation_passed": true
+}
