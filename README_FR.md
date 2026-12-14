@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.2.0 — Infrastructure experimentale de calcul scientifique**
+**Version 0.3.0 — Architecture scientifique modulaire**
 
 Auteur : Didier Alves Gomes
 
@@ -38,11 +38,43 @@ ni d'une autonomie scientifique.
 - Extension controlee des capacites de calcul.
 - Benchmarks experimentaux reproductibles.
 
+## Capacités scientifiques modulaires
+
+La V0.3.0 introduit cinq modules enregistrés,
+15 tâches enregistrées et neuf tâches orchestrables.
+
+| Module | Tâches enregistrées |
+|---|---:|
+| Calcul quantique | 4 |
+| Calcul mathématique | 7 |
+| Analyse de données scientifiques | 2 |
+| Infrastructure de calcul | 1 |
+| Mémoire scientifique | 1 |
+
+Instruments scientifiques intégrés :
+
+- NumPy : calcul matriciel et statistiques.
+- SciPy : systèmes linéaires, intégration numérique et régression.
+- SymPy : calcul symbolique polynomial exact.
+- Qiskit Aer : simulation quantique CPU et GPU.
+
+Les workflows permettent l'exécution ordonnée,
+la transmission des résultats validés, l'arrêt sur erreur,
+les empreintes déterministes et l'archivage SQLite.
+
 ## Architecture
 
 | Composant | Fonction |
 |---|---|
 | Scientific Engine | Coordination des taches |
+| Module Registry | Capacités scientifiques enregistrées |
+| Module Runtime | Liaisons d'exécution scientifique |
+| Workflow Compiler | Validation structurelle |
+| Workflow Executor | Exécution et transmission des résultats |
+| Workflow CLI | Interface JSON contrôlée |
+| Mathematical Computing | Calcul numérique et symbolique |
+| Data Analysis | Statistiques et régression |
+| Workflow Memory | Rapports globaux et liens scientifiques |
 | Workload Estimator | Estimation mathematique des charges |
 | Execution Planner | Evaluation de la faisabilite |
 | Resource Manager | Evaluation des ressources |
@@ -154,6 +186,72 @@ Historique des experiences :
 
     python main.py history
 
+## Interface des tâches modulaires
+
+Consulter les capacités enregistrées :
+
+    python main.py --list-modules
+
+Produit matriciel :
+
+    python main.py matrix_multiply --inputs '{"a":[[1,2]],"b":[[3],[4]]}'
+
+Système linéaire :
+
+    python main.py linear_solve --inputs '{"a":[[2,1],[1,3]],"b":[4,7]}'
+
+Intégration polynomiale exacte :
+
+    python main.py symbolic_integrate --inputs '{"coefficients":[0,0,1]}'
+
+Statistiques descriptives :
+
+    python main.py descriptive_statistics --inputs '{"values":[98,100,102]}'
+
+Régression linéaire :
+
+    python main.py linear_regression --inputs '{"x":[0,1,2,3,4],"y":[1,3,4,7,10]}'
+
+## Workflows scientifiques
+
+Compiler sans déclencher de calcul :
+
+    python main.py --workflow examples/workflows/scientific_dataflow.json --plan
+
+Exécuter et archiver un workflow :
+
+    python main.py --workflow examples/workflows/scientific_dataflow.json
+
+Un workflow comprend entre une et huit étapes.
+
+La taille du fichier JSON est limitée à 128 Kio.
+Les entrées individuelles sont limitées à 64 Kio.
+
+Les références permettent de transmettre les résultats
+validés des étapes précédentes aux étapes suivantes.
+
+La planification n'instancie pas le moteur et ne crée
+aucune base scientifique.
+
+L'exécution retourne un identifiant unique,
+une empreinte déterministe du plan, les résultats
+individuels et un reçu d'archivage.
+
+Codes de retour :
+
+- 0 : planification ou exécution archivée réussie.
+- 1 : échec scientifique ou échec d'archivage.
+- 2 : requête CLI ou contrat invalide.
+
+Récupérer un workflow archivé depuis Python :
+
+    from memory.workflow_memory import WorkflowMemory
+    archive = WorkflowMemory("memory/scientific_memory.db")
+    report = archive.load(run_id)
+
+Utiliser un identifiant retourné par une exécution archivée.
+Le schéma d'archivage doit déjà exister.
+
 ## Limites de calcul
 
 La limite de base est de 20 qubits.
@@ -180,7 +278,7 @@ de simulation de tous les circuits de 26 qubits.
 
 ## Validation scientifique
 
-Experiences prises en charge :
+Expériences quantiques prises en charge :
 
 - Etat de Bell.
 - Superposition uniforme.
@@ -200,21 +298,27 @@ ne sont pas appliquees automatiquement.
 
 ## Validation de la version
 
-| Indicateur | Resultat |
+| Indicateur | Résultat |
 |---|---:|
-| Tests logiciels permanents | 162/162 |
-| Capacite GHZ maximale validee | 26 qubits |
-| Peripheriques testes | CPU et GPU |
+| Tests logiciels permanents | 327/327 |
+| Nouveaux tests depuis V0.2.0 | 165 |
+| Modules enregistrés | 5 |
+| Tâches enregistrées | 15 |
+| Tâches orchestrables | 9 |
+| Instruments scientifiques intégrés | 4 |
 | Profils de performance reconstruits | 3 |
-| Entrees de performance reconstruites | 28 |
-| Simulations validees EXP 020 | 15/15 |
-| Tirs simules valides EXP 020 | 61440 |
-| Verifications des empreintes des rapports | 6/6 |
+| Entrées de performance reconstruites | 28 |
+| Capacité GHZ maximale validée | 26 qubits |
+| Rapports archivés EXP 026 | 4/4 |
+| Liens scientifiques vérifiés EXP 026 | 9/9 |
+| Empreintes des rapports EXP 021–026 | 6/6 |
 
-La version candidate a ete testee depuis une archive
-Git propre, avec reconstruction des bases SQLite.
+La version candidate est qualifiée depuis une archive
+Git propre avec reconstruction des bases SQLite.
 
-L'environnement Python valide existant a ete reutilise.
+L'environnement Python validé existant est réutilisé.
+L'installation indépendante et la qualification
+multiplateforme restent à effectuer.
 
 ## Tests automatises
 
@@ -231,6 +335,12 @@ Experiences recentes :
 - EXP 018 : Controle des ressources CPU.
 - EXP 019 : Planification scientifique.
 - EXP 020 : Extension controlee des capacites.
+- [EXP 021 : Architecture modulaire](docs/EXP_021_MODULE_ARCHITECTURE_FR.md).
+- [EXP 022 : Calcul numérique](docs/EXP_022_MATHEMATICAL_COMPUTING_FR.md).
+- [EXP 023 : Calcul symbolique](docs/EXP_023_SYMBOLIC_COMPUTING_FR.md).
+- [EXP 024 : Analyse de données](docs/EXP_024_SCIENTIFIC_DATA_ANALYSIS_FR.md).
+- [EXP 025 : Orchestration scientifique](docs/EXP_025_SCIENTIFIC_WORKFLOW_FR.md).
+- [EXP 026 : Intégration des workflows](docs/EXP_026_WORKFLOW_INTEGRATION_FR.md).
 
 ## Limites
 
@@ -245,6 +355,16 @@ Experiences recentes :
 - Correlations en base Z ne certifiant pas l'etat complet.
 - Aucun avantage quantique revendique.
 - Aucune qualification multiplateforme independante.
+- Domaines numériques et symboliques limités.
+- Workflows déterministes et séquentiels uniquement.
+- Tâches quantiques non intégrées aux workflows.
+- Planification structurelle sans garantie de réussite.
+- Aucune conversion automatique entre types scientifiques.
+- Aucune annulation globale des calculs déjà enregistrés.
+- Empreintes SHA-256 sans authentification.
+- Récupération sans revalidation de tous les calculs liés.
+- Aucune commande CLI dédiée à l'historique des workflows.
+- Données synthétiques ; aucune qualification industrielle.
 
 ## Feuille de route
 

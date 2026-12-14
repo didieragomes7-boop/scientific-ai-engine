@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.2.0 — Experimental scientific computing framework**
+**Version 0.3.0 — Scientific Modular Architecture**
 
 Author: Didier Alves Gomes
 
@@ -37,11 +37,43 @@ scientific reasoning.
 - Controlled computational scaling.
 - Reproducible experimental benchmarks.
 
+## Scientific modular capabilities
+
+Version 0.3.0 introduces five registered modules,
+15 registered tasks and nine workflow-compatible tasks.
+
+| Module | Registered tasks |
+|---|---:|
+| Quantum computing | 4 |
+| Mathematical computing | 7 |
+| Scientific data analysis | 2 |
+| Computational infrastructure | 1 |
+| Scientific memory | 1 |
+
+Integrated scientific instruments:
+
+- NumPy: matrix computation and statistics.
+- SciPy: linear systems, numerical integration and regression.
+- SymPy: exact symbolic polynomial computation.
+- Qiskit Aer: CPU and GPU quantum simulation.
+
+Scientific workflows support ordered execution,
+validated result transmission, fail-fast behavior,
+deterministic plan fingerprints and SQLite archival.
+
 ## Architecture
 
 | Component | Function |
 |---|---|
 | Scientific Engine | Task coordination |
+| Module Registry | Registered scientific capabilities |
+| Module Runtime | Scientific execution bindings |
+| Workflow Compiler | Structural workflow validation |
+| Workflow Executor | Sequential execution and dataflow |
+| Workflow CLI | Controlled JSON interface |
+| Mathematical Computing | Numerical and symbolic computation |
+| Data Analysis | Statistics and linear regression |
+| Workflow Memory | Aggregate reports and experiment links |
 | Workload Estimator | Mathematical workload estimation |
 | Execution Planner | Pre-execution feasibility assessment |
 | Resource Manager | Hardware and memory assessment |
@@ -153,6 +185,72 @@ Experiment history:
 
     python main.py history
 
+## Modular task interface
+
+List registered capabilities:
+
+    python main.py --list-modules
+
+Matrix multiplication:
+
+    python main.py matrix_multiply --inputs '{"a":[[1,2]],"b":[[3],[4]]}'
+
+Linear system:
+
+    python main.py linear_solve --inputs '{"a":[[2,1],[1,3]],"b":[4,7]}'
+
+Exact polynomial integration:
+
+    python main.py symbolic_integrate --inputs '{"coefficients":[0,0,1]}'
+
+Descriptive statistics:
+
+    python main.py descriptive_statistics --inputs '{"values":[98,100,102]}'
+
+Linear regression:
+
+    python main.py linear_regression --inputs '{"x":[0,1,2,3,4],"y":[1,3,4,7,10]}'
+
+## Scientific workflows
+
+Compile a workflow without executing instruments:
+
+    python main.py --workflow examples/workflows/scientific_dataflow.json --plan
+
+Execute and archive a workflow:
+
+    python main.py --workflow examples/workflows/scientific_dataflow.json
+
+Workflows contain between one and eight steps.
+
+The workflow JSON file is limited to 128 KiB.
+Individual step inputs are limited to 64 KiB.
+
+References may transmit validated results from
+preceding steps into subsequent scientific inputs.
+
+Workflow planning does not instantiate the engine
+or create a scientific database.
+
+Execution returns a unique run identifier,
+a deterministic plan fingerprint, individual
+scientific records and an archival receipt.
+
+Exit codes:
+
+- 0: successful planning or archived execution.
+- 1: scientific failure or archival failure.
+- 2: invalid CLI request or workflow contract.
+
+Read an archived workflow through Python:
+
+    from memory.workflow_memory import WorkflowMemory
+    archive = WorkflowMemory("memory/scientific_memory.db")
+    report = archive.load(run_id)
+
+Use a run identifier returned by an archived execution.
+The archive schema must already exist.
+
 ## Computational limits
 
 The base quantum execution limit is 20 qubits.
@@ -179,7 +277,7 @@ capacity at 26 qubits.
 
 ## Scientific validation
 
-Supported experiments:
+Supported quantum experiments:
 
 - Bell state.
 - Uniform superposition.
@@ -201,19 +299,25 @@ Parameter corrections are not applied automatically.
 
 | Indicator | Result |
 |---|---:|
-| Permanent software tests | 162/162 |
-| Validated extended GHZ qubits | 26 |
-| Available tested computing devices | CPU and GPU |
+| Permanent software tests | 327/327 |
+| New tests since V0.2.0 | 165 |
+| Registered modules | 5 |
+| Registered tasks | 15 |
+| Workflow-compatible tasks | 9 |
+| Integrated scientific instruments | 4 |
 | Reconstructed performance profiles | 3 |
 | Reconstructed performance entries | 28 |
-| EXP 020 validated simulations | 15/15 |
-| EXP 020 validated simulated shots | 61440 |
-| Release evidence hash checks | 6/6 |
+| Validated extended GHZ qubits | 26 |
+| EXP 026 archived workflow reports | 4/4 |
+| EXP 026 verified experiment links | 9/9 |
+| EXP 021–026 report hash checks | 6/6 |
 
-The release candidate was tested from a clean Git
-source archive with reconstructed SQLite databases.
+The release candidate is qualified from a clean Git
+source archive using reconstructed SQLite databases.
 
-The existing validated Python environment was reused.
+The existing validated Python environment is reused.
+Independent installation and cross-platform
+qualification remain outstanding.
 
 ## Automated tests
 
@@ -230,6 +334,12 @@ Recent experiments:
 - EXP 018: CPU execution control.
 - EXP 019: Scientific workload planning.
 - EXP 020: Controlled computational scaling.
+- [EXP 021: Module architecture](docs/EXP_021_MODULE_ARCHITECTURE.md).
+- [EXP 022: Mathematical computing](docs/EXP_022_MATHEMATICAL_COMPUTING.md).
+- [EXP 023: Symbolic computing](docs/EXP_023_SYMBOLIC_COMPUTING.md).
+- [EXP 024: Scientific data analysis](docs/EXP_024_SCIENTIFIC_DATA_ANALYSIS.md).
+- [EXP 025: Workflow orchestration](docs/EXP_025_SCIENTIFIC_WORKFLOW.md).
+- [EXP 026: Workflow integration](docs/EXP_026_WORKFLOW_INTEGRATION.md).
 
 ## Limitations
 
@@ -244,6 +354,16 @@ Recent experiments:
 - Z-basis correlations do not certify complete quantum states.
 - No quantum advantage is claimed.
 - No independent cross-platform qualification.
+- Bounded numerical and symbolic input domains.
+- Deterministic sequential workflows only.
+- Quantum tasks are not supported inside workflows.
+- Structural planning does not guarantee scientific success.
+- No automatic type conversion between scientific tasks.
+- No global rollback of previously persisted calculations.
+- SHA-256 checksums are not authentication signatures.
+- Workflow retrieval does not revalidate every linked calculation.
+- No dedicated workflow history CLI.
+- Synthetic validation datasets; no industrial qualification.
 
 ## Roadmap
 

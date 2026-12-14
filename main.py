@@ -11,7 +11,7 @@ from core.workflow_cli import load_workflow, plan_report
 def main():
 
     parser = argparse.ArgumentParser(
-        description="Scientific AI Engine V0.3.0-dev"
+        description="Scientific AI Engine V0.3.0"
     )
 
     parser.add_argument("task", nargs="?")
