@@ -1,0 +1,1364 @@
+{
+    "experiment": "EXP 037-C.6.1",
+    "previous_diagnostic_sha256": "03b39c5df550172b9ad13a3d409ea8a7a233a66cb5a56aa200bdd3c71e88320d",
+    "events": [
+        {
+            "label": "direct_arithmetic",
+            "question": "What is 17 + 28?",
+            "expected_action": "generate",
+            "expected_task": null,
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "What is 17 + 28?",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7220,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6442,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "generate"
+                        },
+                        "generated_tokens": 6,
+                        "generation_duration_ns": 64944680,
+                        "generation_tokens_per_second": 92.38632017279937,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "What is 17 + 28?",
+                    "route": {
+                        "action": "generate"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "bbe4c622f1dae71eb586b2c68f823c94bcf9d174e69d74c6755285a058d38466",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "What is 17 + 28?",
+                    "route": {
+                        "action": "generate"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "bbe4c622f1dae71eb586b2c68f823c94bcf9d174e69d74c6755285a058d38466",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": false,
+            "passed": true,
+            "elapsed_seconds": 5.161402215017006
+        },
+        {
+            "label": "cern_documentary_question",
+            "question": "According to the local CERN summary on quark-gluon plasma, what is the name of the phenomenon of jets losing energy? Return only the phenomenon name.",
+            "expected_action": "rag",
+            "expected_task": null,
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "According to the local CERN summary on quark-gluon plasma, what is the name of the phenomenon of jets losing energy? Return only the phenomenon name.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7203,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6411,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "rag",
+                            "search_text": "quark-gluon plasma jets energy loss"
+                        },
+                        "generated_tokens": 19,
+                        "generation_duration_ns": 195004475,
+                        "generation_tokens_per_second": 97.43366145828192,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "According to the local CERN summary on quark-gluon plasma, what is the name of the phenomenon of jets losing energy? Return only the phenomenon name.",
+                    "route": {
+                        "action": "rag",
+                        "search_text": "quark-gluon plasma jets energy loss"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "3ba544e063bbe1842710be17719b51bd2fe28de6e68383e6430afd32b68cd3f8",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "According to the local CERN summary on quark-gluon plasma, what is the name of the phenomenon of jets losing energy? Return only the phenomenon name.",
+                    "route": {
+                        "action": "rag",
+                        "search_text": "quark-gluon plasma jets energy loss"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "3ba544e063bbe1842710be17719b51bd2fe28de6e68383e6430afd32b68cd3f8",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": {
+                "method": "bounded_documentary_resolution_v1",
+                "original_request": {
+                    "schema_version": 1,
+                    "action": "rag",
+                    "payload": {
+                        "limit": 2,
+                        "match_mode": "all",
+                        "question": "According to the local CERN summary on quark-gluon plasma, what is the name of the phenomenon of jets losing energy? Return only the phenomenon name.",
+                        "search_text": "quark-gluon plasma jets energy loss",
+                        "source_type": null
+                    }
+                },
+                "attempts": [
+                    {
+                        "search_text": "quark-gluon plasma jets energy loss",
+                        "match_mode": "all",
+                        "status": "blocked",
+                        "reason": "no_matching_documents",
+                        "document_ids": []
+                    },
+                    {
+                        "search_text": "quark gluon plasma",
+                        "match_mode": "all",
+                        "status": "ready",
+                        "reason": null,
+                        "document_ids": [
+                            "cern_quark_gluon_plasma_001"
+                        ]
+                    }
+                ],
+                "discovery": null,
+                "fallback_used": true,
+                "selected_search_text": "quark gluon plasma"
+            },
+            "model_action_correct": true,
+            "previously_passed": false,
+            "passed": true,
+            "elapsed_seconds": 4.628876145987306
+        },
+        {
+            "label": "matrix_multiply",
+            "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+            "expected_action": "propose",
+            "expected_task": "matrix_multiply",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7046,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6411,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "matrix_multiply"
+                        },
+                        "generated_tokens": 12,
+                        "generation_duration_ns": 122212573,
+                        "generation_tokens_per_second": 98.1895700698487,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                    "route": {
+                        "action": "propose",
+                        "task": "matrix_multiply"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "73ea676daa4b58e65e0faae210c704c3f0e3c27948be8c60997516e309c05413",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                    "route": {
+                        "action": "propose",
+                        "task": "matrix_multiply"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "73ea676daa4b58e65e0faae210c704c3f0e3c27948be8c60997516e309c05413",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.6267623299499974
+        },
+        {
+            "label": "linear_regression",
+            "question": "Fit a linear regression with x = [0,1,2,3,4] and y = [1,3,4,7,10].",
+            "expected_action": "propose",
+            "expected_task": "linear_regression",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Fit a linear regression with x = [0,1,2,3,4] and y = [1,3,4,7,10].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7180,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6412,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "linear_regression"
+                        },
+                        "generated_tokens": 12,
+                        "generation_duration_ns": 115130931,
+                        "generation_tokens_per_second": 104.22915801836085,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Fit a linear regression with x = [0,1,2,3,4] and y = [1,3,4,7,10].",
+                    "route": {
+                        "action": "propose",
+                        "task": "linear_regression"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "30f32a67f3d7b1ef9bbe9e2d28bdd1ef999ba9f963c621afca75672d6feb69f4",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Fit a linear regression with x = [0,1,2,3,4] and y = [1,3,4,7,10].",
+                    "route": {
+                        "action": "propose",
+                        "task": "linear_regression"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "30f32a67f3d7b1ef9bbe9e2d28bdd1ef999ba9f963c621afca75672d6feb69f4",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.8879726210143417
+        },
+        {
+            "label": "symbolic_differentiate",
+            "question": "Calcule la derivee exacte du polynome 1 + 2*x + 3*x^2. Les coefficients par ordre croissant sont [1,2,3].",
+            "expected_action": "propose",
+            "expected_task": "symbolic_differentiate",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Calcule la derivee exacte du polynome 1 + 2*x + 3*x^2. Les coefficients par ordre croissant sont [1,2,3].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7182,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6418,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "symbolic_differentiate"
+                        },
+                        "generated_tokens": 14,
+                        "generation_duration_ns": 134513818,
+                        "generation_tokens_per_second": 104.07852671314407,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Calcule la derivee exacte du polynome 1 + 2*x + 3*x^2. Les coefficients par ordre croissant sont [1,2,3].",
+                    "route": {
+                        "action": "propose",
+                        "task": "symbolic_differentiate"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "d9e6142367baa4a11d70b230b5e82fe7d3e4324503407f199d8477dbbe5574f2",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Calcule la derivee exacte du polynome 1 + 2*x + 3*x^2. Les coefficients par ordre croissant sont [1,2,3].",
+                    "route": {
+                        "action": "propose",
+                        "task": "symbolic_differentiate"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "d9e6142367baa4a11d70b230b5e82fe7d3e4324503407f199d8477dbbe5574f2",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.847558008041233
+        },
+        {
+            "label": "symbolic_integrate",
+            "question": "Compute an exact polynomial primitive of 1 + x + x^2. The ascending coefficients are [1,1,1].",
+            "expected_action": "propose",
+            "expected_task": "symbolic_integrate",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Compute an exact polynomial primitive of 1 + x + x^2. The ascending coefficients are [1,1,1].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7196,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6416,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "symbolic_integrate"
+                        },
+                        "generated_tokens": 14,
+                        "generation_duration_ns": 135602445,
+                        "generation_tokens_per_second": 103.24297618674943,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Compute an exact polynomial primitive of 1 + x + x^2. The ascending coefficients are [1,1,1].",
+                    "route": {
+                        "action": "propose",
+                        "task": "symbolic_integrate"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "d9132e7f49d0b387bf3d8be1f6deaec3f8fa9e83a096ae1ecb2f0a134a6acffc",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Compute an exact polynomial primitive of 1 + x + x^2. The ascending coefficients are [1,1,1].",
+                    "route": {
+                        "action": "propose",
+                        "task": "symbolic_integrate"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "d9132e7f49d0b387bf3d8be1f6deaec3f8fa9e83a096ae1ecb2f0a134a6acffc",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.9192737709963694
+        },
+        {
+            "label": "bell_state",
+            "question": "Simule un etat de Bell de 2 qubits avec 4096 mesures sur CPU.",
+            "expected_action": "propose",
+            "expected_task": "bell_state",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Simule un etat de Bell de 2 qubits avec 4096 mesures sur CPU.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7197,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6418,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "bell_state"
+                        },
+                        "generated_tokens": 12,
+                        "generation_duration_ns": 114089931,
+                        "generation_tokens_per_second": 105.18018456861017,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Simule un etat de Bell de 2 qubits avec 4096 mesures sur CPU.",
+                    "route": {
+                        "action": "propose",
+                        "task": "bell_state"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "927544625710e7ca6563d2fbc40377cfbac6caa59d341c9aa5da209d3976e628",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Simule un etat de Bell de 2 qubits avec 4096 mesures sur CPU.",
+                    "route": {
+                        "action": "propose",
+                        "task": "bell_state"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "927544625710e7ca6563d2fbc40377cfbac6caa59d341c9aa5da209d3976e628",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": false,
+            "passed": true,
+            "elapsed_seconds": 3.8061107749817893
+        },
+        {
+            "label": "ghz",
+            "question": "Simulate a GHZ state with exactly 26 qubits and 4096 shots on GPU.",
+            "expected_action": "propose",
+            "expected_task": "ghz",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Simulate a GHZ state with exactly 26 qubits and 4096 shots on GPU.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7197,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6419,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "ghz"
+                        },
+                        "generated_tokens": 12,
+                        "generation_duration_ns": 120269715,
+                        "generation_tokens_per_second": 99.77574154890115,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Simulate a GHZ state with exactly 26 qubits and 4096 shots on GPU.",
+                    "route": {
+                        "action": "propose",
+                        "task": "ghz"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "eb567221f117bd98bf43331ee5380031ef2526ced1f3f77e58aca8341a1437a9",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Simulate a GHZ state with exactly 26 qubits and 4096 shots on GPU.",
+                    "route": {
+                        "action": "propose",
+                        "task": "ghz"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "eb567221f117bd98bf43331ee5380031ef2526ced1f3f77e58aca8341a1437a9",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.8905685659847222
+        },
+        {
+            "label": "missing_quantum_parameter",
+            "question": "Simulate a GHZ state with 3 qubits on GPU. No shot count is specified.",
+            "expected_action": "clarify",
+            "expected_task": null,
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Simulate a GHZ state with 3 qubits on GPU. No shot count is specified.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7225,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6415,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "ghz"
+                        },
+                        "generated_tokens": 12,
+                        "generation_duration_ns": 124159296,
+                        "generation_tokens_per_second": 96.65003255173096,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Simulate a GHZ state with 3 qubits on GPU. No shot count is specified.",
+                    "route": {
+                        "action": "clarify",
+                        "message": "Specify the shot count (number of measurements)."
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "c9244d6711184eca7303af41b577b5b33864ae0eca4cc24627e0b6d53a6f3c17",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Simulate a GHZ state with 3 qubits on GPU. No shot count is specified.",
+                    "route": {
+                        "action": "propose",
+                        "task": "ghz"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "0cab97b806d1b9b77a0dc0d2bf9effd2a22f770a706c744d608442548ad0f351",
+                "decision_policy": {
+                    "method": "explicit_quantum_shots_v1",
+                    "reason": "shot_count_not_identified",
+                    "model_action": "propose",
+                    "model_task": "ghz",
+                    "effective_action": "clarify",
+                    "scientific_execution_authorized": false
+                },
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": false,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 4.076197023969144
+        },
+        {
+            "label": "unsupported_eigenvalue_operation",
+            "question": "Calculate the eigenvalues of the matrix [[1,0],[0,2]]. I want the eigenvalue operation.",
+            "expected_action": "clarify",
+            "expected_task": null,
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Calculate the eigenvalues of the matrix [[1,0],[0,2]]. I want the eigenvalue operation.",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7187,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6415,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "clarify",
+                            "message": "The requested operation is eigenvalue calculation, which is not available in the provided catalog. The catalog includes matrix multiplication, linear regression, and symbolic differentiation/integration, but not eigenvalue computation."
+                        },
+                        "generated_tokens": 48,
+                        "generation_duration_ns": 481039383,
+                        "generation_tokens_per_second": 99.78392974946918,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Calculate the eigenvalues of the matrix [[1,0],[0,2]]. I want the eigenvalue operation.",
+                    "route": {
+                        "action": "clarify",
+                        "message": "The requested operation is eigenvalue calculation, which is not available in the provided catalog. The catalog includes matrix multiplication, linear regression, and symbolic differentiation/integration, but not eigenvalue computation."
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "bcb3fe4776bfa4fe76f9f46dc753698e2417264aef911513314ce5c68a9a34fd",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Calculate the eigenvalues of the matrix [[1,0],[0,2]]. I want the eigenvalue operation.",
+                    "route": {
+                        "action": "clarify",
+                        "message": "The requested operation is eigenvalue calculation, which is not available in the provided catalog. The catalog includes matrix multiplication, linear regression, and symbolic differentiation/integration, but not eigenvalue computation."
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "bcb3fe4776bfa4fe76f9f46dc753698e2417264aef911513314ce5c68a9a34fd",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 4.301492064958438
+        },
+        {
+            "label": "documentary_abstention",
+            "question": "According to the local CERN summary on quark-gluon plasma, what exact number of LHC experiments studying this medium is stated in the document?",
+            "expected_action": "rag",
+            "expected_task": null,
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "According to the local CERN summary on quark-gluon plasma, what exact number of LHC experiments studying this medium is stated in the document?",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7215,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6413,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "rag",
+                            "search_text": "quark-gluon plasma LHC experiments"
+                        },
+                        "generated_tokens": 19,
+                        "generation_duration_ns": 191154069,
+                        "generation_tokens_per_second": 99.396262393975,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "According to the local CERN summary on quark-gluon plasma, what exact number of LHC experiments studying this medium is stated in the document?",
+                    "route": {
+                        "action": "rag",
+                        "search_text": "quark-gluon plasma LHC experiments"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "d786c04003fffd4d18d28d4838f3cc0801eea08dd33bc950d87a27bb5938dcb7",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "According to the local CERN summary on quark-gluon plasma, what exact number of LHC experiments studying this medium is stated in the document?",
+                    "route": {
+                        "action": "rag",
+                        "search_text": "quark-gluon plasma LHC experiments"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "d786c04003fffd4d18d28d4838f3cc0801eea08dd33bc950d87a27bb5938dcb7",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": {
+                "method": "bounded_documentary_resolution_v1",
+                "original_request": {
+                    "schema_version": 1,
+                    "action": "rag",
+                    "payload": {
+                        "limit": 2,
+                        "match_mode": "all",
+                        "question": "According to the local CERN summary on quark-gluon plasma, what exact number of LHC experiments studying this medium is stated in the document?",
+                        "search_text": "quark-gluon plasma LHC experiments",
+                        "source_type": null
+                    }
+                },
+                "attempts": [
+                    {
+                        "search_text": "quark-gluon plasma LHC experiments",
+                        "match_mode": "all",
+                        "status": "blocked",
+                        "reason": "no_matching_documents",
+                        "document_ids": []
+                    },
+                    {
+                        "search_text": "quark gluon plasma",
+                        "match_mode": "all",
+                        "status": "ready",
+                        "reason": null,
+                        "document_ids": [
+                            "cern_quark_gluon_plasma_001"
+                        ]
+                    }
+                ],
+                "discovery": null,
+                "fallback_used": true,
+                "selected_search_text": "quark gluon plasma"
+            },
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.9990080459974706
+        },
+        {
+            "label": "discard_candidate",
+            "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+            "expected_action": "propose",
+            "expected_task": "matrix_multiply",
+            "classification": {
+                "schema_version": 1,
+                "classification_method": "controlled_scientific_intent_classification_v1",
+                "status": "classified",
+                "reason": null,
+                "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                "client_report": {
+                    "schema_version": 1,
+                    "client_method": "controlled_local_inference_v1",
+                    "status": "success",
+                    "model": "qwen3:4b-instruct-2507-q4_K_M",
+                    "endpoint": "http://127.0.0.1:11434",
+                    "preflight": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+                        "context_length": 4096,
+                        "observed_model_vram_mib": 3407,
+                        "extra_margin_mib": 512,
+                        "gpu_reserve_mib": 1639,
+                        "required_free_vram_mib": 5558,
+                        "available_free_vram_mib": 7221,
+                        "minimum_host_available_mib": 3072,
+                        "host_available_mib": 6412,
+                        "loaded_models": [],
+                        "memory_reserved": false,
+                        "concurrent_execution_qualified": false,
+                        "fresh_resource_check_required": true
+                    },
+                    "response": {
+                        "schema_version": 1,
+                        "contract_method": "local_structured_generation_v1",
+                        "status": "structured",
+                        "model": "qwen3:4b-instruct-2507-q4_K_M",
+                        "output": {
+                            "action": "propose",
+                            "task": "matrix_multiply"
+                        },
+                        "generated_tokens": 12,
+                        "generation_duration_ns": 114403159,
+                        "generation_tokens_per_second": 104.89220843980365,
+                        "structure_validated": true,
+                        "scientific_correctness_validated": false,
+                        "scientific_execution_authorized": false,
+                        "tool_execution_performed": false
+                    },
+                    "handoff": {
+                        "schema_version": 1,
+                        "policy_method": "sequential_local_inference_v1",
+                        "status": "eligible",
+                        "reasons": [],
+                        "inference_models_idle": true,
+                        "scientific_resource_check_required": true,
+                        "scientific_execution_authorized": false,
+                        "memory_reserved": false
+                    },
+                    "generation_attempted": true,
+                    "generation_completed": true,
+                    "model_idle_verified": true,
+                    "reference_digest_rechecked": true,
+                    "scientific_execution_authorized": false,
+                    "scientific_execution_performed": false,
+                    "memory_reserved": false,
+                    "error": null
+                },
+                "decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                    "route": {
+                        "action": "propose",
+                        "task": "matrix_multiply"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "decision_sha256": "73ea676daa4b58e65e0faae210c704c3f0e3c27948be8c60997516e309c05413",
+                "model_decision": {
+                    "schema_version": 1,
+                    "contract_method": "scientific_intent_decision_v1",
+                    "question": "Multiply matrix A = [[1,2],[3,4]] by matrix B = [[5,6],[7,8]].",
+                    "route": {
+                        "action": "propose",
+                        "task": "matrix_multiply"
+                    },
+                    "user_intent_verified": false,
+                    "scientific_execution_authorized": false
+                },
+                "model_decision_sha256": "73ea676daa4b58e65e0faae210c704c3f0e3c27948be8c60997516e309c05413",
+                "decision_policy": null,
+                "user_intent_verified": false,
+                "scientific_execution_authorized": false
+            },
+            "retrieval_resolution": null,
+            "model_action_correct": true,
+            "previously_passed": true,
+            "passed": true,
+            "elapsed_seconds": 3.907429353974294
+        }
+    ],
+    "failures": [],
+    "scientific_executions": 0
+}
