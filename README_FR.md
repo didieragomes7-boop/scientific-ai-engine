@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.3.0 — Architecture scientifique modulaire**
+**Version 0.4.0 — Système de connaissances scientifiques**
 
 Auteur : Didier Alves Gomes
 
@@ -87,6 +87,12 @@ les empreintes déterministes et l'archivage SQLite.
 | Evidence Validator | Verification des preuves |
 | Compatibility Guard | Verification de la compatibilite |
 | Admissibility Guard | Qualification des recommandations |
+| Knowledge Memory | Persistance documentaire scientifique |
+| Knowledge Retriever | Recherche lexicale déterministe |
+| Source Bundle | Contrat des collections |
+| Knowledge Importer | Importations documentaires atomiques |
+| Scientific Context | Association des tâches aux références |
+| Contextual Scientific Engine | Calculs avec contexte documentaire |
 
 ## Installation
 
@@ -252,6 +258,84 @@ Récupérer un workflow archivé depuis Python :
 Utiliser un identifiant retourné par une exécution archivée.
 Le schéma d'archivage doit déjà exister.
 
+## Système de connaissances scientifiques
+
+La V0.4.0 introduit une mémoire documentaire scientifique
+indépendante et une recherche déterministe.
+
+Capacités :
+
+- Contrats documentaires immuables.
+- Métadonnées et contrôles d'intégrité SHA-256.
+- Recherche lexicale compatible Unicode.
+- Classement déterministe pondéré.
+- Filtres de catégories documentaires.
+- Collections de résumés scientifiques sélectionnés.
+- Politique d'admission des domaines sources.
+- Importations atomiques et idempotentes.
+- Annulation transactionnelle en cas de conflit.
+- Exécution contextualisée de six tâches scientifiques.
+
+La collection initiale contient cinq résumés associés
+au CERN, à IBM Quantum Learning, NumPy, SciPy et SymPy.
+
+La recherche a été qualifiée avec 1024 documents
+synthétiques courts. Chaque collection est limitée
+à 32 documents et 1 Mio.
+
+### Initialiser et utiliser les connaissances
+
+L'exemple Python suivant initialise volontairement
+la base documentaire habituelle et importe la collection.
+L'importation n'est pas automatique au démarrage.
+
+Le calcul contextualisé enregistre également sa trace
+dans la mémoire scientifique habituelle.
+
+    from pathlib import Path
+
+    from knowledge.source_bundle import parse_bundle
+    from knowledge.storage import KnowledgeStorage
+    from knowledge.importer import KnowledgeImporter
+    from knowledge.query import compile_query
+    from knowledge.retrieval import KnowledgeRetriever
+
+    bundle = parse_bundle(
+        Path(
+            "examples/knowledge/scientific_foundation_001.json"
+        ).read_bytes()
+    )
+
+    storage = KnowledgeStorage()
+    receipt = KnowledgeImporter(storage).import_bundle(bundle)
+
+    retriever = KnowledgeRetriever(storage)
+    result = retriever.search(
+        compile_query({"text": "quantum"})
+    )
+
+    from core.engine import ScientificEngine
+    from knowledge.context import compile_context
+    from knowledge.integration import ContextualScientificEngine
+
+    engine = ContextualScientificEngine(
+        ScientificEngine(),
+        retriever
+    )
+
+    report = engine.execute(
+        compile_context({"task": "bell_state"}),
+        device="CPU",
+        qubits=2,
+        shots=4096
+    )
+
+Les références fournissent uniquement un contexte.
+Elles ne remplacent pas la validation scientifique.
+
+L'interface scientifique habituelle reste disponible
+sans contexte documentaire.
+
 ## Limites de calcul
 
 La limite de base est de 20 qubits.
@@ -300,25 +384,57 @@ ne sont pas appliquees automatiquement.
 
 | Indicateur | Résultat |
 |---|---:|
-| Tests logiciels permanents | 327/327 |
-| Nouveaux tests depuis V0.2.0 | 165 |
+| Tests logiciels permanents | 435/435 |
+| Nouveaux tests depuis V0.3.0 | 108 |
 | Modules enregistrés | 5 |
 | Tâches enregistrées | 15 |
 | Tâches orchestrables | 9 |
+| Tâches scientifiques contextualisées | 6 |
 | Instruments scientifiques intégrés | 4 |
+| Mémoires SQLite indépendantes | 3 |
 | Profils de performance reconstruits | 3 |
 | Entrées de performance reconstruites | 28 |
-| Capacité GHZ maximale validée | 26 qubits |
-| Rapports archivés EXP 026 | 4/4 |
-| Liens scientifiques vérifiés EXP 026 | 9/9 |
-| Empreintes des rapports EXP 021–026 | 6/6 |
+| Documents scientifiques reconstruits | 5 |
+| Recherches qualifiées, EXP 029 | 10/10 |
+| Calculs scientifiques contextualisés | 6/6 |
+| Archives scientifiques vérifiées | 7/7 |
+| Situations d'échec contrôlées | 3/3 |
+| Capacité GHZ maximale qualifiée | 26 qubits |
+| Mesures quantiques simulées en qualification RC | 8192 |
+| Bases habituelles créées par les tests | 0 |
+| Empreintes des rapports EXP 027-030 | 4/4 |
 
-La version candidate est qualifiée depuis une archive
-Git propre avec reconstruction des bases SQLite.
+La version candidate a été qualifiée depuis une
+archive Git propre sans bases préexistantes.
 
-L'environnement Python validé existant est réutilisé.
-L'installation indépendante et la qualification
-multiplateforme restent à effectuer.
+Les trois mémoires SQLite ont été reconstruites.
+
+RC Hotfix 001 isole le test de refus mémoire
+quantique de la base scientifique habituelle.
+Aucun algorithme scientifique n'a été modifié.
+
+Commit source qualifié :
+
+    75b21d2b3371610ab247aed06b4336f8edc9acdf
+
+Arbre source qualifié :
+
+    62579c4ef49bd9dd916f86a0882a7fa12d1613ab
+
+Qualification de la version :
+
+[Rapport de validation V0.4.0](results/release_v0.4.0_validation.json)
+
+Empreinte SHA-256 du rapport :
+
+    ebca38c69213b259120acc32d017e6b4983dd47091b465ead6a38533f8daa0b0
+
+Le commit final ajoute la documentation et les
+preuves de qualification à l'arbre source qualifié.
+
+L'environnement Python validé existant a été réutilisé.
+Une installation neuve et une qualification
+multiplateforme indépendante restent à effectuer.
 
 ## Tests automatises
 
@@ -342,6 +458,11 @@ Experiences recentes :
 - [EXP 025 : Orchestration scientifique](docs/EXP_025_SCIENTIFIC_WORKFLOW_FR.md).
 - [EXP 026 : Intégration des workflows](docs/EXP_026_WORKFLOW_INTEGRATION_FR.md).
 
+- [EXP 027 : Fondations documentaires](docs/EXP_027_KNOWLEDGE_FOUNDATION_FR.md).
+- [EXP 028 : Recherche documentaire](docs/EXP_028_KNOWLEDGE_RETRIEVAL_FR.md).
+- [EXP 029 : Acquisition des sources](docs/EXP_029_SOURCE_ACQUISITION_FR.md).
+- [EXP 030 : Intégration des connaissances](docs/EXP_030_KNOWLEDGE_INTEGRATION_FR.md).
+
 ## Limites
 
 - Logiciel de recherche experimental.
@@ -364,7 +485,14 @@ Experiences recentes :
 - Empreintes SHA-256 sans authentification.
 - Récupération sans revalidation de tous les calculs liés.
 - Aucune commande CLI dédiée à l'historique des workflows.
-- Données synthétiques ; aucune qualification industrielle.
+- Données synthétiques et petit corpus scientifique sélectionné.
+- Aucune qualification industrielle.
+- Recherche lexicale uniquement, sans embeddings sémantiques.
+- Aucune acquisition externe automatique ni authentification des sources.
+- Six associations documentaires configurées.
+- Les références ne remplacent pas les preuves de validation.
+- Les rapports contextualisés ne sont pas automatiquement archivés.
+- La mémoire documentaire nécessite une initialisation explicite.
 
 ## Feuille de route
 
@@ -373,7 +501,7 @@ Experiences recentes :
 | V0.1.0 | Fondations du calcul scientifique |
 | V0.2.0 | Ressources, optimisation et planification |
 | V0.3.0 | Architecture modulaire multidisciplinaire |
-| V0.4.0 | Recherche de connaissances scientifiques |
+| V0.4.0 | Système de connaissances scientifiques |
 | V0.5.0 | Integration d'un modele de langage local |
 | V1.0 | Prototype scientifique stable et semi-autonome |
 

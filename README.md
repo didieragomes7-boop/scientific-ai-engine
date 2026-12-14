@@ -1,6 +1,6 @@
 # Scientific AI Engine
 
-**Version 0.3.0 — Scientific Modular Architecture**
+**Version 0.4.0 — Scientific Knowledge System**
 
 Author: Didier Alves Gomes
 
@@ -86,6 +86,12 @@ deterministic plan fingerprints and SQLite archival.
 | Evidence Validator | Verification of benchmark evidence |
 | Compatibility Guard | System compatibility verification |
 | Admissibility Guard | Recommendation qualification |
+| Knowledge Memory | Scientific document persistence |
+| Knowledge Retriever | Deterministic lexical retrieval |
+| Source Bundle | Curated collection contract |
+| Knowledge Importer | Atomic document imports |
+| Scientific Context | Task-to-reference association |
+| Contextual Scientific Engine | Calculations with background references |
 
 ## Installation
 
@@ -251,6 +257,85 @@ Read an archived workflow through Python:
 Use a run identifier returned by an archived execution.
 The archive schema must already exist.
 
+## Scientific knowledge system
+
+Version 0.4.0 introduces an independent scientific
+documentary memory and deterministic knowledge retrieval.
+
+Capabilities:
+
+- Immutable scientific document contracts.
+- Source metadata and SHA-256 integrity checks.
+- Unicode-aware lexical search.
+- Deterministic coverage and weighted ranking.
+- Source category filters.
+- Curated scientific source bundles.
+- Publisher-domain admission policy.
+- Atomic and idempotent collection imports.
+- Transaction rollback on document conflicts.
+- Contextual execution of six scientific tasks.
+
+The initial collection contains five curated summaries
+associated with CERN, IBM Quantum Learning, NumPy,
+SciPy and SymPy.
+
+Search capacity has been qualified with 1024 short
+synthetic documents. Individual source bundles are
+limited to 32 documents and 1 MiB.
+
+### Initialize and use scientific knowledge
+
+The following Python example intentionally initializes
+the default knowledge database and imports the curated
+collection. It is not imported automatically at startup.
+
+The contextual calculation also writes its scientific
+record to the default scientific memory.
+
+    from pathlib import Path
+
+    from knowledge.source_bundle import parse_bundle
+    from knowledge.storage import KnowledgeStorage
+    from knowledge.importer import KnowledgeImporter
+    from knowledge.query import compile_query
+    from knowledge.retrieval import KnowledgeRetriever
+
+    bundle = parse_bundle(
+        Path(
+            "examples/knowledge/scientific_foundation_001.json"
+        ).read_bytes()
+    )
+
+    storage = KnowledgeStorage()
+    receipt = KnowledgeImporter(storage).import_bundle(bundle)
+
+    retriever = KnowledgeRetriever(storage)
+    result = retriever.search(
+        compile_query({"text": "quantum"})
+    )
+
+    from core.engine import ScientificEngine
+    from knowledge.context import compile_context
+    from knowledge.integration import ContextualScientificEngine
+
+    engine = ContextualScientificEngine(
+        ScientificEngine(),
+        retriever
+    )
+
+    report = engine.execute(
+        compile_context({"task": "bell_state"}),
+        device="CPU",
+        qubits=2,
+        shots=4096
+    )
+
+References provide background information only.
+They do not replace independent scientific validation.
+
+The ordinary scientific interface remains available
+without documentary context.
+
 ## Computational limits
 
 The base quantum execution limit is 20 qubits.
@@ -299,24 +384,56 @@ Parameter corrections are not applied automatically.
 
 | Indicator | Result |
 |---|---:|
-| Permanent software tests | 327/327 |
-| New tests since V0.2.0 | 165 |
+| Permanent software tests | 435/435 |
+| New tests since V0.3.0 | 108 |
 | Registered modules | 5 |
 | Registered tasks | 15 |
 | Workflow-compatible tasks | 9 |
+| Contextualized scientific tasks | 6 |
 | Integrated scientific instruments | 4 |
+| Independent SQLite memories | 3 |
 | Reconstructed performance profiles | 3 |
 | Reconstructed performance entries | 28 |
-| Validated extended GHZ qubits | 26 |
-| EXP 026 archived workflow reports | 4/4 |
-| EXP 026 verified experiment links | 9/9 |
-| EXP 021–026 report hash checks | 6/6 |
+| Reconstructed scientific documents | 5 |
+| Qualified retrieval cases, EXP 029 | 10/10 |
+| Contextual scientific calculations | 6/6 |
+| Verified scientific archives | 7/7 |
+| Controlled failure boundaries | 3/3 |
+| Qualified extended GHZ qubits | 26 |
+| Simulated quantum shots in RC qualification | 8192 |
+| Default databases created by tests | 0 |
+| EXP 027-030 report hash checks | 4/4 |
 
-The release candidate is qualified from a clean Git
-source archive using reconstructed SQLite databases.
+The release candidate was qualified from a clean
+Git source archive without pre-existing databases.
 
-The existing validated Python environment is reused.
-Independent installation and cross-platform
+All three SQLite memories were reconstructed.
+
+RC Hotfix 001 isolates the parameterized quantum
+memory-refusal test from the default scientific
+database. No scientific execution algorithm changed.
+
+Qualified source commit:
+
+    75b21d2b3371610ab247aed06b4336f8edc9acdf
+
+Qualified source tree:
+
+    62579c4ef49bd9dd916f86a0882a7fa12d1613ab
+
+Release qualification:
+
+[Release V0.4.0 validation report](results/release_v0.4.0_validation.json)
+
+Report SHA-256:
+
+    ebca38c69213b259120acc32d017e6b4983dd47091b465ead6a38533f8daa0b0
+
+The final release commit adds documentation and
+qualification evidence to the qualified source tree.
+
+The existing validated Python environment was reused.
+Fresh installation and independent cross-platform
 qualification remain outstanding.
 
 ## Automated tests
@@ -341,6 +458,11 @@ Recent experiments:
 - [EXP 025: Workflow orchestration](docs/EXP_025_SCIENTIFIC_WORKFLOW.md).
 - [EXP 026: Workflow integration](docs/EXP_026_WORKFLOW_INTEGRATION.md).
 
+- [EXP 027: Knowledge foundation](docs/EXP_027_KNOWLEDGE_FOUNDATION.md).
+- [EXP 028: Knowledge retrieval](docs/EXP_028_KNOWLEDGE_RETRIEVAL.md).
+- [EXP 029: Source acquisition](docs/EXP_029_SOURCE_ACQUISITION.md).
+- [EXP 030: Knowledge integration](docs/EXP_030_KNOWLEDGE_INTEGRATION.md).
+
 ## Limitations
 
 - Experimental research software.
@@ -363,7 +485,14 @@ Recent experiments:
 - SHA-256 checksums are not authentication signatures.
 - Workflow retrieval does not revalidate every linked calculation.
 - No dedicated workflow history CLI.
-- Synthetic validation datasets; no industrial qualification.
+- Synthetic validation datasets and a small curated scientific corpus.
+- No industrial qualification.
+- Lexical retrieval only; no semantic embeddings.
+- No automatic external source acquisition or authentication.
+- Six configured documentary task associations.
+- Documentary references are not scientific validation evidence.
+- Combined contextual reports are not automatically archived.
+- The default documentary database requires explicit initialization.
 
 ## Roadmap
 
@@ -372,7 +501,7 @@ Recent experiments:
 | V0.1.0 | Scientific computing foundations |
 | V0.2.0 | Resources, optimization and scientific planning |
 | V0.3.0 | Multidisciplinary modular architecture |
-| V0.4.0 | Scientific knowledge retrieval |
+| V0.4.0 | Scientific knowledge system |
 | V0.5.0 | Local language model integration |
 | V1.0 | Stable semi-autonomous scientific prototype |
 
