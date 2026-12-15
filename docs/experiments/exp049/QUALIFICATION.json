@@ -1,0 +1,349 @@
+{
+  "experiment": "EXP_049",
+  "documentation_stage": "H3",
+  "qualification_status": "PASS_INITIAL_SCOPE",
+  "protected_baseline": "3ba9efbf4f011d7f364cdfb5c01da03d9d8df4ff",
+  "technical_phases_completed": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "documentation": {
+    "reports": 2,
+    "sections_per_report": 16,
+    "bilingual_checks": 63,
+    "total_words": 5633,
+    "total_bytes": 39920,
+    "report_sha256": {
+      "fr": "6d248a097c3fb7d64baa08cc5cf0c9057d65b6f5a15418ba8b531f15cd6d163e",
+      "en": "5018d3207039c045a0b2032fe3b5f442402edcbc3ec6d8dd4516e3253d8f8dbd"
+    },
+    "bilingual_consistency_sha256": "bea8ddd0ea848ef1ffad24d058b780b5d8d5cfd3be9a29ad69e7814d203e0779"
+  },
+  "experimental_evidence": {
+    "indexed_files": 156,
+    "indexed_bytes": 12725408,
+    "qualification_snapshots": 7,
+    "architectural_snapshots": 2,
+    "indexed_evidence_revalidated": true,
+    "experimental_facts_sha256": "4a0ebd236d2aa9e9490a5c07708b0ca0d93f2d735839358c869e19d75a8c782b",
+    "evidence_index_sha256": "070f32844429b669667aab296223f6ed9af348e741b3fcaab20beb5ab0496f6c",
+    "source_reports": [
+      {
+        "stage": "D6",
+        "filename": "quantum_graphics_qualification.json",
+        "sha256": "2c0308165f11cdcb062b4cb92da1252a1f2c309477259956b8574ae2607588d1"
+      },
+      {
+        "stage": "E6",
+        "filename": "native_graphics_qualification.json",
+        "sha256": "e2c51e90955194e7dc2f4372ad40d086133358644b07d8bf00c393de472d733a"
+      },
+      {
+        "stage": "F6",
+        "filename": "scientific_3d_qualification.json",
+        "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+      },
+      {
+        "stage": "G0",
+        "filename": "scientific_graphics_registry.json",
+        "sha256": "3dd839f5e9bb0d69bce1194c808fe0f9565d732ee38398a05fbd6f7208a5190d"
+      },
+      {
+        "stage": "G1",
+        "filename": "scientific_interoperability.json",
+        "sha256": "7720794afc856503ab6b219440308a7c010071886a337b59be63385e31ffbe0f"
+      },
+      {
+        "stage": "G2",
+        "filename": "hardware_compatibility.json",
+        "sha256": "5d2744ab70dd4bcb471edb0e66a760965071df8d75dfb13b4412b0bbf71f7f0d"
+      },
+      {
+        "stage": "G3",
+        "filename": "graphics_compatibility_qualification.json",
+        "sha256": "62aa8e3383eb2b4de0f2c4092f83f1283b61cec6974d291cea64773c45f134d8"
+      },
+      {
+        "stage": "G3",
+        "filename": "architectural_decisions.json",
+        "sha256": "1fa949e8370312a3862dc450ac69060972a2b5f8a258f7d7fc8c7788f6d3be4a"
+      },
+      {
+        "stage": "G3",
+        "filename": "resource_policy_draft.json",
+        "sha256": "a4deccd31dc6c3f1b852d46b134d35251443b9b93d3ceca984d2ce703352cabb"
+      }
+    ],
+    "raw_evidence_included": false
+  },
+  "scientific_results": {
+    "registered_capabilities": 17,
+    "qualified_initial_scope": 14,
+    "previously_observed": 2,
+    "planned": 1,
+    "quantum_graphics_artifacts": 48,
+    "scientific_3d_archives": 14,
+    "scientific_3d_render_artifacts": 15,
+    "qualified_scientific_bridges": 3,
+    "scientific_exchange_payloads": 11,
+    "concurrent_workload_shots": 98304,
+    "exact_seeded_count_matches": 12,
+    "exact_frame_matches": 24,
+    "maximum_pixel_mae": 0.0,
+    "compute_median_ratio": 1.0380093850015377,
+    "render_median_ratio": 1.128808359489784,
+    "host_workload_overlap_seconds": 1.091686496,
+    "preserved_python_environments": 5
+  },
+  "architecture": {
+    "status": "PROPOSED",
+    "proposals": [
+      {
+        "id": "ADR-049-001",
+        "title": "Scientific instrument specialization",
+        "status": "PROPOSED",
+        "proposal": "Preserve specialized scientific instruments",
+        "constraints": [
+          "Use each instrument within its qualified scope",
+          "Do not replace particle transport with graphics"
+        ],
+        "evidence": [
+          {
+            "stage": "D6",
+            "sha256": "2c0308165f11cdcb062b4cb92da1252a1f2c309477259956b8574ae2607588d1"
+          },
+          {
+            "stage": "F6",
+            "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+          },
+          {
+            "stage": "G0",
+            "sha256": "3dd839f5e9bb0d69bce1194c808fe0f9565d732ee38398a05fbd6f7208a5190d"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-002",
+        "title": "Native Studio interface",
+        "status": "PROPOSED",
+        "proposal": "Use Qt and PySide6 as the initial Studio interface",
+        "constraints": [
+          "Wayland qualified on the reference station",
+          "Cross-platform qualification remains pending"
+        ],
+        "evidence": [
+          {
+            "stage": "E6",
+            "sha256": "e2c51e90955194e7dc2f4372ad40d086133358644b07d8bf00c393de472d733a"
+          },
+          {
+            "stage": "F6",
+            "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-003",
+        "title": "Scientific 3D renderer",
+        "status": "PROPOSED",
+        "proposal": "Use VTK, PyVista and PyVistaQt",
+        "constraints": [
+          "Embedded geometry rendering qualified",
+          "Embedded volume rendering not qualified",
+          "OpenGL RGBA query warnings remain open"
+        ],
+        "evidence": [
+          {
+            "stage": "F6",
+            "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-004",
+        "title": "Scientific data exchange",
+        "status": "PROPOSED",
+        "proposal": "Preserve native scientific formats with JSON metadata",
+        "constraints": [
+          "Preserve units and scientific provenance",
+          "Verify SHA-256 before consuming payloads",
+          "Reject unsupported or corrupted payloads",
+          "Do not treat hashes as proof of authenticity"
+        ],
+        "evidence": [
+          {
+            "stage": "G0",
+            "sha256": "3dd839f5e9bb0d69bce1194c808fe0f9565d732ee38398a05fbd6f7208a5190d"
+          },
+          {
+            "stage": "G1",
+            "sha256": "7720794afc856503ab6b219440308a7c010071886a337b59be63385e31ffbe0f"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-005",
+        "title": "Runtime isolation",
+        "status": "PROPOSED",
+        "proposal": "Keep qualified scientific environments isolated",
+        "constraints": [
+          "Avoid modifications to production dependencies",
+          "Exchange validated artifacts across environments"
+        ],
+        "evidence": [
+          {
+            "stage": "E6",
+            "sha256": "e2c51e90955194e7dc2f4372ad40d086133358644b07d8bf00c393de472d733a"
+          },
+          {
+            "stage": "F6",
+            "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+          },
+          {
+            "stage": "G1",
+            "sha256": "7720794afc856503ab6b219440308a7c010071886a337b59be63385e31ffbe0f"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-006",
+        "title": "Evidence-driven capability registry",
+        "status": "PROPOSED",
+        "proposal": "Distinguish qualified, observed and planned capabilities",
+        "constraints": [
+          "Do not infer support from package installation",
+          "Do not automatically select planned capabilities"
+        ],
+        "evidence": [
+          {
+            "stage": "G0",
+            "sha256": "3dd839f5e9bb0d69bce1194c808fe0f9565d732ee38398a05fbd6f7208a5190d"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-007",
+        "title": "Shared GPU scheduling",
+        "status": "PROPOSED",
+        "proposal": "Permit future bounded concurrent compute and rendering",
+        "constraints": [
+          "Concurrent host workloads demonstrated",
+          "Resource admission policy not yet implemented",
+          "No universal performance ratios inferred",
+          "No fixed hardware-independent qubit limits"
+        ],
+        "evidence": [
+          {
+            "stage": "G2",
+            "sha256": "5d2744ab70dd4bcb471edb0e66a760965071df8d75dfb13b4412b0bbf71f7f0d"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-008",
+        "title": "Resource fallback policy",
+        "status": "PROPOSED",
+        "proposal": "Support future dynamic fallback and task serialization",
+        "constraints": [
+          "Native Qt software rendering previously qualified",
+          "VTK software rendering fallback not yet qualified",
+          "Do not silently switch scientific execution devices"
+        ],
+        "evidence": [
+          {
+            "stage": "E6",
+            "sha256": "e2c51e90955194e7dc2f4372ad40d086133358644b07d8bf00c393de472d733a"
+          },
+          {
+            "stage": "F6",
+            "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+          },
+          {
+            "stage": "G2",
+            "sha256": "5d2744ab70dd4bcb471edb0e66a760965071df8d75dfb13b4412b0bbf71f7f0d"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      },
+      {
+        "id": "ADR-049-009",
+        "title": "Scientific release protection",
+        "status": "PROPOSED",
+        "proposal": "Preserve Point Zero and version experimental evidence",
+        "constraints": [
+          "Architecture proposals do not authorize production changes",
+          "Require tests and explicit publication decisions"
+        ],
+        "evidence": [
+          {
+            "stage": "F6",
+            "sha256": "4f46bd692e8a46a38059895ac7ae386c4e21136bb2a6947ea93c0840815cb011"
+          },
+          {
+            "stage": "G0",
+            "sha256": "3dd839f5e9bb0d69bce1194c808fe0f9565d732ee38398a05fbd6f7208a5190d"
+          },
+          {
+            "stage": "G1",
+            "sha256": "7720794afc856503ab6b219440308a7c010071886a337b59be63385e31ffbe0f"
+          },
+          {
+            "stage": "G2",
+            "sha256": "5d2744ab70dd4bcb471edb0e66a760965071df8d75dfb13b4412b0bbf71f7f0d"
+          }
+        ],
+        "implemented_by_this_experiment": false
+      }
+    ],
+    "resource_policy": {
+      "status": "PROPOSED",
+      "principles": [
+        "Discover resources dynamically",
+        "Estimate task-specific memory requirements",
+        "Apply device and environment compatibility checks",
+        "Use qualified experimental evidence",
+        "Preserve scientific validity",
+        "Record actual execution devices",
+        "Avoid universal limits derived from one station",
+        "Defer or serialize tasks when necessary"
+      ],
+      "hardware_independent": true,
+      "automatic_scheduler_implemented": false
+    }
+  },
+  "limitations": [
+    "Single reference hardware configuration",
+    "Historical A/B/C evidence coverage incomplete",
+    "Geant4 tracks and automatic geometry import not qualified",
+    "Native SVG visual fidelity not qualified",
+    "OpenGL RGBA buffer query warnings remain open",
+    "VTK software fallback not qualified",
+    "Embedded Qt volume rendering not qualified",
+    "Embedded Qt and CUDA concurrency not qualified",
+    "Simultaneous GPU kernel execution not proven",
+    "True peak GPU memory usage not established",
+    "No physical QPU execution in EXP 049",
+    "No complete cross-platform qualification",
+    "No universal performance guarantees",
+    "Exhaustive bilingual semantic equivalence not proven",
+    "Full experimental test suite not rerun in H3",
+    "Pattern-based security scan is not exhaustive",
+    "Historical G3 contains a redundant ineffective assertion; subsequent explicit digest checks remain effective"
+  ],
+  "publication_performed": false,
+  "remote_publication_authorized": false,
+  "full_publication_security_review_completed": false,
+  "production_architecture_modified": false
+}

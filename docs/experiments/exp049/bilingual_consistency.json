@@ -1,0 +1,456 @@
+{
+  "experiment": "EXP_049_H2",
+  "status": "PASS",
+  "scope": "Selected bilingual scientific consistency",
+  "french_report_sha256": "6d248a097c3fb7d64baa08cc5cf0c9057d65b6f5a15418ba8b531f15cd6d163e",
+  "english_report_sha256": "5018d3207039c045a0b2032fe3b5f442402edcbc3ec6d8dd4516e3253d8f8dbd",
+  "common_experimental_facts_sha256": "4a0ebd236d2aa9e9490a5c07708b0ca0d93f2d735839358c869e19d75a8c782b",
+  "common_evidence_index_sha256": "070f32844429b669667aab296223f6ed9af348e741b3fcaab20beb5ab0496f6c",
+  "numbered_sections_per_report": 16,
+  "checks_passed": 63,
+  "checks": [
+    {
+      "section": 3,
+      "scientific_fact": "VTK version",
+      "french_representation": "| VTK | 9.7.2 |",
+      "english_representation": "| VTK | 9.7.2 |",
+      "status": "PASS"
+    },
+    {
+      "section": 3,
+      "scientific_fact": "PyVista version",
+      "french_representation": "| PyVista | 0.49.3 |",
+      "english_representation": "| PyVista | 0.49.3 |",
+      "status": "PASS"
+    },
+    {
+      "section": 3,
+      "scientific_fact": "PyVistaQt version",
+      "french_representation": "| PyVistaQt | 0.14.1 |",
+      "english_representation": "| PyVistaQt | 0.14.1 |",
+      "status": "PASS"
+    },
+    {
+      "section": 3,
+      "scientific_fact": "Qt version",
+      "french_representation": "| Qt | 6.12.1 |",
+      "english_representation": "| Qt | 6.12.1 |",
+      "status": "PASS"
+    },
+    {
+      "section": 5,
+      "scientific_fact": "Total deposited energy",
+      "french_representation": "2,009006162249 MeV",
+      "english_representation": "2.009006162249 MeV",
+      "status": "PASS"
+    },
+    {
+      "section": 5,
+      "scientific_fact": "Mean deposited energy",
+      "french_representation": "0,401801232450 MeV",
+      "english_representation": "0.401801232450 MeV",
+      "status": "PASS"
+    },
+    {
+      "section": 7,
+      "scientific_fact": "Reference quantum shots",
+      "french_representation": "12 288",
+      "english_representation": "12,288",
+      "status": "PASS"
+    },
+    {
+      "section": 7,
+      "scientific_fact": "PNG artifact count",
+      "french_representation": "| PNG | 22 |",
+      "english_representation": "| PNG | 22 |",
+      "status": "PASS"
+    },
+    {
+      "section": 7,
+      "scientific_fact": "SVG artifact count",
+      "french_representation": "| SVG | 22 |",
+      "english_representation": "| SVG | 22 |",
+      "status": "PASS"
+    },
+    {
+      "section": 7,
+      "scientific_fact": "QPY artifact count",
+      "french_representation": "| QPY | 3 |",
+      "english_representation": "| QPY | 3 |",
+      "status": "PASS"
+    },
+    {
+      "section": 7,
+      "scientific_fact": "NPZ artifact count",
+      "french_representation": "| NPZ | 1 |",
+      "english_representation": "| NPZ | 1 |",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Sphere convergence 16",
+      "french_representation": "| 16 | 1,818400 % | 3,615216 % |",
+      "english_representation": "| 16 | 1.818400% | 3.615216% |",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Sphere convergence 32",
+      "french_representation": "| 32 | 0,448733 % | 0,896204 % |",
+      "english_representation": "| 32 | 0.448733% | 0.896204% |",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Sphere convergence 64",
+      "french_representation": "| 64 | 0,111346 % | 0,222615 % |",
+      "english_representation": "| 64 | 0.111346% | 0.222615% |",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Scalar grid points",
+      "french_representation": "68 921",
+      "english_representation": "68,921",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Scalar grid cells",
+      "french_representation": "64 000",
+      "english_representation": "64,000",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Scalar integration error",
+      "french_representation": "0,03463212 %",
+      "english_representation": "0.03463212%",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Streamline 1 error",
+      "french_representation": "| 1 | 2.968601227709e-08 |",
+      "english_representation": "| 1 | 2.968601227709e-08 |",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Streamline 2 error",
+      "french_representation": "| 2 | 3.256588133929e-08 |",
+      "english_representation": "| 2 | 3.256588133929e-08 |",
+      "status": "PASS"
+    },
+    {
+      "section": 9,
+      "scientific_fact": "Streamline 3 error",
+      "french_representation": "| 3 | 3.829684170605e-08 |",
+      "english_representation": "| 3 | 3.829684170605e-08 |",
+      "status": "PASS"
+    },
+    {
+      "section": 10,
+      "scientific_fact": "QUALIFIED_INITIAL_SCOPE",
+      "french_representation": "| QUALIFIED_INITIAL_SCOPE | 14 |",
+      "english_representation": "| QUALIFIED_INITIAL_SCOPE | 14 |",
+      "status": "PASS"
+    },
+    {
+      "section": 10,
+      "scientific_fact": "PREVIOUSLY_OBSERVED",
+      "french_representation": "| PREVIOUSLY_OBSERVED | 2 |",
+      "english_representation": "| PREVIOUSLY_OBSERVED | 2 |",
+      "status": "PASS"
+    },
+    {
+      "section": 10,
+      "scientific_fact": "PLANNED",
+      "french_representation": "| PLANNED | 1 |",
+      "english_representation": "| PLANNED | 1 |",
+      "status": "PASS"
+    },
+    {
+      "section": 10,
+      "scientific_fact": "Quantum bridge shots",
+      "french_representation": "12 288",
+      "english_representation": "12,288",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "CUDA performance table",
+      "french_representation": "| CUDA | 103,2822 ms | 107,2079 ms | 3,8009 % |",
+      "english_representation": "| CUDA | 103.2822 ms | 107.2079 ms | 3.8009% |",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "VTK performance table",
+      "french_representation": "| VTK | 20,6284 ms | 23,2856 ms | 12,8808 % |",
+      "english_representation": "| VTK | 20.6284 ms | 23.2856 ms | 12.8808% |",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "Total measured shots",
+      "french_representation": "98 304",
+      "english_representation": "98,304",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "Exact seeded count matches",
+      "french_representation": "12/12",
+      "english_representation": "12/12",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "Exact pixel comparisons",
+      "french_representation": "24/24",
+      "english_representation": "24/24",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "host_workload_overlap_seconds",
+      "french_representation": "1,091686496 s",
+      "english_representation": "1.091686496 s",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "host_operation_overlap_seconds",
+      "french_representation": "0,559658426 s",
+      "english_representation": "0.559658426 s",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "peak_observed_used_mib",
+      "french_representation": "1 463 Mio",
+      "english_representation": "1,463 MiB",
+      "status": "PASS"
+    },
+    {
+      "section": 11,
+      "scientific_fact": "minimum_observed_free_mib",
+      "french_representation": "6 562 Mio",
+      "english_representation": "6,562 MiB",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-001",
+      "french_representation": "ADR-049-001",
+      "english_representation": "ADR-049-001",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-002",
+      "french_representation": "ADR-049-002",
+      "english_representation": "ADR-049-002",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-003",
+      "french_representation": "ADR-049-003",
+      "english_representation": "ADR-049-003",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-004",
+      "french_representation": "ADR-049-004",
+      "english_representation": "ADR-049-004",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-005",
+      "french_representation": "ADR-049-005",
+      "english_representation": "ADR-049-005",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-006",
+      "french_representation": "ADR-049-006",
+      "english_representation": "ADR-049-006",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-007",
+      "french_representation": "ADR-049-007",
+      "english_representation": "ADR-049-007",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-008",
+      "french_representation": "ADR-049-008",
+      "english_representation": "ADR-049-008",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "ADR-049-009",
+      "french_representation": "ADR-049-009",
+      "english_representation": "ADR-049-009",
+      "status": "PASS"
+    },
+    {
+      "section": 12,
+      "scientific_fact": "Architecture status",
+      "french_representation": "PROPOSED",
+      "english_representation": "PROPOSED",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-E001",
+      "french_representation": "BUG-E001",
+      "english_representation": "BUG-E001",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-E002",
+      "french_representation": "BUG-E002",
+      "english_representation": "BUG-E002",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-E003",
+      "french_representation": "BUG-E003",
+      "english_representation": "BUG-E003",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-E004",
+      "french_representation": "BUG-E004",
+      "english_representation": "BUG-E004",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-F001",
+      "french_representation": "BUG-F001",
+      "english_representation": "BUG-F001",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-F002",
+      "french_representation": "BUG-F002",
+      "english_representation": "BUG-F002",
+      "status": "PASS"
+    },
+    {
+      "section": 13,
+      "scientific_fact": "BUG-F003",
+      "french_representation": "BUG-F003",
+      "english_representation": "BUG-F003",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "Indexed files",
+      "french_representation": "156 fichiers",
+      "english_representation": "156 indexed files",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "Indexed bytes",
+      "french_representation": "12 725 408",
+      "english_representation": "12,725,408",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "experimental_facts.json digest",
+      "french_representation": "4a0ebd236d2aa9e9490a5c07708b0ca0d93f2d735839358c869e19d75a8c782b",
+      "english_representation": "4a0ebd236d2aa9e9490a5c07708b0ca0d93f2d735839358c869e19d75a8c782b",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "evidence_index.json digest",
+      "french_representation": "070f32844429b669667aab296223f6ed9af348e741b3fcaab20beb5ab0496f6c",
+      "english_representation": "070f32844429b669667aab296223f6ed9af348e741b3fcaab20beb5ab0496f6c",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "quantum_graphics_qualification.json",
+      "french_representation": "quantum_graphics_qualification.json",
+      "english_representation": "quantum_graphics_qualification.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "native_graphics_qualification.json",
+      "french_representation": "native_graphics_qualification.json",
+      "english_representation": "native_graphics_qualification.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "scientific_3d_qualification.json",
+      "french_representation": "scientific_3d_qualification.json",
+      "english_representation": "scientific_3d_qualification.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "scientific_graphics_registry.json",
+      "french_representation": "scientific_graphics_registry.json",
+      "english_representation": "scientific_graphics_registry.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "scientific_interoperability.json",
+      "french_representation": "scientific_interoperability.json",
+      "english_representation": "scientific_interoperability.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "hardware_compatibility.json",
+      "french_representation": "hardware_compatibility.json",
+      "english_representation": "hardware_compatibility.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "graphics_compatibility_qualification.json",
+      "french_representation": "graphics_compatibility_qualification.json",
+      "english_representation": "graphics_compatibility_qualification.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "architectural_decisions.json",
+      "french_representation": "architectural_decisions.json",
+      "english_representation": "architectural_decisions.json",
+      "status": "PASS"
+    },
+    {
+      "section": 14,
+      "scientific_fact": "resource_policy_draft.json",
+      "french_representation": "resource_policy_draft.json",
+      "english_representation": "resource_policy_draft.json",
+      "status": "PASS"
+    }
+  ],
+  "exhaustive_semantic_equivalence_proven": false,
+  "final_publication_review_completed": false
+}
