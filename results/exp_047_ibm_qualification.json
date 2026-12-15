@@ -1,0 +1,90 @@
+{
+  "experiment": "EXP 047-C",
+  "timestamp": "2026-12-15T02:40:01.428454+00:00",
+  "instrument": "IBM Quantum",
+  "backend": "ibm_fez",
+  "backend_qubits": 156,
+  "physical_qubits": [
+    0,
+    1
+  ],
+  "original_hardware_jobs": 1,
+  "new_qpu_jobs_submitted": 0,
+  "verified_physical_shots": 2048,
+  "extended_catalog_modules": 7,
+  "extended_catalog_tasks": 21,
+  "verified_archives": 1,
+  "sqlite_integrity_passed": true,
+  "remote_job_retrieval_passed": true,
+  "llm_execution_performed": false,
+  "engine_submission_qualified": false,
+  "analysis": {
+    "measurements": {
+      "Z": {
+        "counts": {
+          "00": 483,
+          "01": 20,
+          "10": 27,
+          "11": 494
+        },
+        "probabilities": {
+          "00": 0.4716796875,
+          "01": 0.01953125,
+          "10": 0.0263671875,
+          "11": 0.482421875
+        },
+        "correlation": 0.908203125,
+        "parity_error_rate": 0.0458984375,
+        "total_variation_distance": 0.0458984375
+      },
+      "X": {
+        "counts": {
+          "00": 478,
+          "01": 20,
+          "10": 18,
+          "11": 508
+        },
+        "probabilities": {
+          "00": 0.466796875,
+          "01": 0.01953125,
+          "10": 0.017578125,
+          "11": 0.49609375
+        },
+        "correlation": 0.92578125,
+        "parity_error_rate": 0.037109375,
+        "total_variation_distance": 0.037109375
+      }
+    },
+    "total_shots": 2048,
+    "correlation_sum": 1.833984375,
+    "separable_bound": 1.0,
+    "statistical_lower_bound_95": 1.725808226087357,
+    "entanglement_witness_detected": true,
+    "trusted_measurement_assumption": true,
+    "independent_sampling_assumption": true,
+    "comparable_state_preparation_assumption": true,
+    "bell_inequality_test_performed": false
+  },
+  "validation": {
+    "method": "ibm_bell_job_validation_v1",
+    "passed": true,
+    "shots_checked": 2048,
+    "historical_evidence_verified": true,
+    "remote_counts_match_verified": true,
+    "witness_recomputed": true,
+    "local_circuit_digest_verified": true
+  },
+  "execution_time_s": 6.556576,
+  "private_record_sha256": "21c2c663ead890d8dc0bf9064b835d1ac6741ab7da19ea4cd6513b30a2b6746f",
+  "original_evidence_sha256": "3b2474d3dc0e3c3529e4813eacac9ee538b4e6ca3b3c22accf26b1c72df8041f",
+  "circuit_sha256": "3e4b93b0e444410bb46571763aacf0fdd29a26cef73eed59361dc5e920016e34",
+  "source_sha256": {
+    "modules/ibm_quantum/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modules/ibm_quantum/contract.py": "3c2c84cacc8c3362ebf1dac6ecfe973f389e86227761e45c1096f691988bd7e8",
+    "modules/ibm_quantum/integration.py": "b06168c579e6dbb36065b18624ab2bf3a6fccf29d38453be47b8f95f89a50e9b",
+    "modules/ibm_quantum/worker.py": "c32a4355da72e7ab667c6e2be6df50fa5fa5f4a0f66a809dca7028fa2194fe0f",
+    "tests/test_ibm_quantum.py": "eeafcb9dab72b3f31d81cb127fddf0d227eda4a7b887e7f464de25113f74e834",
+    "benchmarks/exp_047_bell_hardware.py": "cee9590123e0a611ac7292f2ae27bfdebce294068012f30c3eb173471415ba63",
+    "benchmarks/exp_047_ibm_qualification.py": "74706272bf313c91836d32b6d95595a213411d304e1b0dba1e3d4784e3cce8d0"
+  }
+}
