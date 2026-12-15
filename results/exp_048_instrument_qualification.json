@@ -1,0 +1,250 @@
+{
+  "experiment": "EXP 048-B",
+  "timestamp": "2026-12-15T09:34:24.018726+00:00",
+  "qualified_commit": "4751eaf19ff5a2f656728bbf56110708ef474096",
+  "audit_sha256": "ec7c93a13a4ccc5d573a3081594528cd5603d8e7d5b79946069bb27da1178d9d",
+  "instrument_families_and_sources": [
+    "Qiskit Aer CPU/GPU",
+    "NumPy",
+    "SciPy",
+    "SymPy",
+    "PYTHIA 8",
+    "MadGraph5",
+    "Geant4",
+    "ROOT",
+    "CERN Open Data",
+    "IBM Quantum"
+  ],
+  "instrument_count": 10,
+  "modules": 7,
+  "registered_tasks": 21,
+  "covered_tasks": [
+    "bell_state",
+    "cms_dimuon_analysis",
+    "descriptive_statistics",
+    "geant4_silicon_detector",
+    "ghz",
+    "history",
+    "ibm_bell_job_analysis",
+    "linear_regression",
+    "linear_solve",
+    "madgraph_ee_collision",
+    "matrix_multiply",
+    "polynomial_integrate",
+    "pythia_pp_collision",
+    "resource_scan",
+    "root_detector_analysis",
+    "rotation",
+    "superposition",
+    "symbolic_differentiate",
+    "symbolic_integrate",
+    "symbolic_simplify",
+    "symbolic_solve"
+  ],
+  "engine_calls": 23,
+  "scientifically_validated_runs": 21,
+  "verified_archives": 22,
+  "simulated_shots": 9216,
+  "historical_physical_shots_verified": 2048,
+  "pythia_events": 10,
+  "madgraph_events": 100,
+  "geant4_events": 100,
+  "root_detector_event_instances": 100,
+  "cms_rows_analyzed": 100000,
+  "cms_flagged_rows": 1,
+  "new_qpu_jobs_submitted": 0,
+  "single_engine_instance": true,
+  "all_registered_tasks_covered": true,
+  "geant4_root_transfer_verified": true,
+  "cms_historical_reproduction_passed": true,
+  "ibm_historical_reproduction_passed": true,
+  "sqlite_integrity_passed": true,
+  "history_retrieval_verified": true,
+  "production_memory_preserved": true,
+  "source_integrity_passed": true,
+  "llm_qualification_performed": false,
+  "full_hep_pipeline_qualified": false,
+  "simulation_experiment_comparison_performed": false,
+  "engine_qpu_submission_qualified": false,
+  "private_record_sha256": "6be54138a5a931f8f64a9a24bf65050414f1d3d5463297078acb30cec73f4afb",
+  "benchmark_sha256": "92127559217deca7421323aef897785a9e45024a788bc8d5b3ebff2841723817",
+  "execution_time_s": 55.386933,
+  "executions": [
+    {
+      "case": "resource_scan",
+      "task": "resource_scan",
+      "status": "success",
+      "execution_time_s": 1.123746,
+      "scientific_validation_passed": null,
+      "archive_verified": true
+    },
+    {
+      "case": "bell_cpu",
+      "task": "bell_state",
+      "status": "success",
+      "execution_time_s": 0.10935,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "superposition_cpu",
+      "task": "superposition",
+      "status": "success",
+      "execution_time_s": 0.468689,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "ghz_cpu",
+      "task": "ghz",
+      "status": "success",
+      "execution_time_s": 0.07756,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "rotation_cpu",
+      "task": "rotation",
+      "status": "success",
+      "execution_time_s": 0.065591,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "bell_gpu",
+      "task": "bell_state",
+      "status": "success",
+      "execution_time_s": 0.441775,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "ghz_gpu_20",
+      "task": "ghz",
+      "status": "success",
+      "execution_time_s": 0.080095,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "matrix_multiply",
+      "task": "matrix_multiply",
+      "status": "success",
+      "execution_time_s": 0.000142,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "linear_solve",
+      "task": "linear_solve",
+      "status": "success",
+      "execution_time_s": 0.004608,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "polynomial_integrate",
+      "task": "polynomial_integrate",
+      "status": "success",
+      "execution_time_s": 0.000201,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "symbolic_differentiate",
+      "task": "symbolic_differentiate",
+      "status": "success",
+      "execution_time_s": 0.027179,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "symbolic_integrate",
+      "task": "symbolic_integrate",
+      "status": "success",
+      "execution_time_s": 0.001057,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "symbolic_simplify",
+      "task": "symbolic_simplify",
+      "status": "success",
+      "execution_time_s": 0.000985,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "symbolic_solve",
+      "task": "symbolic_solve",
+      "status": "success",
+      "execution_time_s": 0.001679,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "descriptive_statistics",
+      "task": "descriptive_statistics",
+      "status": "success",
+      "execution_time_s": 0.001067,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "linear_regression",
+      "task": "linear_regression",
+      "status": "success",
+      "execution_time_s": 0.002714,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "pythia_pp_collision",
+      "task": "pythia_pp_collision",
+      "status": "success",
+      "execution_time_s": 0.719361,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "madgraph_ee_collision",
+      "task": "madgraph_ee_collision",
+      "status": "success",
+      "execution_time_s": 7.54572,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "geant4_silicon_detector",
+      "task": "geant4_silicon_detector",
+      "status": "success",
+      "execution_time_s": 18.648128,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "root_detector_analysis",
+      "task": "root_detector_analysis",
+      "status": "success",
+      "execution_time_s": 3.419162,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "cms_dimuon_analysis",
+      "task": "cms_dimuon_analysis",
+      "status": "success",
+      "execution_time_s": 12.426434,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    },
+    {
+      "case": "ibm_bell_job_analysis",
+      "task": "ibm_bell_job_analysis",
+      "status": "success",
+      "execution_time_s": 7.705691,
+      "scientific_validation_passed": true,
+      "archive_verified": true
+    }
+  ]
+}
